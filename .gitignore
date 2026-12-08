@@ -1,0 +1,16 @@
+tools/dotnet/
+tools/cpp2il-src/
+tools/cpp2il-bin/
+tools/dotnet-install.ps1
+dump/
+build/
+bin/
+obj/
+runs/
+tools/ilspy/
+harness/.test.lock
+.worktrees/
+__pycache__/
+*.pyc
+.vs/
+*.user

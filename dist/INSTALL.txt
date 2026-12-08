@@ -1,0 +1,41 @@
+Quadrillion Carrots multiplayer mod (QCMP)
+==========================================
+
+Everyone who plays together needs the mod, in the same version. The version is in the Multiplayer panel's title,
+in Windows' Installed apps, and in the setup.
+
+Install
+-------
+Easiest: run QCMP-Setup.exe. It finds the game through Steam, installs the mod and can remove it again (also from
+Windows' Installed apps). Windows may say the publisher is unknown: More info > Run anyway.
+
+By hand, from the zip:
+1. In Steam, right-click Quadrillion Carrots > Manage > Browse local files. That opens the game folder
+   (the one with Quadrillion_Carrots.exe).
+2. Copy everything from this zip into that folder: version.dll next to the exe, and the QCMP folder beside it.
+3. Start the game from Steam as usual. A "Multiplayer" panel appears in the top-right corner of the main menu
+   and of the pause menu (Esc).
+
+Play
+----
+- Host: press "Host a game", then "Host on Steam (invite friends)" and "Invite friends". Friends join the world
+  you're in, even mid-game.
+- By IP address instead: the host presses "Host a game", then "Host by IP address"; the panel shows the addresses
+  to use. Friends press "Join by IP address" in the main menu, click the box, type the address and press Enter.
+  Over the internet the host's router must forward UDP port 1234 to the host's PC.
+- Join: accept the Steam invite, use "Join game" on the host in your Steam friends list, or press
+  "Join <name>" in the panel. Your own save is never touched: a friend's world is kept in QCMP\client-save.
+- Chat: press Enter, type, Enter sends (Esc cancels). Lines show at the bottom left for a few seconds; the game
+  also says there when someone joins or leaves.
+- Through Steam everything goes over Steam's relay network: no port forwarding needed.
+
+Settings are in QCMP\qcmp.ini (role = off turns multiplayer off). Logs are in QCMP\logs; please include them
+when you report a problem.
+
+Updating: run the new QCMP-Setup.exe (or copy the new files over the old ones; keep your QCMP\qcmp.ini if you
+changed it). If a friend has another version, joining says so: update both to the same one.
+
+Uninstall
+---------
+Delete version.dll and the QCMP folder from the game folder. Nothing else in the game is changed.
+Your single-player save stays where the game keeps it.

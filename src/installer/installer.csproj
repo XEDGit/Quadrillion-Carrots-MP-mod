@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- QCMP-Setup.exe: one self-contained exe that installs, updates and uninstalls the mod. Build after qcmp and the
+       proxy (python harness/qc.py build): it embeds build\version.dll, build\qcmp\qcmp.dll and the dist files. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>QCMP-Setup</AssemblyName>
+    <RootNamespace>QcmpSetup</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishAot>true</PublishAot>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <OptimizationPreference>Size</OptimizationPreference>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>Quadrillion Carrots multiplayer mod</Product>
+    <Description>Quadrillion Carrots multiplayer mod setup</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\build\version.dll" LogicalName="version.dll" />
+    <EmbeddedResource Include="..\..\build\qcmp\qcmp.dll" LogicalName="qcmp.dll" />
+    <EmbeddedResource Include="..\..\dist\qcmp.ini" LogicalName="qcmp.ini" />
+    <EmbeddedResource Include="..\..\dist\INSTALL.txt" LogicalName="INSTALL.txt" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+LIBRARY version
+EXPORTS
+    GetFileVersionInfoA=qc_GetFileVersionInfoA @1
+    GetFileVersionInfoByHandle=qc_GetFileVersionInfoByHandle @2
+    GetFileVersionInfoExA=qc_GetFileVersionInfoExA @3
+    GetFileVersionInfoExW=qc_GetFileVersionInfoExW @4
+    GetFileVersionInfoSizeA=qc_GetFileVersionInfoSizeA @5
+    GetFileVersionInfoSizeExA=qc_GetFileVersionInfoSizeExA @6
+    GetFileVersionInfoSizeExW=qc_GetFileVersionInfoSizeExW @7
+    GetFileVersionInfoSizeW=qc_GetFileVersionInfoSizeW @8
+    GetFileVersionInfoW=qc_GetFileVersionInfoW @9
+    VerFindFileA=qc_VerFindFileA @10
+    VerFindFileW=qc_VerFindFileW @11
+    VerInstallFileA=qc_VerInstallFileA @12
+    VerInstallFileW=qc_VerInstallFileW @13
+    VerLanguageNameA=qc_VerLanguageNameA @14
+    VerLanguageNameW=qc_VerLanguageNameW @15
+    VerQueryValueA=qc_VerQueryValueA @16
+    VerQueryValueW=qc_VerQueryValueW @17

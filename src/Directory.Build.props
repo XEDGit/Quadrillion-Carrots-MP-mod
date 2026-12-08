@@ -1,0 +1,9 @@
+<Project>
+  <!-- One version for the whole mod: the VERSION file at the top of the repository. The mod shows it in the game and
+       sends it to the other players; the setup shows it and writes it to Windows' Installed apps. -->
+  <PropertyGroup>
+    <ModVersion Condition="'$(ModVersion)' == ''">$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\VERSION').Trim())</ModVersion>
+    <Version>$(ModVersion)</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>
