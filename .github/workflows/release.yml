@@ -1,0 +1,64 @@
+# Builds the mod and the setup on GitHub and publishes them as a Release.
+# Runs when a version tag (v1.2.3) is pushed, or by hand from the Actions tab (it then uses the VERSION file).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Build the loader, the mod and the setup
+        run: python harness/qc.py build
+
+      - name: Package
+        run: python harness/qc.py package
+
+      - name: Release notes from CHANGELOG.md
+        id: notes
+        shell: python
+        run: |
+          import os, re
+          version = open("VERSION").read().strip()
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(r"^## " + re.escape(version) + r"\b[^\n]*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+          notes = m.group(1).strip() if m else ""
+          notes += (
+              "\n\n### Install\n"
+              "Download **QCMP-Setup.exe** (or **QCMP-Setup-" + version + ".zip** if your browser blocks .exe files) "
+              "and run it: it finds the game through Steam and installs the mod. Windows may say the publisher is "
+              "unknown: More info > Run anyway.\n\n"
+              "To install by hand, unzip **QCMP-mod.zip** into the game folder. Everyone who plays together needs "
+              "the same version."
+          )
+          open("release-notes.md", "w", encoding="utf-8").write(notes)
+          ref = os.environ["GITHUB_REF"]
+          tag = ref[len("refs/tags/"):] if ref.startswith("refs/tags/") else "v" + version
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"tag={tag}\nversion={version}\n")
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.notes.outputs.tag }}
+          name: QCMP ${{ steps.notes.outputs.version }}
+          body_path: release-notes.md
+          files: |
+            build/QCMP-Setup.exe
+            build/QCMP-Setup-*.zip
+            build/QCMP-mod.zip

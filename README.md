@@ -12,6 +12,9 @@ and removing it puts everything back.
 
 ## Install
 
+**Download:** [latest release](https://github.com/XEDGit/Quadrillion-Carrots-MP-mod/releases/latest)
+(`QCMP-Setup.exe`, or `QCMP-mod.zip` to install by hand).
+
 **Players:** run `QCMP-Setup.exe`. It finds the game through Steam (or asks for the folder), installs the mod, and
 shows up in Windows' Installed apps for uninstalling. Running it again updates the mod (settings are kept) or removes
 it. Windows may warn about an unknown publisher (the setup isn't signed): More info > Run anyway. Silent use:
@@ -40,7 +43,8 @@ and hooks game methods with [MinHook](https://github.com/TsudaKageyu/minhook) (t
    `python harness/qc.py package` makes `build/QCMP-mod.zip` for players. Deploying over a settings file from
    before Steam multiplayer (it had `role = off`) upgrades it and keeps the old one as `qcmp.ini.old`.
 4. Releasing: change `VERSION` (MAJOR.MINOR.PATCH), add a `CHANGELOG.md` entry, build, test, package, commit and
-   tag `v<version>`. The mod, the setup and Windows' Installed apps all take the version from that file. Bump
+   tag `v<version>`. Pushing the tag to GitHub builds the setup and the zip there and publishes them as a Release
+   with that version's changelog (`.github/workflows/release.yml`). The mod, the setup and Windows' Installed apps all take the version from that file. Bump
    `Net.ProtocolVersion` whenever the network messages change: a host then turns away older mods and tells them
    which version it has.
 
