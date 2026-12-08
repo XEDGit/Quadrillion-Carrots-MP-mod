@@ -83,6 +83,7 @@ internal static unsafe partial class Sync
     {
         _loadingDepth++;
         ForgetLooseCarrots(); // carrot ids repeat from world to world: nothing pending may carry over
+        ForgetManagers();
         try { ((delegate* unmanaged<nint, nint, nint, nint, void>)_regenerateOrig)(managers, fields, save, method); }
         finally { _loadingDepth--; }
     }

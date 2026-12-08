@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.13 (unreleased)
+
+- Fixed: friends of a host digging lots of carrots got long freezes (seconds at a time). For every carrot dug by
+  someone else the game searched the whole scene for the carrot fields, up to three times, and since 1.0.12 those
+  carrots arrive many at once. The fields and the tool used to knock carrots out are now looked up once and kept.
+  Works with 1.0.12 players, but everyone should update: the friends are the ones who need it most.
+
 ## 1.0.12 (2026-12-08)
 
 - The robot beacon is shared: there is one beacon for everyone and the last one placed wins. Whoever places it, the

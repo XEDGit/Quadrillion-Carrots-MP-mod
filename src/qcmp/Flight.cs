@@ -137,7 +137,7 @@ internal static unsafe partial class Sync
             var r = Il2Cpp.Target(p.Handle);
             if (!Unity.Alive(r) || p.Puppeted || *(int*)(r + _robotTypeOff) != 2 || *(byte*)(r + _robotPurchasedOff) == 0) continue;
             seen.Add(r);
-            managers ??= Managers().Select(m => (m, ManagerName(m))).ToList();
+            managers ??= ManagerEntries();
             var center = *(Vec3*)Il2Cpp.Unbox(Il2Cpp.Invoke(_robotPickupCenter, r));
             var cur = LooseNear(managers, center);
             if (RobotCollected.Remove(r) && LooseAround.TryGetValue(r, out var prev))
@@ -315,7 +315,6 @@ internal static unsafe partial class Sync
         return false;
     }
 
-    private static nint ManagerByName(string name) => Managers().FirstOrDefault(m => ManagerName(m) == name);
 
     private static bool ApplyFlightEvent(Ev kind, BinaryReader r)
     {

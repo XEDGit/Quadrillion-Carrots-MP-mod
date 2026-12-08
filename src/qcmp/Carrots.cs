@@ -70,10 +70,64 @@ internal static unsafe partial class Sync
         catch (Exception e) { Log.Error("SaveDugUp hook", e); }
     }
 
-    private static List<nint> Managers()
+    // The carrot managers, looked up once and kept: FindObjectsByType searches the whole scene, and every carrot
+    // event used to run it (two or three times for a knocked-out carrot). Hundreds of carrot events arriving in one
+    // frame then froze the game for seconds (1.0.12, friends of a host digging with big tools).
+    private static readonly List<(nint handle, string name)> _managerCache = new();
+    private static float _managerCacheUntil = -1;
+    private static int _managerCheckedFrame = -1;
+    private const float ManagerCacheSeconds = 5f;
+
+    /// <summary>Forget the kept managers (a world is being made: they may be replaced).</summary>
+    private static void ForgetManagers()
     {
-        int includeInactive = 1;
-        return Il2Cpp.ArrayItems(Il2Cpp.Invoke(_findObjectsByType, 0, Il2Cpp.TypeObject(_cmbClass), (nint)(&includeInactive)));
+        foreach (var (h, _) in _managerCache) Il2Cpp.Free(h);
+        _managerCache.Clear();
+        _managerCacheUntil = -1;
+        _managerCheckedFrame = -1;
+    }
+
+    private static List<(nint m, string name)> ManagerEntries(bool fresh = false)
+    {
+        float now = Unity.RealTime;
+        bool stale = fresh || now >= _managerCacheUntil;
+        if (!stale)
+        {
+            int frame = Unity.FrameCount;
+            if (frame != _managerCheckedFrame)
+            {
+                _managerCheckedFrame = frame;
+                foreach (var (h, _) in _managerCache)
+                    if (!Unity.Alive(Il2Cpp.Target(h))) { stale = true; break; }
+            }
+        }
+        if (stale)
+        {
+            ForgetManagers();
+            int includeInactive = 1;
+            foreach (var m in Il2Cpp.ArrayItems(Il2Cpp.Invoke(_findObjectsByType, 0, Il2Cpp.TypeObject(_cmbClass), (nint)(&includeInactive))))
+                _managerCache.Add((Il2Cpp.Pin(m), ManagerName(m)));
+            _managerCacheUntil = now + ManagerCacheSeconds;
+            _managerCheckedFrame = Unity.FrameCount;
+        }
+        var res = new List<(nint, string)>(_managerCache.Count);
+        foreach (var (h, name) in _managerCache)
+        {
+            var m = Il2Cpp.Target(h);
+            if (m != 0) res.Add((m, name));
+        }
+        return res;
+    }
+
+    private static List<nint> Managers() => ManagerEntries().Select(e => e.m).ToList();
+
+    private static nint ManagerByName(string name)
+    {
+        foreach (var (m, n) in ManagerEntries()) if (n == name) return m;
+        // Not there: maybe a manager came since the last look. Look again, but not more than once a second.
+        if (Unity.RealTime < _managerCacheUntil - ManagerCacheSeconds + 1f) return 0;
+        foreach (var (m, n) in ManagerEntries(fresh: true)) if (n == name) return m;
+        return 0;
     }
 
     /// <summary>NativeList&lt;int&gt; field: pointer to UnsafeList&lt;int&gt; { int* Ptr; int Length; ... }.</summary>
@@ -121,14 +175,24 @@ internal static unsafe partial class Sync
     /// <summary>A tool to knock carrots out with that doesn't pick them up: the fork (ToolType 1), else any.</summary>
     private static nint DropTool()
     {
-        nint any = 0;
+        // Kept like the managers: a scene search for every knocked-out carrot was too slow.
+        var kept = Il2Cpp.Target(_dropToolHandle);
+        int frame = Unity.FrameCount;
+        if (kept != 0 && (frame == _dropToolCheckedFrame || Unity.Alive(kept))) { _dropToolCheckedFrame = frame; return kept; }
+        Il2Cpp.Free(_dropToolHandle);
+        _dropToolHandle = 0;
+        nint any = 0, found = 0;
         foreach (var t in FindAll(_toolClass))
         {
-            if (Il2Cpp.UnboxValue<int>(Il2Cpp.Invoke(_toolGetType, t)) == 1) return t;
+            if (Il2Cpp.UnboxValue<int>(Il2Cpp.Invoke(_toolGetType, t)) == 1) { found = t; break; }
             if (any == 0) any = t;
         }
-        return any;
+        if (found == 0) found = any;
+        if (found != 0) { _dropToolHandle = Il2Cpp.Pin(found); _dropToolCheckedFrame = frame; }
+        return found;
     }
+    private static nint _dropToolHandle;
+    private static int _dropToolCheckedFrame = -1;
 
     /// <summary>How a CarrotDug carrot left the ground: picked up by the digger, knocked out to lie there (the others
     /// knock it out too), launched by a blast (the others' replay of the blast launched it already), or plain (a
@@ -138,7 +202,7 @@ internal static unsafe partial class Sync
     private static void ApplyCarrotDug(string managerName, int pid, int fieldId, byte how = DugPlain)
     {
         bool dropped = how == DugDropped;
-        var manager = Managers().FirstOrDefault(m => ManagerName(m) == managerName);
+        var manager = ManagerByName(managerName);
         if (manager == 0) { Log.Warn($"carrot {pid}: no manager '{managerName}'"); return; }
         if (IsCollected(manager, pid))
         {
