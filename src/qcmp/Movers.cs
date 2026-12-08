@@ -41,6 +41,7 @@ internal static unsafe partial class Sync
         InitRobots();
         InitElevators();
         try { InitPropellers(); } catch (Exception e) { Log.Error("propellers init", e); }
+        try { InitBeacons(); } catch (Exception e) { Log.Error("beacon init", e); }
         InitCreatures();
         if (Probe) InitProbe();
     }
@@ -126,7 +127,7 @@ internal static unsafe partial class Sync
         }
     }
 
-    private static bool ApplyMoverEvent(Ev kind, BinaryReader r) => ApplyFlightEvent(kind, r) || ApplyBoxEvent(kind, r) || ApplyRobotEvent(kind, r) || ApplyCreatureEvent(kind, r) || ApplyElevatorEvent(kind, r) || ApplyPropellerEvent(kind, r);
+    private static bool ApplyMoverEvent(Ev kind, BinaryReader r) => ApplyFlightEvent(kind, r) || ApplyBoxEvent(kind, r) || ApplyRobotEvent(kind, r) || ApplyCreatureEvent(kind, r) || ApplyElevatorEvent(kind, r) || ApplyPropellerEvent(kind, r) || ApplyBeaconEvent(kind, r);
 
     private static bool? HandleMoverCommand(string cmd, JsonElement req, Utf8JsonWriter w)
     {
@@ -134,6 +135,7 @@ internal static unsafe partial class Sync
         if (HandleCreatureCommand(cmd, req, w) is bool creature) return creature;
         if (HandleElevatorCommand(cmd, req, w) is bool lift) return lift;
         if (HandlePropellerCommand(cmd, req, w) is bool prop) return prop;
+        if (HandleBeaconCommand(cmd, req, w) is bool beacon) return beacon;
         switch (cmd)
         {
             case "entities":

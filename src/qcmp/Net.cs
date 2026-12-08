@@ -9,7 +9,7 @@ internal enum MsgType : byte
     State = 3,     // any: playerId, seq, pos, yaw, pitch, flags
     Bye = 4,       // any: playerId
     Name = 5,      // host -> clients: playerId, name
-    Event = 6,     // reliable game event: seq, origin, len, payload
+    Event = 6,     // reliable game events, packed: first seq, count, then per event origin, len, payload
     Ack = 7,       // cumulative ack: seq
     Reset = 8,     // host -> unknown sender: "I don't know you (any more), say Hello again"
     Reject = 9,    // host -> client: protoVersion, host mod version (the client's mod doesn't fit)
@@ -44,7 +44,7 @@ internal sealed class Peer
 /// </summary>
 internal sealed class Net : IDisposable
 {
-    public const byte ProtocolVersion = 5; // 3: chat, inventory events moved to 30/31; 4: compressed world; 5: box table with places, how each dug carrot left the ground
+    public const byte ProtocolVersion = 7; // 7: events packed several to a datagram; 6: robot beacon; 3: chat, inventory events moved to 30/31; 4: compressed world; 5: box table with places, how each dug carrot left the ground
     public const int MaxClients = 16;
     /// <summary>Silence after which a player (or, on a client, the host) counts as gone.</summary>
     public static int TimeoutMs = 15000;
@@ -112,16 +112,16 @@ internal sealed class Net : IDisposable
         if (IsHost)
         {
             foreach (var p in Peers.Values)
-                if (p.EndPoint != null && p.Link.Wrap(MyId, payload, NowMs) is { } pk) Send(p.EndPoint.Value, pk);
+                if (p.EndPoint != null) p.Link.Enqueue(MyId, payload);
         }
-        else if (_hostLink.Wrap(MyId, payload, NowMs) is { } hk) Send(_hostEp, hk);
+        else _hostLink.Enqueue(MyId, payload);
     }
 
     /// <summary>Host only: sends a game event to one client.</summary>
     public void SendEventTo(byte peerId, byte[] payload)
     {
         if (IsHost && Peers.TryGetValue(peerId, out var p) && p.EndPoint != null)
-            if (p.Link.Wrap(MyId, payload, NowMs) is { } pk) Send(p.EndPoint.Value, pk);
+            p.Link.Enqueue(MyId, payload);
     }
 
     /// <summary>Host only: an unreliable stream packet to one client.</summary>
@@ -182,7 +182,7 @@ internal sealed class Net : IDisposable
         {
             foreach (var p in Peers.Values)
                 if (p.EndPoint != null)
-                    foreach (var pkt in p.Link.DueResends(NowMs)) Send(p.EndPoint.Value, pkt);
+                    foreach (var pkt in p.Link.Flush(NowMs)) Send(p.EndPoint.Value, pkt);
             if (NowMs - _lastBacklogLogMs >= 3000)
             {
                 _lastBacklogLogMs = NowMs;
@@ -194,7 +194,7 @@ internal sealed class Net : IDisposable
         }
         else if (MyId != 0)
         {
-            foreach (var pkt in _hostLink.DueResends(NowMs)) Send(_hostEp, pkt);
+            foreach (var pkt in _hostLink.Flush(NowMs)) Send(_hostEp, pkt);
         }
 
         if (!IsHost && MyId == 0 && NowMs - _lastHelloMs > 1000)
@@ -353,10 +353,7 @@ internal sealed class Net : IDisposable
             }
             case MsgType.Event:
             {
-                var seq = r.ReadUInt32();
-                var origin = r.ReadByte();
-                var len = r.ReadUInt16();
-                var payload = r.ReadBytes(len);
+                var events = ReliableLink.Unpack(r);
                 ReliableLink link;
                 Peer? from = null;
                 if (IsHost)
@@ -367,16 +364,17 @@ internal sealed class Net : IDisposable
                     link = from.Link;
                 }
                 else link = _hostLink;
-                var (ready, ack) = link.Receive(seq, origin, payload);
-                var ackPkt = Build(MsgType.Ack, w => w.Write(ack));
-                Send(ep, ackPkt);
+                var ready = new List<(byte origin, byte[] payload)>();
+                foreach (var (seq, origin, payload) in events) ready.AddRange(link.Receive(seq, origin, payload));
+                var ack = link.Delivered;
+                Send(ep, Build(MsgType.Ack, w => w.Write(ack)));
                 foreach (var (o, pl) in ready)
                 {
                     if (IsHost && (ShouldRelay == null || ShouldRelay(pl)))
                     {
                         // Relay to every other client, keeping the original author.
                         foreach (var p in Peers.Values)
-                            if (p != from && p.EndPoint != null && p.Link.Wrap(o, pl, NowMs) is { } rk) Send(p.EndPoint.Value, rk);
+                            if (p != from && p.EndPoint != null) p.Link.Enqueue(o, pl);
                     }
                     try { OnEvent?.Invoke(o, pl); }
                     catch (Exception e) { Log.Error("event handler", e); }
@@ -495,6 +493,9 @@ internal sealed class Net : IDisposable
     {
         try
         {
+            // Events still waiting go out first (as far as the window allows), as they did when each was sent at once.
+            if (IsHost) { foreach (var p in Peers.Values) if (p.EndPoint != null) foreach (var pkt in p.Link.Flush(NowMs)) Send(p.EndPoint.Value, pkt); }
+            else if (Connected) foreach (var pkt in _hostLink.Flush(NowMs)) Send(_hostEp, pkt);
             var bye = Build(MsgType.Bye, w => w.Write(MyId));
             if (IsHost) Broadcast(bye, null); else if (Connected) Send(_hostEp, bye);
         }

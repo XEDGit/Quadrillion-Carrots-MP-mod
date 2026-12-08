@@ -80,6 +80,7 @@ def mod_version() -> str:
 
 
 def deploy() -> None:
+    refuse_if_playing()
     if game_pids():
         kill_all()
         time.sleep(2)
@@ -236,7 +237,11 @@ def launch(role: str, ctrl: int, tag: str, width: int = 960, height: int = 540, 
             "-logFile", str(run_dir / "unity.log")]
     if x is not None:
         args += ["-monitor", "1"]
+    refuse_if_playing()
     proc = subprocess.Popen(args, cwd=str(GAME_DIR), env=env)
+    RUNS.mkdir(exist_ok=True)
+    with open(LAUNCHED, "a") as f:
+        f.write(f" {proc.pid}")
     print(f"launched {tag} pid={proc.pid} role={role} ctrl={ctrl}")
     return proc
 
@@ -247,8 +252,40 @@ def game_pids() -> list[int]:
     return [int(line.split(",")[1].strip('"')) for line in out.splitlines() if line.startswith('"')]
 
 
+LAUNCHED = RUNS / "launched-pids.txt"
+
+
+def _launched() -> set[int]:
+    try:
+        return {int(x) for x in LAUNCHED.read_text().split()}
+    except (OSError, ValueError):
+        return set()
+
+
+def players_game() -> list[int]:
+    """Copies of the game running that the tests didn't start: someone is playing."""
+    ours = _launched()
+    return [p for p in game_pids() if p not in ours]
+
+
+def refuse_if_playing() -> None:
+    """Never close or overwrite a game someone is playing. QC_FORCE=1 overrides."""
+    if os.environ.get("QC_FORCE") == "1":
+        return
+    if players_game():
+        raise SystemExit("The game is running and the tests didn't start it (someone is playing): close it first, "
+                         "or set QC_FORCE=1.")
+
+
 def kill_all() -> None:
-    subprocess.run(["taskkill", "/F", "/IM", EXE.name], capture_output=True)
+    """Closes only the copies the tests started (never a game someone is playing)."""
+    ours = _launched()
+    for pid in game_pids():
+        if pid in ours or os.environ.get("QC_FORCE") == "1":
+            subprocess.run(["taskkill", "/F", "/PID", str(pid)], capture_output=True)
+    alive = set(game_pids())
+    RUNS.mkdir(exist_ok=True)
+    LAUNCHED.write_text(" ".join(str(p) for p in ours & alive))
 
 
 class Ctl:
@@ -366,7 +403,7 @@ def _common_lock_path() -> str:
 # (tests.py, QC_SHARED=1). OWN_LAUNCH_TESTS start the game with broken settings, so they launch their own copies
 # afterwards; OFFLINE_TESTS need no game at all.
 SHARED_TESTS = ["presence", "economy", "carrots", "tool", "join", "world", "popup", "interactables", "avatar", "inventory",
-                "purchases", "flight", "boxes", "boxjoin", "robots", "robotcarry", "robotcollect", "propeller",
+                "purchases", "flight", "boxes", "boxjoin", "robots", "robotcarry", "robotcollect", "propeller", "beacon",
                 "elevator", "hatch", "explosion", "blastpickup", "drops", "fieldsettle", "settlebig", "pause",
                 "creatures", "chat", "bigjoin", "reconnect"]  # reconnect stops the hosting: keep it last
 OWN_LAUNCH_TESTS = ["safety", "ipjoin"]
@@ -379,6 +416,7 @@ def suite(names: list[str] | None, build_first: bool) -> bool:
     once as client for all the shared tests. Writes runs/suite-*/console.log and summary.txt."""
     out = RUNS / ("suite-" + time.strftime("%Y%m%d-%H%M%S"))
     out.mkdir(parents=True, exist_ok=True)
+    refuse_if_playing()
     with test_lock("suite"):
         if build_first:
             build()

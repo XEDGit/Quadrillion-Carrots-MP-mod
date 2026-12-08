@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.12 (2026-12-08)
+
+- The robot beacon is shared: there is one beacon for everyone and the last one placed wins. Whoever places it, the
+  previous one goes away for everyone and the robots head to the new one (before, a friend's beacon stayed next to
+  yours and robots ignored it).
+- Fixed: with friends digging lots of carrots at once (big tools, robots) the game got slower and slower and friends
+  saw the world later and later. Every dug carrot went out as its own network packet and only a few could travel at
+  once, so tens of thousands piled up. Events now travel packed together (about 30 carrots per packet), the queue no
+  longer gets scanned whole on every reply, and the sending rate no longer gets stuck at its lowest. Everyone needs
+  1.0.12: older versions can't join a 1.0.12 host.
+
 ## 1.0.11 (2026-12-08)
 
 - Play by IP address, no Steam needed:

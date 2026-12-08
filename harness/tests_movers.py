@@ -810,3 +810,82 @@ def _wait_for(pred, timeout: float):
             return True
         time.sleep(0.3)
     return False
+
+
+def test_beacon(keep: bool = False) -> bool:
+    """The robot beacon is one for everyone: whoever places it last, both games show only that one and the host's
+    robots go to it."""
+    from tests import _check, _wait  # defined after tests.py imports this module
+    ok = True
+    hp, cp, h, c = start_pair()
+    try:
+        c.wait_for(lambda s: (p := _peer(s, 0)) is not None and p["in_game"], "client sees host", 30)
+        me = h.call("state")["player"]["pos"]
+        hr, _ = _robots(h)
+        near = sorted((r for r in hr.values() if not r["purchased"]), key=lambda r: _dist(r["pos"], me))[:3]
+        h.call("earn", amount=500_000)
+        time.sleep(1.5)
+        for r in near:
+            h.call("robot_call", id=r["id"], method="Interact")
+        time.sleep(3)
+        bought = [r["id"] for r in near]
+        _log(f"bought {len(bought)} robots near {me}")
+
+        def beacon(ctl):
+            return ctl.call("beacon")["beacon"]
+
+        def close(a, b, d=2.0):
+            return a is not None and b is not None and _dist(a, b) <= d
+
+        def place_near(who, ctl, center, avoid=None):
+            """Places the beacon on the first spot around center the game accepts (ground near the player)."""
+            for radius in (3, 5, 8, 12):
+                for k in range(8):
+                    a = k * math.pi / 4
+                    at = [center[0] + math.cos(a) * radius, center[1], center[2] + math.sin(a) * radius]
+                    if avoid is not None and _dist(at, avoid) < 5:
+                        continue
+                    res = ctl.call("beacon_place", pos=at)
+                    if res.get("placed"):
+                        _log(f"{who} places the beacon at {[round(v, 1) for v in at]}: {res['beacon']}")
+                        return res["beacon"]["pos"]
+            _log(f"FAIL: the {who}'s game accepted no spot for the beacon around {center}")
+            return None
+
+        cme = c.call("state")["player"]["pos"]
+        spot_a = spot_b = None
+        for who, placer, center in (("host", h, me), ("client", c, cme), ("host", h, me)):
+            mine = place_near(who, placer, center, avoid=spot_a if who == "client" else None)
+            if mine is None:
+                ok = False
+                continue
+            if who == "host" and spot_a is None:
+                spot_a = mine
+            elif who == "client":
+                spot_b = mine
+            last = mine
+
+            def agree():
+                hb, cb = beacon(h), beacon(c)
+                return (close(hb.get("pos"), mine) and close(cb.get("pos"), mine)
+                        and hb["lamps"] == 1 and cb["lamps"] == 1)
+            got = _wait(agree, timeout=8)
+            hb, cb = beacon(h), beacon(c)
+            _log(f"  host={hb} client={cb}")
+            ok &= _check(bool(got), f"after the {who} placed it, both games show one beacon, at the same spot")
+            ok &= _check(hb.get("robots", 0) > 0, f"the host's robots were sent to the {who}'s beacon")
+        if spot_a is None:
+            raise RuntimeError("no beacon spot found")
+        spot_a = last
+        # The robots actually go there: the last beacon is at spot_a, so they end up near it.
+        far = lambda: [i for i in bought if _dist(_robots(h)[0][i]["pos"], spot_a) > 6]
+        left = _wait(lambda: not far(), timeout=25, interval=1.0)
+        ok &= _check(bool(left), f"the robots walked to the last beacon (still far: {far()})")
+    except Exception as e:  # noqa: BLE001
+        _log(f"FAIL: {e}")
+        ok = False
+    finally:
+        if not keep:
+            qc.kill_all()
+    _log("PASS" if ok else "FAIL")
+    return bool(ok)
