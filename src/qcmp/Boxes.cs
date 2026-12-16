@@ -39,10 +39,10 @@ internal static unsafe partial class Sync
         _rbSetKinematic = Il2Cpp.Method(Il2Cpp.Class("UnityEngine.PhysicsModule", "UnityEngine", "Rigidbody"), "set_isKinematic", 1);
         _boxGetByField = Il2Cpp.Method(_boxClass, "get_CarrotsByField", 0);
         _boxSetCarrots = Il2Cpp.Method(_boxClass, "SetCarrots", 2);
-        _spawnBoxAt = Il2Cpp.Method(_worldServiceClass, "SpawnCarrotBoxAt", 4);
+        _spawnBoxAt = Il2Cpp.Method(_worldServiceClass, "SpawnCarrotBoxAt", 5);
         _despawnBox = Il2Cpp.Method(_worldServiceClass, "DespawnCarrotBox", 1);
         _spawnBoxAtOrig = Hooks.Install(_spawnBoxAt,
-            (nint)(delegate* unmanaged<nint, Vec3*, Quat*, int, nint, nint, nint>)&SpawnBoxHook, "WorldService.SpawnCarrotBoxAt");
+            (nint)(delegate* unmanaged<nint, Vec3*, Quat*, int, nint, nint, nint, nint>)&SpawnBoxHook, "WorldService.SpawnCarrotBoxAt");
         _despawnBoxOrig = Hooks.Install(_despawnBox,
             (nint)(delegate* unmanaged<nint, nint, nint, void>)&DespawnBoxHook, "WorldService.DespawnCarrotBox");
         _tryCarryBoxOrig = Hooks.Install(Il2Cpp.Method(_inventoryClass, "TryCarryBox", 2),
@@ -107,9 +107,10 @@ internal static unsafe partial class Sync
     private static bool _applyingBox;
 
     [UnmanagedCallersOnly]
-    private static nint SpawnBoxHook(nint self, Vec3* pos, Quat* rot, int amount, nint byField, nint method)
+    private static nint SpawnBoxHook(nint self, Vec3* pos, Quat* rot, int amount, nint byField, nint motion, nint method)
     {
-        var box = ((delegate* unmanaged<nint, Vec3*, Quat*, int, nint, nint, nint>)_spawnBoxAtOrig)(self, pos, rot, amount, byField, method);
+        // motion: DropMotion?, by reference (how a new box drops in; the others only follow its position)
+        var box = ((delegate* unmanaged<nint, Vec3*, Quat*, int, nint, nint, nint, nint>)_spawnBoxAtOrig)(self, pos, rot, amount, byField, motion, method);
         try
         {
             if (box == 0 || _applyingBox || _net == null || _applyingRemote || _loadingDepth > 0 || WorldBusy()) return box;
@@ -189,7 +190,7 @@ internal static unsafe partial class Sync
     private static float LocalCoins()
     {
         var inv = Inventory();
-        return inv == 0 ? 0 : *(float*)(*(nint*)(inv + _invCoinsOff) + _statValueOff);
+        return inv == 0 ? 0 : StatFloat(*(nint*)(inv + _invCoinsOff));
     }
 
     /// <summary>
@@ -252,8 +253,10 @@ internal static unsafe partial class Sync
                 var world = Il2Cpp.Invoke(_gameGetWorld, 0);
                 if (world == 0) return true;
                 nint box;
+                var noMotion = stackalloc byte[256]; // an empty DropMotion?
+                new Span<byte>(noMotion, 256).Clear();
                 _applyingBox = true;
-                try { box = Il2Cpp.Invoke(_spawnBoxAt, world, (nint)(&p), (nint)(&q), (nint)(&amount), fields.Length > 0 ? IntArray(fields) : 0); }
+                try { box = Il2Cpp.Invoke(_spawnBoxAt, world, (nint)(&p), (nint)(&q), (nint)(&amount), fields.Length > 0 ? IntArray(fields) : 0, (nint)noMotion); }
                 finally { _applyingBox = false; }
                 if (box == 0) { Log.Warn($"box {id:X}: spawn failed"); return true; }
                 var nb = Register(box, id, (byte)(id >> 24));

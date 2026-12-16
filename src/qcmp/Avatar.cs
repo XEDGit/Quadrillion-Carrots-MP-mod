@@ -28,12 +28,6 @@ internal sealed unsafe class RemoteAvatar
     private static nint _skin, _dark, _orange, _pants;
     private static readonly Dictionary<int, nint> ShirtMats = new();
 
-    private static readonly Unity.Color[] Shirts =
-    [
-        new(0.95f, 0.95f, 0.95f), new(0.25f, 0.55f, 1f), new(0.3f, 0.85f, 0.35f), new(0.95f, 0.3f, 0.3f),
-        new(0.8f, 0.4f, 0.95f), new(1f, 0.85f, 0.2f), new(0.2f, 0.9f, 0.9f), new(0.55f, 0.35f, 0.2f),
-    ];
-
     private static nint Mat(ref nint cache, Unity.Color c)
     {
         if (cache == 0) cache = Il2Cpp.Pin(Unity.MakeMaterial(c));
@@ -72,8 +66,8 @@ internal sealed unsafe class RemoteAvatar
             dark = Mat(ref _dark, new Unity.Color(0.08f, 0.08f, 0.1f));
             orange = Mat(ref _orange, new Unity.Color(1f, 0.5f, 0.08f));
             pants = Mat(ref _pants, new Unity.Color(0.22f, 0.27f, 0.4f));
-            int ci = id % Shirts.Length;
-            if (!ShirtMats.TryGetValue(ci, out var sh)) ShirtMats[ci] = sh = Il2Cpp.Pin(Unity.MakeMaterial(Shirts[ci]));
+            int ci = PlayerColors.Index(id);
+            if (!ShirtMats.TryGetValue(ci, out var sh)) ShirtMats[ci] = sh = Il2Cpp.Pin(Unity.MakeMaterial(PlayerColors.For(id)));
             shirt = Il2Cpp.Target(sh);
         }
         catch (Exception e) { Log.Error("avatar materials", e); }
@@ -108,6 +102,9 @@ internal sealed unsafe class RemoteAvatar
         Part(Unity.Primitive.Cube, "Brim", a._head, new Vec3(0, 0.26f, 0.17f), new Vec3(0.3f, 0.03f, 0.16f), shirt);
         // Where that player's first-person camera is: the held tool is posed relative to it.
         a._view = Pivot("View", a._head, new Vec3(0, 0.12f, 0));
+        a._id = id;
+        try { a.BuildTag(); }
+        catch (Exception e) { _tagBroken = true; Log.Error("avatar name tag (names hidden)", e); }
         Log.Info($"spawned avatar for player {id}");
         return a;
     }
@@ -127,6 +124,83 @@ internal sealed unsafe class RemoteAvatar
         Il2Cpp.Free(_rootHandle);
         Il2Cpp.Free(_toolHandle);
         _rootHandle = _toolHandle = 0;
+    }
+
+    // ---------------------------------------------------------------- name above the head
+
+    private const float TagHeight = 2.2f;   // above the feet: a little over the cap
+    private byte _id;
+    private nint _tag, _tagText;            // the tag's transform and its TextMeshPro
+    private string _tagName = "";
+    private static bool _tagBroken;
+    /// <summary>The name shown above the head ("" if the tag couldn't be made).</summary>
+    public string TagText => _tagText != 0 && !_tagBroken ? _tagName : "";
+    private static nint _tmp3dClass, _tmpSetText, _tmpSetSize, _tmpSetAlign, _tmpSetFont, _tmpSetWrap, _tmpSetStyle, _tmpSetOutline;
+
+    private static void InitTag()
+    {
+        const string asm = "Unity.TextMeshPro";
+        var text = Il2Cpp.Class(asm, "TMPro", "TMP_Text");
+        _tmpSetText = Il2Cpp.Method(text, "set_text", 1);
+        _tmpSetSize = Il2Cpp.Method(text, "set_fontSize", 1);
+        _tmpSetAlign = Il2Cpp.Method(text, "set_alignment", 1);
+        _tmpSetFont = Il2Cpp.Method(text, "set_font", 1);
+        _tmpSetWrap = Il2Cpp.Method(text, "set_textWrappingMode", 1);
+        _tmpSetStyle = Il2Cpp.Method(text, "set_fontStyle", 1);
+        _tmpSetOutline = Il2Cpp.Method(text, "set_outlineWidth", 1);
+        _tmp3dClass = Il2Cpp.Class(asm, "TMPro", "TextMeshPro"); // the world-space one (not the UI one)
+    }
+
+    private void BuildTag()
+    {
+        if (_tagBroken) return;
+        if (_tmp3dClass == 0) InitTag();
+        var go = Unity.NewGameObject("NameTag");
+        _tag = Unity.GameObjectTransform(go);
+        Unity.SetParent(_tag, _root, false);
+        Unity.SetLocalPosition(_tag, new Vec3(0, TagHeight, 0));
+        var tmp = Unity.AddComponent(go, _tmp3dClass);
+        _tag = Unity.GameObjectTransform(go); // TextMeshPro swaps in a RectTransform
+        var font = Menu.TextFont();
+        if (font != 0) Il2Cpp.Invoke(_tmpSetFont, tmp, font);
+        float size = 2.4f;    // about a quarter of a metre tall
+        Il2Cpp.Invoke(_tmpSetSize, tmp, (nint)(&size));
+        int align = 514;      // Center
+        Il2Cpp.Invoke(_tmpSetAlign, tmp, (nint)(&align));
+        int wrap = 0;         // NoWrap
+        Il2Cpp.Invoke(_tmpSetWrap, tmp, (nint)(&wrap));
+        int bold = 1;
+        Il2Cpp.Invoke(_tmpSetStyle, tmp, (nint)(&bold));
+        try { float outline = 0.25f; Il2Cpp.Invoke(_tmpSetOutline, tmp, (nint)(&outline)); } // dark rim: readable on sky and grass
+        catch (Exception e) { Log.Error("avatar name tag outline", e); }
+        _tagText = tmp;
+    }
+
+    /// <summary>Every frame after Update: shows the player's name in their colour, turned to face our camera.</summary>
+    public void UpdateTag(string name, nint camera)
+    {
+        if (_tagBroken || _tagText == 0) return;
+        try
+        {
+            if (name != _tagName)
+            {
+                _tagName = name;
+                var shown = name.Length > 0 ? name : $"Player {_id}";
+                Il2Cpp.Invoke(Il2Cpp.Virtual(_tagText, _tmpSetText), _tagText,
+                    Il2Cpp.NewString($"<color={PlayerColors.Hex(_id)}>{Menu.Plain(shown)}</color>"));
+            }
+            Unity.SetLocalPosition(_tag, new Vec3(0, TagHeight - 0.38f * _crouch, 0));
+            if (camera == 0) return;
+            Unity.SetRotation(_tag, Unity.GetRotation(camera)); // face the screen
+            // Grow with distance so a far away name can still be read.
+            float k = Math.Clamp(Unity.GetPosition(camera).DistanceTo(Unity.GetPosition(_tag)) / 12f, 1f, 6f);
+            Unity.SetLocalScale(_tag, new Vec3(k, k, k));
+        }
+        catch (Exception e)
+        {
+            _tagBroken = true;
+            Log.Error("avatar name tag (names hidden)", e);
+        }
     }
 
     // ---------------------------------------------------------------- tool copy

@@ -32,6 +32,20 @@ internal static class Session
     /// own settings, achievements and New Game+ state).</summary>
     public static bool RedirectAll { get; private set; }
 
+    private static void SetSaves(string dir)
+    {
+        // Guard first, so there's no moment in which the real save is open to writes meant for another world.
+        Saves.Guard(dir, _cfg.SaveDirSet);
+        SaveRedirect = dir;
+        RedirectAll = _cfg.SaveDirSet;
+    }
+
+    public static void SetSavesFrom(Config cfg)
+    {
+        _cfg = cfg;
+        SetSaves(cfg.SaveDir);
+    }
+
     private static Config _cfg = new();
     private static string _modDir = "";
     private static ulong _call;
@@ -46,8 +60,7 @@ internal static class Session
     public static void InitSavesOnly(Config cfg)
     {
         _cfg = cfg;
-        SaveRedirect = cfg.SaveDir;
-        RedirectAll = cfg.SaveDirSet;
+        SetSaves(cfg.SaveDir);
     }
 
     public static void Init(Config cfg, string modDir)
@@ -55,8 +68,7 @@ internal static class Session
         _cfg = cfg;
         _modDir = modDir;
         SteamMode = cfg.Role == "steam";
-        SaveRedirect = cfg.SaveDir;
-        RedirectAll = cfg.SaveDirSet;
+        SetSaves(cfg.SaveDir);
         if (cfg.Role is "host" or "client")
         {
             _clientWorld = cfg.Role == "client";
@@ -172,8 +184,7 @@ internal static class Session
             ulong addr = UdpTransport.Address(host, port);
             t = new UdpTransport(0);
             _clientWorld = true;
-            SaveRedirect = _cfg.SaveDir.Length > 0 ? _cfg.SaveDir : ClientSaveDir;
-            RedirectAll = _cfg.SaveDirSet;
+            SetSaves(_cfg.SaveDir.Length > 0 ? _cfg.SaveDir : ClientSaveDir);
             Directory.CreateDirectory(SaveRedirect);
             Start(new Net(t, false, addr, MyName));
             State = Phase.Client;
@@ -290,8 +301,7 @@ internal static class Session
         if (_clientWorld && Net == null && State == Phase.Idle && scene == "Menu")
         {
             _clientWorld = false;
-            SaveRedirect = _cfg.SaveDir;
-            RedirectAll = _cfg.SaveDirSet;
+            SetSaves(_cfg.SaveDir);
             Log.Info($"session: saves back to {(SaveRedirect.Length > 0 ? SaveRedirect : "the normal save folder")}");
             Sync.ReloadSave();
         }
@@ -430,8 +440,7 @@ internal static class Session
         if (name.Length > 0) HostName = name;
         // From here on the world on disk is the host's, never the player's own save.
         _clientWorld = true;
-        SaveRedirect = _cfg.SaveDir.Length > 0 ? _cfg.SaveDir : ClientSaveDir;
-        RedirectAll = _cfg.SaveDirSet;
+        SetSaves(_cfg.SaveDir.Length > 0 ? _cfg.SaveDir : ClientSaveDir);
         Directory.CreateDirectory(SaveRedirect);
         Steam.SetRichPresence("connect", $"+connect_lobby {lobby}");
         Steam.SetRichPresence("status", $"Playing with {HostName}");

@@ -143,13 +143,7 @@ def start_pair(fresh: bool = True):
         _new_game(ctl, name)
     # A new game starts seated on a chair; E stands up (input is ignored until the intro finishes).
     for name, proc, ctl in (("host", hp, h), ("client", cp, c)):
-        for attempt in range(20):
-            if not ctl.call("state")["player"]["sitting"]:
-                break
-            winshot.key(winshot.main_window(proc.pid), ord("E"), hold=0.15)
-            time.sleep(1.5)
-        sitting = ctl.call("state")["player"]["sitting"]
-        _log(f"{name}: {'STILL SEATED' if sitting else 'standing'} after {attempt} E presses")
+        _stand_up(name, proc, ctl)
     return hp, cp, h, c
 
 
@@ -391,7 +385,20 @@ def test_tool(keep: bool = False) -> bool:
     return bool(ok)
 
 
+def _wait_intro(name, ctl) -> None:
+    """Since December 2026 a new game shows the world, then plays an intro (about 20 s, its own scene) that ignores input
+    and ends with the player back on the chair. A continued or joined world has none."""
+    deadline = time.time() + 2
+    while time.time() < deadline and ctl.call("state").get("scene") != "Intro":
+        time.sleep(0.1)
+    if ctl.call("state").get("scene") == "Intro":
+        ctl.wait_for(lambda s: s.get("scene") != "Intro", f"{name} after the intro", timeout=90)
+        time.sleep(1.5)
+        _log(f"{name}: intro over")
+
+
 def _stand_up(name, proc, ctl) -> None:
+    _wait_intro(name, ctl)
     for attempt in range(20):
         if not ctl.call("state")["player"]["sitting"]:
             break
@@ -826,7 +833,7 @@ def test_ipjoin(keep: bool = False) -> bool:
         s = c.wait_for(lambda s: (s.get("mp") or {}).get("phase") == "Client", "client connecting by IP", timeout=10)
         check(s["mp"].get("last_address") == "127.0.0.1", "the address is remembered for next time")
         s = c.wait_for(lambda s: (s.get("net") or {}).get("connected") and (s.get("net") or {}).get("join", {}).get("status") == "joined"
-                       and s.get("scene") == "Scene 2", "client joined the host's world by IP", timeout=120)
+                       and _in_gameplay(s), "client joined the host's world by IP", timeout=120)
         check(True, "the client joined by IP and loaded the host's world")
         check(bool(_wait_until(lambda: abs(_world(h)["coins"] - _world(c)["coins"]) < 0.5, 20)), "wallet in sync")
         check(bool(_wait_until(lambda: (p := _peer(h.call("state"), 1)) and p["in_game"], 20)), "the host sees the client in its world")

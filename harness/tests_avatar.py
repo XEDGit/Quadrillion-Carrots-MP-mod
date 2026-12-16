@@ -7,7 +7,7 @@ import time
 
 import qc
 import winshot
-from tests import HOST_CTRL, _log, _new_game, _stand_up, _peer, start_pair
+from tests import HOST_CTRL, _check, _log, _new_game, _stand_up, _peer, start_pair
 
 
 def test_probe(keep: bool = False) -> bool:
@@ -78,6 +78,7 @@ def test_avatar(keep: bool = False) -> bool:
         p = host_peer()
         _log(f"client's view of host: {p}")
         ok &= expect("idle", "standing still")
+        ok &= _check(p.get("name_tag") == "host", f"the host's name is above its head (got '{p.get('name_tag')}')")
         shot("idle")
 
         # Walking: step the host sideways at ~3 m/s.

@@ -1,6 +1,56 @@
 # Changelog
 
-## 1.0.13 (unreleased)
+## 1.1.4 (2026-12-16)
+
+For the game's December 2026 update (the free expansion). Everyone needs the updated game and this version. Coming from
+1.0.13, this release also has everything under 1.1.0 to 1.1.3 in the changelog: it works with the updated game, players'
+names float above their heads, the freezes while friends harvest are fixed, and your own save is better protected.
+The full in-game test suite hasn't been run on 1.1.4 yet. What the expansion adds (the island's boss, falling rafts,
+balloon bridges, challenges) isn't shared between players yet.
+
+- Fixed: carrots that only some players could see.
+  - Hitting a loose carrot with the fork, or with a full inventory, only pushes it, but the others were told it had
+    been picked up. Now they see it land where it landed for you.
+  - A carrot a robot left lying on the ground disappeared for the other players.
+  - A carrot that came out of the ground in an explosion for one player could stay planted for another.
+  - Carrots friends had picked up were still in the host's save, so a player who joined later saw them.
+- New: every 10 seconds the games compare their carrots, and a player's game puts right what stays different from the
+  host's. What it fixes is in the log ("carrot check").
+- Fixed: one mandragora could be caught once by every player, because the others often weren't told it was gone. Now
+  it's gone for everyone, and if two players catch it at the same moment only one keeps it.
+- Plays together with 1.1.0 to 1.1.3, but only fixes things between players who all have this version.
+
+## 1.1.3 (2026-12-16)
+
+- Every player has a colour (orange for the host, then blue, green, red, purple, yellow, cyan, pink). Their name
+  shows in that colour in the chat, and floats above their head in the world, turned towards you and a little bigger
+  the further away they are. Shirts and caps use the same colours.
+- Fixed: after sending a chat message the chat jumped down and the "Say: ..." line stayed behind on top of the
+  messages. The typing line now goes away when the chat closes, and the messages stay where they were.
+- The setup can update the mod also when a leftover game process still holds the old files (it stopped with "Windows
+  didn't let the setup write to the game folder", even as administrator).
+- Plays together with 1.1.0 and 1.1.1, but only players with 1.1.2 or newer see the names.
+
+## 1.1.1 (2026-12-16)
+
+- Fixed: short freezes twice a second while others harvest carrots. Carrots a friend picked up that hadn't landed on
+  your side yet were looked for one at a time, each time going over every carrot in the world; now all of them are
+  looked for in one go. Plays together with 1.1.0.
+
+## 1.1.0 (2026-12-15)
+
+For the "Free Expansion" version of the game (December 2026). Everyone needs 1.1.0 and the updated game: it doesn't
+work with the older game, and older mods can't join.
+
+- Works with the game's December 2026 update, which renamed most of its internal functions and changed how it keeps
+  coins, carrots and keys (1.0.13 stopped while starting, so there was no multiplayer).
+- Your own save stays separate from a friend's world with the game's new way of saving too, and the mod now also blocks
+  any write to it while you're in a friend's world.
+- The pause menu keeps the world running for the others also where the game uses its new way of pausing.
+- Explosions shown for others make a sound only when they did for whoever caused them.
+- Not shared yet: what the expansion adds (the new island's boss, falling rafts, balloon bridges and challenges).
+
+## 1.0.13 (2026-12-08)
 
 - Fixed: friends of a host digging lots of carrots got long freezes (seconds at a time). For every carrot dug by
   someone else the game searched the whole scene for the carrot fields, up to three times, and since 1.0.12 those

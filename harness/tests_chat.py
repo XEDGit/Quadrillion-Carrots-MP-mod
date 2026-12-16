@@ -86,6 +86,18 @@ def test_chat(keep: bool = False) -> bool:
         ok &= _check(bool(_wait(lambda: _has_line(h, "www hi", "client"), 5)), "Enter sent the typed line to the host")
         st = _wait(lambda: (x := _chat(c)) and not x.get("open") and not x.get("input_off") and x, 3) or {}
         ok &= _check(st != {} and not st.get("open"), "the chat closed and the game's input is back")
+        time.sleep(0.5)
+        ok &= _check(_chat(c).get("input_text") == "", "the typing line ('Say: ...') is gone after sending")
+        out = qc.RUNS / "client" / "chat_sent.png"
+        winshot.capture_png(hwnd, str(out))
+        _log(f"screenshot {out}")
+        # Names in each player's colour: the host's and the client's differ, and every game agrees on them.
+        lines = _chat(c).get("lines", []) + _chat(h).get("lines", [])
+        host_colors = {l.get("color") for l in lines if l["who"] == "host"}
+        client_colors = {l.get("color") for l in lines if l["who"] == "client"}
+        ok &= _check(len(host_colors) == 1 and len(client_colors) == 1 and host_colors != client_colors
+                     and None not in host_colors | client_colors,
+                     f"chat names are coloured per player (host {host_colors}, client {client_colors})")
 
         # Esc cancels: nothing sent, and the pause menu doesn't open.
         winshot.key(hwnd, VK_RETURN)

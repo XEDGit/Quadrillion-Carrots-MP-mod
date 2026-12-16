@@ -37,6 +37,7 @@ internal static unsafe partial class Sync
         _chunkMatricesOff = Il2Cpp.FieldOffset(_chunkClass, "Matrices");
         _dynPidOff = Il2Cpp.FieldOffset(_dynCarrotClass, "PersistentId");
         InitFlight();
+        InitCarrotCheck();
         InitBoxes();
         InitRobots();
         InitElevators();
@@ -124,10 +125,11 @@ internal static unsafe partial class Sync
             case StreamCreatures: OnCreatureStream(origin, r); break;
             case StreamWallet: OnWalletStream(origin, r); break;
             case StreamElevators: OnElevatorStream(origin, r); break;
+            case StreamCarrots: OnCarrotStream(origin, r); break;
         }
     }
 
-    private static bool ApplyMoverEvent(Ev kind, BinaryReader r) => ApplyFlightEvent(kind, r) || ApplyBoxEvent(kind, r) || ApplyRobotEvent(kind, r) || ApplyCreatureEvent(kind, r) || ApplyElevatorEvent(kind, r) || ApplyPropellerEvent(kind, r) || ApplyBeaconEvent(kind, r);
+    private static bool ApplyMoverEvent(Ev kind, BinaryReader r) => ApplyFlightEvent(kind, r) || ApplyBoxEvent(kind, r) || ApplyRobotEvent(kind, r) || ApplyElevatorEvent(kind, r) || ApplyPropellerEvent(kind, r) || ApplyBeaconEvent(kind, r);
 
     private static bool? HandleMoverCommand(string cmd, JsonElement req, Utf8JsonWriter w)
     {
@@ -152,8 +154,25 @@ internal static unsafe partial class Sync
                 float radius = req.TryGetProperty("radius", out var rad) ? rad.GetSingle() : 3f;
                 var world = Il2Cpp.Invoke(_gameGetWorld, 0);
                 if (world == 0) { w.WriteString("error", "no world"); return false; }
-                Il2Cpp.Invoke(_explosionVfx, world, (nint)(&p), (nint)(&n), (nint)(&radius));
+                byte sound = 1;
+                Il2Cpp.Invoke(_explosionVfx, world, (nint)(&p), (nint)(&n), (nint)(&radius), (nint)(&sound));
                 w.WriteNumber("explosions_sent", ExplosionsSent);
+                return true;
+            }
+            case "lose_lying":
+            {
+                // Test helper: carrots lying near a point vanish from this game without anyone being told.
+                var pos = req.GetProperty("pos").ReadVec();
+                float radius = req.TryGetProperty("radius", out var lr) ? lr.GetSingle() : 5f;
+                int max = req.TryGetProperty("max", out var lm) ? lm.GetInt32() : 1000, lost = 0;
+                foreach (var (m, name) in ManagerEntries())
+                {
+                    var pick = new PidSet();
+                    foreach (var ((_, pid), at) in LooseNear([(m, name)], pos))
+                        if (lost + pick.Count < max && at.DistanceTo(pos) <= radius) pick.Add(pid);
+                    if (pick.Count > 0) lost += RemoveFromChunks(m, pick).Count;
+                }
+                w.WriteNumber("lost", lost);
                 return true;
             }
             case "take_lying":

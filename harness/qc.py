@@ -20,7 +20,6 @@ Game runs are serialised across checkouts/worktrees by harness/.test.lock in the
 from __future__ import annotations
 
 import argparse
-
 import json
 import os
 import shutil
@@ -29,6 +28,9 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+
+import realsaves
+import screenprefs
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -238,6 +240,10 @@ def launch(role: str, ctrl: int, tag: str, width: int = 960, height: int = 540, 
     if x is not None:
         args += ["-monitor", "1"]
     refuse_if_playing()
+    if not env.get("QCMP_SAVE_DIR"):
+        sys.exit("a test game needs its own save_dir")
+    realsaves.protect(RUNS / "real-save-backups", kill_all)
+    screenprefs.keep(SCREEN_PREFS)
     proc = subprocess.Popen(args, cwd=str(GAME_DIR), env=env)
     RUNS.mkdir(exist_ok=True)
     with open(LAUNCHED, "a") as f:
@@ -253,6 +259,7 @@ def game_pids() -> list[int]:
 
 
 LAUNCHED = RUNS / "launched-pids.txt"
+SCREEN_PREFS = RUNS / "player-screen-prefs.json"
 
 
 def _launched() -> set[int]:
@@ -286,6 +293,8 @@ def kill_all() -> None:
     alive = set(game_pids())
     RUNS.mkdir(exist_ok=True)
     LAUNCHED.write_text(" ".join(str(p) for p in ours & alive))
+    if not alive:
+        screenprefs.put_back(SCREEN_PREFS)
 
 
 class Ctl:

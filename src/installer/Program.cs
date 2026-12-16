@@ -59,7 +59,7 @@ internal static unsafe class Program
         }
         catch (UnauthorizedAccessException e)
         {
-            return Fail($"Windows didn't let the setup write to the game folder ({e.Message}).\n\nRight-click QCMP-Setup.exe and choose \"Run as administrator\".");
+            return Fail($"Windows didn't let the setup write to the game folder ({e.Message}).\n\nRight-click QCMP-Setup.exe and choose \"Run as administrator\". If you already did, restart the PC and run the setup before opening the game.");
         }
         catch (IOException e)
         {
@@ -134,6 +134,7 @@ internal static unsafe class Program
                 return Cancelled();
         }
 
+        RemoveOldFiles(dir);
         int rc = uninstall ? Uninstall(dir) : Install(dir, self);
         if (cleanupSelf) DeleteLater(self);
         return rc;
@@ -438,7 +439,30 @@ internal static unsafe class Program
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var tmp = path + ".qcmp-new";
         File.WriteAllBytes(tmp, data);
-        File.Move(tmp, path, overwrite: true);
+        if (File.Exists(path)) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
+        try { File.Move(tmp, path, overwrite: true); }
+        catch (Exception e) when (e is UnauthorizedAccessException or IOException && File.Exists(path))
+        {
+            // A program still has the old file loaded (the game's crash handler loads version.dll too and can outlive the
+            // game). Windows won't replace a loaded dll, not even for an administrator, but it can be renamed.
+            var old = $"{path}.{DateTime.Now.Ticks:x}{OldSuffix}";
+            try { File.Move(path, old); }
+            catch (Exception) { try { File.Delete(tmp); } catch (Exception) { } throw e; }
+            try { File.Move(tmp, path); }
+            catch (Exception) { File.Move(old, path); throw; }
+            Log($"{Path.GetFileName(path)} was in use: the old one is now {Path.GetFileName(old)}");
+        }
+    }
+
+    private const string OldSuffix = ".qcmp-old";
+
+    /// <summary>Old files that were in use when they were replaced: gone as soon as nothing uses them any more.</summary>
+    private static void RemoveOldFiles(string dir)
+    {
+        foreach (var d in new[] { dir, Path.Combine(dir, "QCMP") })
+            if (Directory.Exists(d))
+                foreach (var f in Directory.GetFiles(d, "*" + OldSuffix))
+                    try { File.Delete(f); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Log("still in use: " + f); }
     }
 
     private static void DeleteLater(string path, string? emptyDir = null)

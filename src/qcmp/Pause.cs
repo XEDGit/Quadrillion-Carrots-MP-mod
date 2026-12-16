@@ -9,7 +9,7 @@ namespace Qcmp;
 /// </summary>
 internal static unsafe partial class Sync
 {
-    private static nint _worldPauseOrig;
+    private static nint _worldPauseOrig, _worldPauseAudioOrig;
     public static int PausesSkipped;
     private static nint _getTimeScale;
 
@@ -25,12 +25,16 @@ internal static unsafe partial class Sync
 
     private static void InitPause()
     {
-        _worldPauseOrig = Hooks.Install(Il2Cpp.Method(Il2Cpp.Class("Assembly-CSharp", "QuadrillionCarrots", "WorldService"), "Pause", 0),
+        var world = Il2Cpp.Class("Assembly-CSharp", "QuadrillionCarrots", "WorldService");
+        _worldPauseOrig = Hooks.Install(Il2Cpp.Method(world, "Pause", 0),
             (nint)(delegate* unmanaged<nint, nint, void>)&WorldPauseHook, "WorldService.Pause");
+        // Pause() has the same code inlined, so the two never run into each other.
+        _worldPauseAudioOrig = Hooks.Install(Il2Cpp.Method(world, "Pause", 1),
+            (nint)(delegate* unmanaged<nint, byte, nint, void>)&WorldPauseFlagHook, "WorldService.Pause(bool)");
     }
 
-    [UnmanagedCallersOnly]
-    private static void WorldPauseHook(nint self, nint method)
+    /// <summary>True when others are playing: the pause menu opens but time goes on.</summary>
+    private static bool KeepRunning()
     {
         try
         {
@@ -38,10 +42,22 @@ internal static unsafe partial class Sync
             if (net != null && net.Connected && net.Peers.Count > 0 && Mod.InGameplay && !WorldBusy())
             {
                 if (PausesSkipped++ == 0 || PausesSkipped % 20 == 0) Log.Info("pause: other players are here, the world keeps running");
-                return;
+                return true;
             }
         }
         catch (Exception e) { Log.Error("WorldService.Pause hook", e); }
-        ((delegate* unmanaged<nint, nint, void>)_worldPauseOrig)(self, method);
+        return false;
+    }
+
+    [UnmanagedCallersOnly]
+    private static void WorldPauseHook(nint self, nint method)
+    {
+        if (!KeepRunning()) ((delegate* unmanaged<nint, nint, void>)_worldPauseOrig)(self, method);
+    }
+
+    [UnmanagedCallersOnly]
+    private static void WorldPauseFlagHook(nint self, byte flag, nint method)
+    {
+        if (!KeepRunning()) ((delegate* unmanaged<nint, byte, nint, void>)_worldPauseAudioOrig)(self, flag, method);
     }
 }

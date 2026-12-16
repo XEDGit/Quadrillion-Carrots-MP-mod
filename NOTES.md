@@ -45,3 +45,35 @@ is game-derived and stays out of the repository.
 - Clients redirect only `World*` save files (own settings/achievements/NG+ stay); `save_dir` redirects everything
   (`save_all = 0` for the world-only mode in tests), also with role = off.
 - Deploy upgrades pre-Steam qcmp.ini files (role = off, name = Player) and keeps qcmp.ini.old; `qc.py package` makes the zip.
+
+## Scrambled names (game update of 2026-12-15, Steam build 27417433, Unity 6000.6.11f1)
+- `global-metadata.dat` is encrypted (Cpp2IL can't read it) and most method names and some class names are scrambled
+  (`WorldService` = `bk`, `SaveDugUpCarrot` = `oe`). Fields, Unity messages, compiler-generated classes and the order
+  of the declarations are unchanged.
+- The mod asks for real names; `src/qcmp/names.txt` (embedded, read by Names.cs) translates them for this build.
+- Making it again after an update (tools in `harness/names`, no game window needed): `classlist` loads GameAssembly.dll
+  alone and lists every class of Assembly-CSharp; `olddump` lists the last unscrambled version from
+  `dump/il/Assembly-CSharp.dll` in the same format; `align.py` lines the two up by order and signature; `used.py`
+  reports what changed for the members the mod uses; `gen.py` writes names.txt. `initcheck` then runs all the mod's
+  Init code against the real runtime with fake hooks.
+- Order can't always tell: `Field.AddPulled` is `wl`, not `wm` (`RemovePulled`, which gained a parameter). Check such
+  cases with `disasm` and list them in FIX in gen.py.
+- Coins, carrots and keys are ObscuredFloat/ObscuredInt (Anti-Cheat Toolkit): only read and set them through the
+  stat's Value/SetExact. The game's code uses none of the toolkit's detectors.
+- Saves: since this update `FileRecovery` (TryMyGames.Platform) writes the save and a history
+  (`Quadrillion Carrots.recovery`, next to the save folder) to paths it fixed at startup, without GetSystemPath. That
+  got around the redirect, and a test wrote over a real save on 2026-12-15 (put back from that same history). Now there
+  are three layers: the redirect (Saves.cs), a guard in version.dll that makes writes to the real folders fail, and
+  `harness/realsaves.py`, which copies the real saves before a test, watches them, and stops and restores on any change.
+  After a game update run `harness/names/savecheck` BEFORE the first launch: it runs the game's own storage code with
+  the real hooks in a scratch folder.
+
+## Carrot desync (2026-12-16)
+- `SaveDugUpCarrot` on a carrot that is already dug up only runs `ForgetDugUpCarrot`: it takes it off `_savedDugUpCarrots`,
+  the list the next save is made from. Always call it before `Chunk.RemoveAt` on a lying carrot (`TakeLying`).
+- `RemoveCarrotAt` / `HarvestCarrot` don't mean "picked up": with a full inventory or a tool that can't pick up, the
+  carrot is only launched. The mod follows such carrots (`FollowCarrot`) and tells the others once it's clear.
+- `CarrotBitSet._chunks` is now `Dictionary<int, Chunk>` with `Chunk { ulong[] Words; bool Shared }` (was `ulong[]`).
+  `ReadBitSet` compares what it reads with the set's count and turns the check off when they differ.
+- Not handled: a carrot that rolls into a sell point in one game only is put back there by the check (and can be sold
+  again), as each game simulates the rolling itself.

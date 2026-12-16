@@ -10,6 +10,9 @@ public unsafe struct HostApi
     public delegate* unmanaged<nint, int> EnableHook;
     public delegate* unmanaged<nint, int> DisableHook;
     public delegate* unmanaged<nint, int> RemoveHook;
+    public delegate* unmanaged<nint, nint, int, int> HookBefore;
+    public delegate* unmanaged<char*, int> GuardPaths;
+    public delegate* unmanaged<char*, int, int> GuardHits;
 }
 
 internal static unsafe class Hooks

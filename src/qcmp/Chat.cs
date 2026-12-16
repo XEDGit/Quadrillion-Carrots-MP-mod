@@ -17,7 +17,8 @@ internal static unsafe class Chat
     public const int MaxLength = 200;
     private const int MaxLines = 60;
 
-    public sealed record Line(string Who, string Text, long AtMs, bool System);
+    /// <summary>A chat line; Id is the sender's player id (their colour), unused for game notices.</summary>
+    public sealed record Line(string Who, string Text, long AtMs, bool System, byte Id = 0);
 
     public static readonly List<Line> Lines = new();
     /// <summary>Bumped on every change, so the UI knows when to redraw.</summary>
@@ -41,7 +42,7 @@ internal static unsafe class Chat
             w.Write(text);
         }
         net.SendEvent(ms.ToArray());
-        Add(net.MyName, text, false);
+        Add(net.MyName, text, false, net.MyId);
         Log.Info($"chat: {net.MyName}: {text}");
         return true;
     }
@@ -53,7 +54,7 @@ internal static unsafe class Chat
         var text = Clean(r.ReadString());
         if (text.Length == 0) return;
         if (who.Length == 0) who = $"Player {origin}";
-        Add(who, text, false);
+        Add(who, text, false, origin);
         Log.Info($"chat: {who}: {text}");
     }
 
@@ -63,9 +64,9 @@ internal static unsafe class Chat
         Log.Info($"chat: * {text}");
     }
 
-    private static void Add(string who, string text, bool system)
+    private static void Add(string who, string text, bool system, byte id = 0)
     {
-        Lines.Add(new Line(who, text, NowMs, system));
+        Lines.Add(new Line(who, text, NowMs, system, id));
         if (Lines.Count > MaxLines) Lines.RemoveRange(0, Lines.Count - MaxLines);
         Revision++;
     }
@@ -385,6 +386,7 @@ internal static unsafe class Chat
         w.WriteBoolean("input_off", _devicesOff);
         w.WriteBoolean("can_open", _canOpen);
         w.WriteString("draft", _draft);
+        w.WriteString("input_text", Menu.ChatInputText); // what the typing line shows ("" once it's closed)
         w.WriteStartArray("lines");
         foreach (var l in Lines.TakeLast(20))
         {
@@ -392,6 +394,7 @@ internal static unsafe class Chat
             w.WriteString("who", l.Who);
             w.WriteString("text", l.Text);
             w.WriteBoolean("system", l.System);
+            if (!l.System) w.WriteString("color", PlayerColors.Hex(l.Id));
             w.WriteEndObject();
         }
         w.WriteEndArray();

@@ -71,16 +71,15 @@ def test_reconnect(keep: bool = False) -> bool:
     try:
         hp, h = _launch_host(env, fresh=True)
         h.call("earn", amount=40)
-        # The client keeps the host's world apart but its own settings and achievements where they are.
-        cp = qc.launch("client", CLIENT_CTRL, "client", extra_env={**env, "QCMP_SAVE_ALL": "0"})
+        # (That a client's own settings stay where they are is checked by harness/names/savecheck: tests never run with
+        # the real save folder open to writes.)
+        cp = qc.launch("client", CLIENT_CTRL, "client", extra_env=env)
         c = qc.Ctl(CLIENT_CTRL).connect(120)
         winshot.move_window(winshot.main_window(cp.pid), 980, 40)
         c.wait_for(_joined, "client joined", timeout=240)
         log = _mod_log("client")
         ok &= _check((qc.RUNS / "client" / "saves" / "Game" / "World.bin").exists() and "World.bin ->" in log,
                      "client: the host's world goes to its own folder")
-        ok &= _check("Settings.u.json ->" not in log and "Achievements.u.json ->" not in log,
-                     "client: its own settings and achievements are not redirected")
         ok &= _converge(h, c, lambda w: w.get("coins"), "wallet after the first join", timeout=10)
         session1 = _net(c)["session"]
 
@@ -398,6 +397,16 @@ def test_setup(keep: bool = False) -> bool:
         ok &= _check((tmp / "QCMP" / "qcmp.ini").read_text() == custom, "an update keeps the player's settings")
         ok &= _check((tmp / "version.dll.qcmp-backup").read_bytes() == b"someone else's version.dll"
                      and not (tmp / "version.dll.qcmp-backup.qcmp-backup").exists(), "an update doesn't back up our own files")
+
+        # A leftover game process (its crash handler, say) still has version.dll loaded.
+        import ctypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        k32.LoadLibraryExW.restype = ctypes.c_void_p
+        held = k32.LoadLibraryExW(str(tmp / "version.dll"), None, 1)  # DONT_RESOLVE_DLL_REFERENCES: loaded, not started
+        ok &= _check(bool(held) and _setup(*base, log=log) == 0, "an update works while version.dll is in use")
+        ok &= _check(len(list(tmp.glob("version.dll.*.qcmp-old"))) == 1, "the file in use is moved aside")
+        k32.FreeLibrary(ctypes.c_void_p(held))
+        ok &= _check(_setup(*base, log=log) == 0 and not list(tmp.glob("*.qcmp-old")), "the next run removes it")
 
         # Player data the mod made while playing stays; everything else goes.
         (tmp / "QCMP" / "client-save" / "Game").mkdir(parents=True)

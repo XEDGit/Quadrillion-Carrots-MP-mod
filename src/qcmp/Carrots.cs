@@ -59,12 +59,15 @@ internal static unsafe partial class Sync
         if (Probe) try { P($"SaveDugUpCarrot pid={pid} field={fieldId} new={!before}"); } catch { }
         try
         {
+            // Already dug up: this game takes it off the ground (picks it up, rakes it, sells it...).
+            if (before && pid >= 0 && _net != null && !_applyingRemote && _loadingDepth == 0)
+                FollowCarrot(ManagerName(self), pid, _blasting ? Follow.Blast : Follow.Moved);
             if (!before && _net != null && !_applyingRemote && _loadingDepth == 0)
             {
                 var name = ManagerName(self);
                 if (_blasting) _blastDug.Add((name, pid, fieldId)); // the blast sends it once it knows which it picked up
                 else if (_pulling) _pulled.Add((name, pid, fieldId)); // RemoveCarrotAt sends it once it knows where the carrot went
-                else Send(Ev.CarrotDug, w => { w.Write(name); w.Write(pid); w.Write(fieldId); w.Write(DugPlain); });
+                else FollowCarrot(name, pid, Follow.Dug, fieldId); // a robot: sent once it's clear whether it left it lying
             }
         }
         catch (Exception e) { Log.Error("SaveDugUp hook", e); }
@@ -146,7 +149,7 @@ internal static unsafe partial class Sync
     private static int LocalCarrotCount()
     {
         var inv = Inventory();
-        return inv == 0 ? -1 : *(int*)(*(nint*)(inv + _invCarrotsOff) + _statValueOff);
+        return inv == 0 ? -1 : StatInt(*(nint*)(inv + _invCarrotsOff));
     }
 
     /// <summary>A planted carrot is about to be knocked out here: hold its CarrotDug until we know whether it went
@@ -167,7 +170,7 @@ internal static unsafe partial class Sync
         foreach (var (name, pid, field) in _pulled)
         {
             Send(Ev.CarrotDug, w => { w.Write(name); w.Write(pid); w.Write(field); w.Write(dropped ? DugDropped : DugPicked); });
-            if (dropped) CarrotsDroppedSent++;
+            if (dropped) { CarrotsDroppedSent++; FollowCarrot(name, pid, Follow.Moved); }
         }
         _pulled.Clear();
     }
@@ -201,7 +204,9 @@ internal static unsafe partial class Sync
 
     private static void ApplyCarrotDug(string managerName, int pid, int fieldId, byte how = DugPlain)
     {
-        bool dropped = how == DugDropped;
+        // Launched by a blast, and the replay of it here left it in the ground (it had taken less damage here): knock
+        // it out now. If the blast picked it up, a CarrotTaken follows.
+        bool dropped = how is DugDropped or DugLaunched;
         var manager = ManagerByName(managerName);
         if (manager == 0) { Log.Warn($"carrot {pid}: no manager '{managerName}'"); return; }
         if (IsCollected(manager, pid))
@@ -224,6 +229,7 @@ internal static unsafe partial class Sync
             {
                 if (((int*)ptr)[i] != pid) continue;
                 int index = i;
+                if (fieldId < 0) fieldId = ((int*)NativeIntList(chunk, _chunkFieldIdOff).ptr)[i];
                 if (dropped)
                 {
                     // The game's own knock-out: the carrot flies, lands and lies here too. RemoveCarrotAt needs a
@@ -234,7 +240,7 @@ internal static unsafe partial class Sync
                     Il2Cpp.Invoke(_removeCarrotAt, manager, chunk, (nint)(&index), (nint)(&addForce), DropTool(), 0);
                     var inv = Inventory();
                     if (before >= 0 && inv != 0 && LocalCarrotCount() > before)
-                        *(int*)(*(nint*)(inv + _invCarrotsOff) + _statValueOff) = before;
+                        SetStatInt(*(nint*)(inv + _invCarrotsOff), before);
                     CarrotsDroppedApplied++;
                     return; // RemoveCarrotAt ran SaveDugUpCarrot itself
                 }
@@ -329,5 +335,13 @@ internal static unsafe partial class Sync
         w.WriteNumber("robot_pickups_sent", RobotPickupsSent);
         w.WriteNumber("robot_collects", RobotCollects);
         w.WriteNumber("harvests_sent", HarvestsSent);
+        w.WriteNumber("followed", Followed.Count);
+        w.WriteNumber("moved_sent", CarrotsMovedSent);
+        w.WriteNumber("moved_applied", CarrotsMovedApplied);
+        w.WriteNumber("check_ghosts", CheckGhosts);
+        w.WriteNumber("check_missing", CheckMissing);
+        w.WriteNumber("check_restored", CheckRestored);
+        w.WriteNumber("check_dug", CheckDug);
+        w.WriteNumber("check_host_dug", CheckHostDug);
     }
 }

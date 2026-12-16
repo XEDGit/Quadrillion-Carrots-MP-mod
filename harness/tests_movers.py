@@ -380,6 +380,32 @@ def test_creatures(keep: bool = False) -> bool:
         if a or b:
             _log("FAIL: the caught creature is still there")
             ok = False
+        got = lambda ctl: ctl.call("inventory")["inventory"].get("mandragoras")
+        if (got(h), got(c)) != (0, 1):
+            _log(f"FAIL: one catch, but the host has {got(h)} mandragoras and the client {got(c)}")
+            ok = False
+
+        # Both catch the same one at the same moment: one of them gets it.
+        left = [i for i in _creatures(h) if i in _creatures(c)]
+        if left:
+            cid = left[0]
+            for _ in range(10):
+                if _creatures(h).get(cid, {}).get("dead"):
+                    break
+                h.call("creature", id=cid, action="hit", damage=1000)
+                time.sleep(0.5)
+            time.sleep(1.5)
+            import threading
+            ts = [threading.Thread(target=lambda x=x: x.call("creature", id=cid, action="catch")) for x in (h, c)]
+            [t.start() for t in ts]
+            [t.join() for t in ts]
+            time.sleep(4)
+            _log(f"both catch {cid[:8]}: host has {got(h)}, client {got(c)}")
+            if got(h) + got(c) != 2 or _creatures(h).get(cid) or _creatures(c).get(cid):
+                _log("FAIL: both players got the same creature")
+                ok = False
+        else:
+            _log("(no second creature nearby: the same-moment catch wasn't tried)")
         for i, tag in enumerate(("host", "client")):
             winshot.capture_png(winshot.main_window((hp, cp)[i].pid), str(qc.RUNS / tag / "creatures.png"))
     except Exception as e:  # noqa: BLE001
@@ -448,17 +474,32 @@ def test_drops(keep: bool = False) -> bool:
             ok = False
         carrots = _world(c).get("carrots")
         _log(f"client carrots in inventory: {carrots}")
-        # The host picks some up (the game's RemoveCarrotAt, as a tool does): they disappear for the client too.
+        # The host hits some with a tool that doesn't pick up: they're only launched again, and must land for both.
+        # (Up to 1.1.3 the client was told they had been picked up, and only the host still saw them.)
         before = b["lying"]
         h.call("teleport", pos=[at[0] - 1.5, at[1] + 0.5, at[2]])
         time.sleep(1.0)
-        _log(f"host takes 3: {h.call('take_lying', pos=at, radius=4, max=3)}")
-        time.sleep(2)
+        _log(f"host knocks 3 away: {h.call('take_lying', pos=at, radius=4, max=3)}")
+        time.sleep(10)
         a, b = _flight(c, at), _flight(h, at)
-        _log(f"after the host picked up {before - b['lying']}: client={a} host={b}")
-        if b["lying"] >= before or (a["lying"], a["lying_hash"]) != (b["lying"], b["lying_hash"]):
-            _log("FAIL: picking up dropped carrots didn't remove them for both")
+        _log(f"after the host knocked them away: client={a} host={b}")
+        if b["lying"] != before or (a["lying"], a["lying_hash"]) != (b["lying"], b["lying_hash"]):
+            _log("FAIL: carrots that were only knocked away don't lie there for both")
             ok = False
+        # Carrots missing on one side only are found by the check: the host's world counts.
+        for who, ctl in (("client", c), ("host", h)):
+            _log(f"{who} loses: {ctl.call('lose_lying', pos=at, radius=6, max=2)}")
+            good = False
+            for _ in range(50):
+                time.sleep(1)
+                a, b = _flight(c, at), _flight(h, at)
+                if (a["lying"], a["lying_hash"]) == (b["lying"], b["lying_hash"]):
+                    good = True
+                    break
+            _log(f"after the check: client={a} host={b}")
+            if not good or b["lying"] != before - (2 if who == "host" else 0):
+                _log(f"FAIL: carrots lost by the {who} weren't put right")
+                ok = False
     except Exception as e:  # noqa: BLE001
         _log(f"FAIL: {e}")
         ok = False
@@ -830,6 +871,7 @@ def test_beacon(keep: bool = False) -> bool:
         time.sleep(3)
         bought = [r["id"] for r in near]
         _log(f"bought {len(bought)} robots near {me}")
+        started = {i: _robots(h)[0][i]["pos"] for i in bought}
 
         def beacon(ctl):
             return ctl.call("beacon")["beacon"]
@@ -877,10 +919,16 @@ def test_beacon(keep: bool = False) -> bool:
         if spot_a is None:
             raise RuntimeError("no beacon spot found")
         spot_a = last
-        # The robots actually go there: the last beacon is at spot_a, so they end up near it.
-        far = lambda: [i for i in bought if _dist(_robots(h)[0][i]["pos"], spot_a) > 6]
-        left = _wait(lambda: not far(), timeout=25, interval=1.0)
-        ok &= _check(bool(left), f"the robots walked to the last beacon (still far: {far()})")
+        # The crew sets off. Since December 2026 it can't reach the starting yard of a new game (it stops at the foot of
+        # it, also with nobody else connected: diag_beacon.py), and the beacon takes only as many robots as it has room for.
+        crew = beacon(h)["robots"]
+
+        def going():
+            rs = _robots(h)[0]
+            return [i for i in bought if _dist(rs[i]["pos"], spot_a) <= 6
+                    or (rs[i]["state"] == "BeaconArrivalState" and _dist(rs[i]["pos"], started[i]) > 4)]
+        _wait(lambda: len(going()) >= crew, timeout=40, interval=1.0)
+        ok &= _check(crew > 0 and len(going()) >= crew, f"the beacon's crew ({crew}) set off for it: {len(going())} on the way or there")
     except Exception as e:  # noqa: BLE001
         _log(f"FAIL: {e}")
         ok = False

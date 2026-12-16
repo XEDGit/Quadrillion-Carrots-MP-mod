@@ -22,8 +22,8 @@ internal static unsafe partial class Sync
     private static bool _applyingRemote;
 
     private static nint _inventoryClass, _fieldClass;
-    private static int _invCoinsOff, _invCarrotsOff, _invKeysOff, _statValueOff, _fieldIdOff, _fieldTargetOff;
-    private static nint _statFloatSetExact, _fieldAddCollect, _fieldAddPulled, _fieldGetCollected, _fieldGetPulled,
+    private static int _invCoinsOff, _invCarrotsOff, _invKeysOff, _fieldIdOff, _fieldTargetOff;
+    private static nint _statFloatGet, _statFloatSetExact, _fieldAddCollect, _fieldAddPulled, _fieldGetCollected, _fieldGetPulled,
         _fieldGetTotal, _fieldGetIsUnlocked, _fieldGetIsComplete;
     private static nint _earnCoinsOrig, _removeMoneyOrig, _addCollectOrig, _addPulledOrig;
     private static nint _findObjectsByType;
@@ -39,7 +39,7 @@ internal static unsafe partial class Sync
         _invCoinsOff = Il2Cpp.FieldOffset(_inventoryClass, "Coins");
         _invCarrotsOff = Il2Cpp.FieldOffset(_inventoryClass, "Carrots");
         _invKeysOff = Il2Cpp.FieldOffset(_inventoryClass, "Keys");
-        _statValueOff = Il2Cpp.FieldOffset(statFloat, "_value"); // same layout in StatInt/StatIntMax
+        _statFloatGet = Il2Cpp.Method(statFloat, "get_Value", 0);
         _statFloatSetExact = Il2Cpp.Method(statFloat, "SetExact", 1);
         _fieldIdOff = Il2Cpp.FieldOffset(_fieldClass, "Id");
         _fieldTargetOff = Il2Cpp.FieldOffset(_fieldClass, "_target"); // sold count; "Collected" animates toward it
@@ -74,6 +74,16 @@ internal static unsafe partial class Sync
         InitToolPurchase();
         InitPause();
     }
+
+    // The game keeps these numbers guarded (ObscuredFloat/ObscuredInt): always go through its own properties.
+    private static float StatFloat(nint stat) => Il2Cpp.UnboxValue<float>(Il2Cpp.Invoke(_statFloatGet, stat));
+
+    // StatInt and StatIntMax both have an int Value; the class comes from the object.
+    private static int StatInt(nint stat) =>
+        Il2Cpp.UnboxValue<int>(Il2Cpp.Invoke(Il2Cpp.Method(Il2Cpp.ObjectClass(stat), "get_Value", 0), stat));
+
+    private static void SetStatInt(nint stat, int value) =>
+        Il2Cpp.Invoke(Il2Cpp.Method(Il2Cpp.ObjectClass(stat), "set_Value", 1), stat, (nint)(&value));
 
     private static nint _regenerateOrig;
     private static int _loadingDepth;
@@ -150,7 +160,10 @@ internal static unsafe partial class Sync
     private static void OnEvent(byte origin, byte[] payload)
     {
         using (var jr = new BinaryReader(new MemoryStream(payload)))
-            if (JoinFilter(origin, (Ev)jr.ReadByte(), jr, payload)) return;
+        {
+            var kind = (Ev)jr.ReadByte();
+            if (JoinFilter(origin, kind, jr, payload) || OnCarrotCheck(origin, kind, jr)) return;
+        }
         ApplyEvent(origin, payload);
     }
 
@@ -169,7 +182,7 @@ internal static unsafe partial class Sync
                     var inv = Inventory();
                     if (inv == 0) { Log.Warn($"coins {delta:+0.##;-0.##} from {origin} dropped: no inventory"); return; }
                     var stat = *(nint*)(inv + _invCoinsOff);
-                    float v = MathF.Max(0, *(float*)(stat + _statValueOff) + delta);
+                    float v = MathF.Max(0, StatFloat(stat) + delta);
                     Il2Cpp.Invoke(_statFloatSetExact, stat, (nint)(&v));
                     break;
                 }
@@ -191,7 +204,7 @@ internal static unsafe partial class Sync
                     break;
                 }
                 default:
-                    if (!ApplyWorldEvent(kind, r) && !ApplyMoverEvent(kind, r)) { Log.Warn($"unknown event {kind} from {origin}"); return; }
+                    if (!ApplyWorldEvent(kind, r) && !ApplyCreatureEvent(origin, kind, r) && !ApplyMoverEvent(kind, r)) { Log.Warn($"unknown event {kind} from {origin}"); return; }
                     break;
             }
             EventsApplied++;
@@ -254,9 +267,9 @@ internal static unsafe partial class Sync
         var inv = Inventory();
         if (inv != 0)
         {
-            w.WriteNumber("coins", Math.Round(*(float*)(*(nint*)(inv + _invCoinsOff) + _statValueOff), 3));
-            w.WriteNumber("carrots", *(int*)(*(nint*)(inv + _invCarrotsOff) + _statValueOff));
-            w.WriteNumber("keys", *(int*)(*(nint*)(inv + _invKeysOff) + _statValueOff));
+            w.WriteNumber("coins", Math.Round(StatFloat(*(nint*)(inv + _invCoinsOff)), 3));
+            w.WriteNumber("carrots", StatInt(*(nint*)(inv + _invCarrotsOff)));
+            w.WriteNumber("keys", StatInt(*(nint*)(inv + _invKeysOff)));
             WriteInventory(w);
         }
         w.WriteStartArray("fields");

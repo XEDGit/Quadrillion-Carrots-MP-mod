@@ -13,6 +13,9 @@ internal static unsafe partial class Menu
     private static int _chatRevision = -1;
     private static long _chatNextRedraw;
     private static bool _chatShown, _chatBroken;
+    /// <summary>For the control port: the typing line is on screen.</summary>
+    public static bool ChatInputShown => _chatShown && Chat.IsOpen && !_chatBroken;
+    public static string ChatInputText => _chatInputText;
 
     /// <summary>Every frame.</summary>
     public static void ChatTick()
@@ -59,30 +62,48 @@ internal static unsafe partial class Menu
             if (!Chat.IsOpen && age > ChatShowMs - ChatFadeMs)
                 sb.Append($"<alpha=#{(int)Math.Clamp(255f * (ChatShowMs - age) / ChatFadeMs, 0, 255):X2}>");
             if (l.System) sb.Append("<color=#C9BFAE><i>").Append(Plain(l.Text)).Append("</i></color>");
-            else sb.Append("<color=#FFA040><b>").Append(Plain(l.Who)).Append("</b></color>: ").Append(Plain(l.Text));
+            else sb.Append("<color=").Append(PlayerColors.Hex(l.Id)).Append("><b>").Append(Plain(l.Who)).Append("</b></color>: ").Append(Plain(l.Text));
             rows += 1 + (l.Who.Length + l.Text.Length + 2) / 56;
         }
         float logH = Math.Max(1, rows) * 30 + 2 * ChatPad;
         if (lines.Count == 0) logH = 0;
-        float inputH = Chat.IsOpen ? InputH + ChatPad : 0;
+        // The log sits in the same place whether the line is open or not, so sending doesn't make it jump.
+        const float logY = ChatY + InputH + ChatPad;
 
         SetText(_chatLog, ref _chatLogText, sb.ToString());
         Unity.SetActive(Unity.ComponentGameObject(Il2Cpp.Target(_chatBg)), lines.Count > 0);
-        Place(ComponentRt(Il2Cpp.Target(_chatBg)), ChatX, ChatY + inputH, ChatW, logH);
-        Place(ComponentRt(Il2Cpp.Target(_chatLog)), ChatX + ChatPad, ChatY + inputH + ChatPad, ChatW - 2 * ChatPad, logH - 2 * ChatPad);
+        Place(ComponentRt(Il2Cpp.Target(_chatBg)), ChatX, logY, ChatW, logH);
+        Place(ComponentRt(Il2Cpp.Target(_chatLog)), ChatX + ChatPad, logY + ChatPad, ChatW - 2 * ChatPad, logH - 2 * ChatPad);
 
+        // The typing line and its backdrop come and go together: the text used to stay behind after sending.
         Unity.SetActive(Unity.ComponentGameObject(Il2Cpp.Target(_chatInputBg)), Chat.IsOpen);
-        if (Chat.IsOpen)
+        Unity.SetActive(Unity.ComponentGameObject(Il2Cpp.Target(_chatInput)), Chat.IsOpen);
+        if (!Chat.IsOpen) SetText(_chatInput, ref _chatInputText, "");
+        else
         {
             var draft = Chat.Draft;
-            SetText(_chatInput, ref _chatInputText, $"<color=#FFA040>Say:</color> {Plain(draft)}<alpha=#AA>_");
+            var net = Session.Net;
+            var color = net != null ? PlayerColors.Hex(net.MyId) : "#FFA040";
+            SetText(_chatInput, ref _chatInputText, $"<color={color}>Say:</color> {Plain(draft)}<alpha=#AA>_");
             Place(ComponentRt(Il2Cpp.Target(_chatInputBg)), ChatX, ChatY, ChatW, InputH);
             Place(ComponentRt(Il2Cpp.Target(_chatInput)), ChatX + ChatPad, ChatY, ChatW - 2 * ChatPad, InputH);
         }
     }
 
+    /// <summary>The game's TextMeshPro font (for the names above other players), or 0 before any of its text exists.</summary>
+    public static nint TextFont()
+    {
+        if (_font == 0 && _tmpClass != 0)
+        {
+            var anyText = Unity.FindAny(_tmpClass);
+            var f = anyText != 0 ? Il2Cpp.Invoke(_tmpGetFont, anyText) : 0;
+            if (f != 0) _font = Il2Cpp.Pin(f);
+        }
+        return _font != 0 ? Il2Cpp.Target(_font) : 0;
+    }
+
     /// <summary>Player text shown as typed: a '&lt;' can't start a TextMeshPro tag.</summary>
-    private static string Plain(string s) => s.Replace("<", "<​");
+    public static string Plain(string s) => s.Replace("<", "<​");
 
     /// <summary>Bottom-left anchored rectangle on the chat canvas.</summary>
     private static void Place(nint rt, float x, float y, float w, float h)

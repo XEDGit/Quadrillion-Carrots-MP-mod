@@ -17,7 +17,11 @@ internal static unsafe partial class Sync
     private const byte StreamCreatures = 3;
 
     private static readonly Dictionary<nint, Puppet> MandraPuppets = new();
-    private static readonly HashSet<uint> MandrasAnnouncedCaught = new();
+    /// <summary>Creatures caught lately, by anyone: when, and whether it was the player here who got it.</summary>
+    private static readonly Dictionary<string, (float At, bool Here)> MandrasCaught = new();
+    private static nint _mandraCatchOrig;
+    private static int _mandraCatchThisOff, _mandraSaveRemovedOff;
+    public static long CatchesAnnounced, CatchesRefused, CatchesGivenBack;
     private static nint _spawnMandragora, _closestSpawnArea, _spawnMandragorasOrig;
     public static long CreaturesSpawnedFromHost, CreatureSpawnsSkipped;
     private static nint _mandraUpdateOrig, _mandraLateUpdateOrig, _mandraDamageOrig, _mandraDamage2;
@@ -43,6 +47,63 @@ internal static unsafe partial class Sync
             (nint)(delegate* unmanaged<nint, nint, void>)&MandraLateUpdateHook, "Mandragora.LateUpdate");
         _mandraDamageOrig = Hooks.Install(_mandraDamage2,
             (nint)(delegate* unmanaged<nint, float, byte, nint, float>)&MandraDamageHook, "Mandragora.ReceiveDamage(float,bool)");
+        // What Mandragora.Interact runs once the pickup is done: +1 mandragora, then the creature is destroyed.
+        var done = Il2Cpp.Nested(_mandragoraClass, "<>c__DisplayClass69_0");
+        _mandraCatchThisOff = Il2Cpp.FieldOffset(done, "<>4__this");
+        _mandraSaveRemovedOff = Il2Cpp.FieldOffset(Il2Cpp.Class("Assembly-CSharp", "QuadrillionCarrots", "MandragoraSave"), "Removed");
+        _mandraCatchOrig = Hooks.Install(Il2Cpp.Method(done, "<Interact>b__0", 0),
+            (nint)(delegate* unmanaged<nint, nint, void>)&MandraCatchHook, "Mandragora caught");
+    }
+
+    private static bool CaughtLately(string id) => MandrasCaught.TryGetValue(id, out var c) && Unity.RealTime - c.At < 10f;
+
+    /// <summary>
+    /// The player here catches a creature. Told to the others from here: the game destroys the creature at the end of the
+    /// same frame, so looking for caught ones once a frame (as before 1.1.4) missed most of them, and everyone got one.
+    /// </summary>
+    [UnmanagedCallersOnly]
+    private static void MandraCatchHook(nint self, nint method)
+    {
+        try
+        {
+            if (_net != null)
+            {
+                var m = *(nint*)(self + _mandraCatchThisOff);
+                if (m == 0 || !Unity.Alive(m) || *(byte*)(m + _mandraCollectedOff) != 0)
+                {
+                    CatchesRefused++;
+                    Log.Info("creature: someone else caught it first");
+                    return;
+                }
+                if (LiveMandragoras().FirstOrDefault(kv => kv.Value == m).Key is string id) AnnounceCatch(id);
+                else Log.Warn("creature: caught one without an id; the others aren't told");
+            }
+        }
+        catch (Exception e) { Log.Error("Mandragora catch hook", e); }
+        ((delegate* unmanaged<nint, nint, void>)_mandraCatchOrig)(self, method);
+    }
+
+    private static void AnnounceCatch(string id)
+    {
+        if (CaughtLately(id)) return;
+        MandrasCaught[id] = (Unity.RealTime, true);
+        CatchesAnnounced++;
+        Log.Info($"creature {id} caught here: telling the others");
+        Send(EvMandraCaught, w => w.Write(id));
+    }
+
+    /// <summary>The save entries of the creatures, by id; also those not spawned here because nobody is near them.</summary>
+    private static void MarkRemoved(string id)
+    {
+        var world = Il2Cpp.Invoke(_gameGetWorld, 0);
+        if (world == 0) return;
+        foreach (var (key, spawn) in DictEntries(*(nint*)(world + _wsMandragoraSpawnsOff)))
+        {
+            if (Il2Cpp.ReadString(key) != id) continue;
+            var state = *(nint*)(spawn + Il2Cpp.FieldOffset(Il2Cpp.ObjectClass(spawn), "State"));
+            if (state != 0) *(byte*)(state + _mandraSaveRemovedOff) = 1; // saved, and never spawned again
+            return;
+        }
     }
 
     /// <summary>
@@ -173,7 +234,7 @@ internal static unsafe partial class Sync
         foreach (var (id, m) in live)
         {
             if (*(byte*)(m + _mandraCollectedOff) == 0) continue;
-            if (MandrasAnnouncedCaught.Add(Fnv32(id))) Send(EvMandraCaught, w => w.Write(id));
+            AnnounceCatch(id);
         }
         if (_net.IsHost)
         {
@@ -229,6 +290,7 @@ internal static unsafe partial class Sync
             var q = new Quat(r.ReadSingle(), r.ReadSingle(), r.ReadSingle(), r.ReadSingle());
             int h = r.ReadInt32(); float nt = r.ReadSingle();
             byte flags = r.ReadByte();
+            if (CaughtLately(id)) continue; // sent before the host heard of the catch
             live ??= LiveMandragoras().ToDictionary(kv => kv.Key, kv => kv.Value);
             if (!live.TryGetValue(id, out var m))
             {
@@ -261,7 +323,7 @@ internal static unsafe partial class Sync
         }
     }
 
-    private static bool ApplyCreatureEvent(Ev kind, BinaryReader r)
+    private static bool ApplyCreatureEvent(byte origin, Ev kind, BinaryReader r)
     {
         switch (kind)
         {
@@ -277,10 +339,24 @@ internal static unsafe partial class Sync
             case EvMandraCaught:
             {
                 var id = r.ReadString();
-                MandrasAnnouncedCaught.Add(Fnv32(id));
+                if (CaughtLately(id) && MandrasCaught[id].Here)
+                {
+                    // Two players caught it at the same moment: the one with the lowest player id keeps it.
+                    if (origin < (_net?.MyId ?? 0) && CaptureInv() is { Mandragoras: > 0 } inv)
+                    {
+                        inv.Mandragoras--;
+                        ApplyInv(inv);
+                        CatchesGivenBack++;
+                        MandrasCaught[id] = (Unity.RealTime, false); // given back once, whoever else says they caught it
+                        Log.Info($"creature {id}: player {origin} had it first, ours is taken back");
+                    }
+                    return true;
+                }
+                MandrasCaught[id] = (Unity.RealTime, false);
+                Log.Info($"creature {id} caught by player {origin}");
+                MarkRemoved(id);
                 var m = LiveMandragoras().FirstOrDefault(kv => kv.Key == id).Value;
-                if (m == 0) { Log.Warn($"caught creature '{id}' isn't spawned here"); return true; }
-                if (*(byte*)(m + _mandraCollectedOff) != 0) return true;
+                if (m == 0 || *(byte*)(m + _mandraCollectedOff) != 0) return true;
                 // Same end as the game's own catch, minus the reward (that went to the catcher).
                 *(byte*)(m + _mandraCollectedOff) = 1;
                 var go = Il2Cpp.Invoke(_componentGameObject, m);
@@ -312,6 +388,9 @@ internal static unsafe partial class Sync
         w.WriteNumber("creatures_spawned_from_host", CreaturesSpawnedFromHost);
         w.WriteNumber("creature_spawns_skipped", CreatureSpawnsSkipped);
         w.WriteNumber("creature_hits_forwarded", CreatureHitsForwarded);
+        w.WriteNumber("catches_announced", CatchesAnnounced);
+        w.WriteNumber("catches_refused", CatchesRefused);
+        w.WriteNumber("catches_given_back", CatchesGivenBack);
     }
 
     private static bool? HandleCreatureCommand(string cmd, JsonElement req, Utf8JsonWriter w)

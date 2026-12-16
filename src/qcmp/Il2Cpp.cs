@@ -78,10 +78,12 @@ internal static unsafe class Il2Cpp
         var getParam = (delegate* unmanaged<nint, uint, nint>)Proc("il2cpp_method_get_param");
         var typeName = (delegate* unmanaged<nint, nint>)Proc("il2cpp_type_get_name");
         var isGeneric = (delegate* unmanaged<nint, byte>)Proc("il2cpp_method_is_generic");
+        var now = Names.Method(FullName(klass), name, paramTypes);
         nint iter = 0, m;
         while ((m = getMethods(klass, &iter)) != 0)
         {
-            if (Marshal.PtrToStringUTF8(getName(m)) != name || isGeneric(m) != 0) continue;
+            var n = Marshal.PtrToStringUTF8(getName(m));
+            if ((n != name && n != now) || isGeneric(m) != 0) continue;
             if (getCount(m) != paramTypes.Length) continue;
             bool match = true;
             for (uint i = 0; i < paramTypes.Length && match; i++)
@@ -192,6 +194,11 @@ internal static unsafe class Il2Cpp
     public static nint Class(string image, string ns, string name)
     {
         if (!image.EndsWith(".dll")) image += ".dll";
+        if (image == "Assembly-CSharp.dll" && Names.Class(ns + "." + name) is { } now)
+        {
+            int dot = now.LastIndexOf('.');
+            (ns, name) = (now[..dot], now[(dot + 1)..]);
+        }
         if (!Images.TryGetValue(image, out var img)) throw new InvalidOperationException($"image not loaded: {image}");
         var nsb = Utf8(ns);
         var nb = Utf8(name);
@@ -205,12 +212,26 @@ internal static unsafe class Il2Cpp
 
     public static nint Method(nint klass, string name, int argc)
     {
-        var nb = Utf8(name);
-        nint m;
-        fixed (byte* pn = nb) m = _class_get_method_from_name(klass, pn, argc);
+        nint m = Named(klass, name, argc);
+        // Scrambled in this build: look up what it's called now, in the class or the ones it derives from.
+        for (var k = klass; m == 0 && k != 0; k = Parent(k))
+            if (Names.Method(FullName(k), name, argc) is { } now) m = Named(k, now, argc);
         if (m == 0) throw new InvalidOperationException($"method not found: {ClassName(klass)}.{name}/{argc}");
         return m;
     }
+
+    private static nint Named(nint klass, string name, int argc)
+    {
+        fixed (byte* pn = Utf8(name)) return _class_get_method_from_name(klass, pn, argc);
+    }
+
+    private static nint Parent(nint klass) => ((delegate* unmanaged<nint, nint>)Proc("il2cpp_class_get_parent"))(klass);
+
+    private static string Namespace(nint klass) =>
+        Marshal.PtrToStringUTF8(((delegate* unmanaged<nint, nint>)Proc("il2cpp_class_get_namespace"))(klass)) ?? "";
+
+    /// <summary>"Namespace.Name" as this build has it.</summary>
+    private static string FullName(nint klass) => Namespace(klass) + "." + (Marshal.PtrToStringUTF8(_class_get_name(klass)) ?? "?");
 
     /// <summary>The native code pointer of a MethodInfo (first field of the struct).</summary>
     public static nint MethodPointer(nint method) => *(nint*)method;
@@ -233,7 +254,9 @@ internal static unsafe class Il2Cpp
         return value;
     }
 
-    public static string ClassName(nint klass) => Marshal.PtrToStringUTF8(_class_get_name(klass)) ?? "?";
+    /// <summary>The class's real name, also when this build scrambles it.</summary>
+    public static string ClassName(nint klass) =>
+        Names.RealClassName(Namespace(klass), Marshal.PtrToStringUTF8(_class_get_name(klass)) ?? "?");
 
     public static nint ObjectClass(nint obj) => _object_get_class(obj);
 
@@ -283,6 +306,10 @@ internal static unsafe class Il2Cpp
     }
 
     // Unity 6 IL2CPP: GC handles are pointer-sized (Il2CppGCHandle).
+    /// <summary>Stores a reference in an object's field, telling the garbage collector.</summary>
+    public static void SetRef(nint obj, int offset, nint value) =>
+        ((delegate* unmanaged<nint, nint, nint, void>)Proc("il2cpp_gc_wbarrier_set_field"))(obj, obj + offset, value);
+
     public static nint Pin(nint obj) => _gchandle_new(obj, 0);
     public static nint Target(nint handle) => handle == 0 ? 0 : _gchandle_get_target(handle);
     public static void Free(nint handle) { if (handle != 0) _gchandle_free(handle); }

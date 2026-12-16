@@ -49,9 +49,9 @@ internal static unsafe partial class Sync
         // state code, so not hookable); each one ends in Robot.CollectCarrot(fieldId), which tells us that one did.
         _robotCollectOrig = Hooks.Install(Il2Cpp.Method(_robotClass, "CollectCarrot", 1),
             (nint)(delegate* unmanaged<nint, int, nint, void>)&RobotCollectHook, "Robot.CollectCarrot");
-        _explosionVfx = Il2Cpp.Method(_worldServiceClass, "PlayExplosionVfx", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single");
+        _explosionVfx = Il2Cpp.Method(_worldServiceClass, "PlayExplosionVfx", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single", "System.Boolean");
         _explosionVfxOrig = Hooks.Install(_explosionVfx,
-            (nint)(delegate* unmanaged<nint, Vec3*, Vec3*, float, nint, void>)&ExplosionVfxHook, "WorldService.PlayExplosionVfx");
+            (nint)(delegate* unmanaged<nint, Vec3*, Vec3*, float, byte, nint, void>)&ExplosionVfxHook, "WorldService.PlayExplosionVfx");
     }
 
     [UnmanagedCallersOnly]
@@ -62,23 +62,20 @@ internal static unsafe partial class Sync
         ((delegate* unmanaged<nint, nint, byte, nint, nint, nint, void>)_harvestOrig)(self, carrot, applyForce, tool, anim, method);
         try
         {
-            // RemoveCarrotAt sends its own (CarrotDug for planted carrots, CarrotTaken for lying ones).
+            // It may be in the inventory now, or only knocked away (full inventory, a tool that can't pick up): the
+            // others are told once that's clear. RemoveCarrotAt follows its own.
             if (pid < 0 || _inRemoveAt > 0 || _net == null || _applyingRemote || _loadingDepth > 0) return;
-            var name = ManagerName(self);
-            Send(EvCarrotTaken, w => { w.Write(name); w.Write(pid); });
-            HarvestsSent++;
-            if (BlastWatch.Count > 0) _blastTakenSent.Add(pid);
+            FollowCarrot(ManagerName(self), pid, Follow.Moved);
         }
         catch (Exception e) { Log.Error("HarvestCarrot hook", e); }
     }
 
     // A blast whose tool picks carrots up (a grenade from the launcher) takes some straight away, inside the game's
     // dig (no hookable call: TryPickupExplosionCarrot is inlined); the rest fly, land and lie. Our replay elsewhere
-    // has no pickup tool, so there all of them land. Once ours have landed, the blast's carrots that aren't lying
-    // here were picked up: those are taken on the other side too.
+    // has no pickup tool, so there all of them land. Each carrot of the blast is followed (CarrotCheck.cs): one that
+    // is gone here instead of flying or lying was picked up, and is taken on the other side too.
     private static bool _blasting;
     private static readonly List<(string name, int pid, int field)> _blastDug = new();
-    private static readonly List<(string name, List<int> pids, float checkFrom, float until)> BlastWatch = new();
     public static long BlastPickupsSent;
 
     private static nint _robotCollectOrig, _robotPickupCenter;
@@ -88,7 +85,7 @@ internal static unsafe partial class Sync
     private static readonly Dictionary<nint, Dictionary<(string m, int pid), Vec3>> LooseAround = new();
     private static readonly HashSet<nint> RobotCollected = new();
     /// <summary>Lying carrots we removed because another player said they were taken (not to be sent back).</summary>
-    private static readonly HashSet<int> RemovedForOthers = new();
+    private static readonly HashSet<(nint manager, int pid)> RemovedForOthers = new();
     private static float _nextLooseLook;
     private const float LooseRadius = 9f;
 
@@ -143,8 +140,8 @@ internal static unsafe partial class Sync
             if (RobotCollected.Remove(r) && LooseAround.TryGetValue(r, out var prev))
                 foreach (var ((name, pid), at) in prev)
                 {
-                    if (cur.ContainsKey((name, pid)) || at.DistanceTo(center) > LooseRadius - 1f || RemovedForOthers.Remove(pid)) continue;
-                    Send(EvCarrotTaken, w => { w.Write(name); w.Write(pid); });
+                    if (cur.ContainsKey((name, pid)) || at.DistanceTo(center) > LooseRadius - 1f || RemovedForOthers.Contains((ManagerByName(name), pid))) continue;
+                    FollowCarrot(name, pid, Follow.Moved); // gone, unless someone only moved it
                     RobotPickupsSent++;
                 }
             LooseAround[r] = cur;
@@ -155,14 +152,14 @@ internal static unsafe partial class Sync
     }
 
     [UnmanagedCallersOnly]
-    private static void ExplosionVfxHook(nint self, Vec3* pos, Vec3* normal, float radius, nint method)
+    private static void ExplosionVfxHook(nint self, Vec3* pos, Vec3* normal, float radius, byte sound, nint method)
     {
-        ((delegate* unmanaged<nint, Vec3*, Vec3*, float, nint, void>)_explosionVfxOrig)(self, pos, normal, radius, method);
+        ((delegate* unmanaged<nint, Vec3*, Vec3*, float, byte, nint, void>)_explosionVfxOrig)(self, pos, normal, radius, sound, method);
         try
         {
             if (_net == null || _applyingRemote || _loadingDepth > 0) return;
             Vec3 p = *pos, n = *normal;
-            Send(EvExplosion, w => { w.Write(p.X); w.Write(p.Y); w.Write(p.Z); w.Write(n.X); w.Write(n.Y); w.Write(n.Z); w.Write(radius); });
+            Send(EvExplosion, w => { w.Write(p.X); w.Write(p.Y); w.Write(p.Z); w.Write(n.X); w.Write(n.Y); w.Write(n.Z); w.Write(radius); w.Write(sound); });
             ExplosionsSent++;
         }
         catch (Exception e) { Log.Error("PlayExplosionVfx hook", e); }
@@ -193,50 +190,15 @@ internal static unsafe partial class Sync
         if (!local) return;
         try
         {
-            var watch = new Dictionary<string, List<int>>();
             foreach (var (name, pid, field) in _blastDug)
             {
                 Send(Ev.CarrotDug, w => { w.Write(name); w.Write(pid); w.Write(field); w.Write(DugLaunched); });
-                if (!watch.TryGetValue(name, out var l)) watch[name] = l = new List<int>();
-                l.Add(pid);
+                FollowCarrot(name, pid, Follow.Blast);
             }
-            float now = Unity.RealTime;
-            foreach (var (name, pids) in watch) BlastWatch.Add((name, pids, now + 1f, now + 20f));
         }
         catch (Exception e) { Log.Error("DigUpInRadius send", e); }
         finally { _blastDug.Clear(); }
     }
-
-    /// <summary>The blast's carrots have all landed here (or it's been long enough): the ones not lying here were
-    /// picked up by the blast's tool or by someone since; take them on the other side too.</summary>
-    private static void BlastWatchTick(float now)
-    {
-        for (int i = BlastWatch.Count - 1; i >= 0; i--)
-        {
-            var (name, pids, from, until) = BlastWatch[i];
-            if (now < from) continue;
-            var m = ManagerByName(name);
-            if (m != 0 && FlyingCount(m) > 0 && now < until) continue;
-            BlastWatch.RemoveAt(i);
-            if (m == 0 || _net == null) continue;
-            var lying = new HashSet<int>();
-            foreach (var chunk in Il2Cpp.ListItems(*(nint*)(m + _cmbChunkListOff)))
-            {
-                var (ptr, len) = NativeIntList(chunk, _chunkPersistentIdOff);
-                for (int k = 0; k < len; k++) lying.Add(((int*)ptr)[k]);
-            }
-            foreach (var pid in pids)
-            {
-                if (lying.Contains(pid) || _blastTakenSent.Remove(pid)) continue;
-                Send(EvCarrotTaken, w => { w.Write(name); w.Write(pid); });
-                BlastPickupsSent++;
-            }
-        }
-        if (BlastWatch.Count == 0) _blastTakenSent.Clear();
-    }
-
-    /// <summary>Blast carrots already sent as taken by a pickup (HarvestCarrot), so the landing check skips them.</summary>
-    private static readonly HashSet<int> _blastTakenSent = new();
 
     [UnmanagedCallersOnly]
     private static void RemoveCarrotAtHook(nint self, nint chunk, int index, byte addForce, nint tool, nint anim, nint method)
@@ -267,9 +229,8 @@ internal static unsafe partial class Sync
         {
             if (lying && _net != null && !_applyingRemote && _loadingDepth == 0)
             {
-                var name = ManagerName(self);
-                Send(EvCarrotTaken, w => { w.Write(name); w.Write(pid); });
-                if (BlastWatch.Count > 0) _blastTakenSent.Add(pid);
+                // Picked up, or only launched again (full inventory, the fork): see what becomes of it first.
+                FollowCarrot(ManagerName(self), pid, Follow.Moved);
             }
         }
         catch (Exception e) { Log.Error("RemoveCarrotAt hook", e); }
@@ -286,8 +247,7 @@ internal static unsafe partial class Sync
     private static void ForgetLooseCarrots()
     {
         PendingTaken.Clear();
-        BlastWatch.Clear();
-        _blastTakenSent.Clear();
+        ForgetCarrotCheck();
         LooseAround.Clear();
         RobotCollected.Clear();
         RemovedForOthers.Clear();
@@ -305,16 +265,32 @@ internal static unsafe partial class Sync
             {
                 if (((int*)ptr)[i] != pid) continue;
                 int index = i;
-                Il2Cpp.Invoke(_removeAt, chunk, (nint)(&index));
-                *(byte*)(chunk + _chunkRenderDirtyOff) = 1;
-                *(byte*)(chunk + _chunkSaveDirtyOff) = 1;
-                RemovedForOthers.Add(pid);
+                TakeLying(manager, chunk, index, pid);
                 return true;
             }
         }
         return false;
     }
 
+    /// <summary>Takes a lying carrot away for good. The game also keeps every lying carrot it has ever saved in a
+    /// list for the next save, and SaveDugUpCarrot on a carrot already dug up takes it off that list. Without that,
+    /// carrots friends had picked up were still in the host's save: a player who joined later saw them, the host
+    /// didn't.</summary>
+    private static void TakeLying(nint manager, nint chunk, int index, int pid)
+    {
+        int noField = -1;
+        bool was = _applyingRemote;
+        _applyingRemote = true;
+        try
+        {
+            Il2Cpp.Invoke(_saveDugUpCarrot, manager, (nint)(&pid), (nint)(&noField));
+            Il2Cpp.Invoke(_removeAt, chunk, (nint)(&index));
+        }
+        finally { _applyingRemote = was; }
+        *(byte*)(chunk + _chunkRenderDirtyOff) = 1;
+        *(byte*)(chunk + _chunkSaveDirtyOff) = 1;
+        RemovedForOthers.Add((manager, pid));
+    }
 
     private static bool ApplyFlightEvent(Ev kind, BinaryReader r)
     {
@@ -337,9 +313,10 @@ internal static unsafe partial class Sync
                 var p = new Vec3(r.ReadSingle(), r.ReadSingle(), r.ReadSingle());
                 var n = new Vec3(r.ReadSingle(), r.ReadSingle(), r.ReadSingle());
                 float radius = r.ReadSingle();
+                byte sound = r.ReadByte();
                 var world = Il2Cpp.Invoke(_gameGetWorld, 0);
                 if (world == 0) return true;
-                Il2Cpp.Invoke(_explosionVfx, world, (nint)(&p), (nint)(&n), (nint)(&radius));
+                Il2Cpp.Invoke(_explosionVfx, world, (nint)(&p), (nint)(&n), (nint)(&radius), (nint)(&sound));
                 ExplosionsShown++;
                 return true;
             }
@@ -347,9 +324,17 @@ internal static unsafe partial class Sync
             {
                 var name = r.ReadString();
                 int pid = r.ReadInt32();
-                var m = ManagerByName(name);
-                if (m != 0 && RemoveFromChunks(m, pid)) LyingTakenRemotely++;
-                else PendingTaken.Add((name, pid, Unity.RealTime + 15f));
+                // Taken by the next FlightTick: one walk over the carrots for all that came in together.
+                PendingTaken.Add((name, pid, Unity.RealTime + 15f));
+                _nextFlightRetry = 0;
+                return true;
+            }
+            case EvCarrotMoved:
+            {
+                var name = r.ReadString();
+                int pid = r.ReadInt32();
+                var pose = ReadPose(r);
+                PendingMoves[(name, pid)] = (pose, false, Unity.RealTime + 20f);
                 return true;
             }
         }
@@ -362,18 +347,56 @@ internal static unsafe partial class Sync
     public static void FlightTick()
     {
         float now = Unity.RealTime;
-        if (BlastWatch.Count > 0) BlastWatchTick(now);
         RobotLooseTick(now);
+        FollowTick(now);
+        CheckTick(now);
         if (PendingTaken.Count == 0) return;
         if (now < _nextFlightRetry) return;
         _nextFlightRetry = now + 0.5f;
+        // One walk over the carrots per manager, however many are pending. A walk for each pending carrot froze the
+        // game for 25-70 ms twice a second while friends were harvesting (1.1.0).
+        foreach (var name in PendingTaken.Select(p => p.manager).Distinct().ToList())
+        {
+            var m = ManagerByName(name);
+            if (m == 0) continue;
+            var wanted = new PidSet();
+            foreach (var p in PendingTaken) if (p.manager == name) wanted.Add(p.pid);
+            var taken = RemoveFromChunks(m, wanted);
+            if (taken.Count == 0) continue;
+            LyingTakenRemotely += PendingTaken.RemoveAll(p => p.manager == name && taken.Contains(p.pid));
+        }
+        // Still in the air here after all that time: keep waiting, or it would land and stay.
         for (int i = PendingTaken.Count - 1; i >= 0; i--)
         {
-            var (name, pid, until) = PendingTaken[i];
-            var m = ManagerByName(name);
-            if (m != 0 && RemoveFromChunks(m, pid)) { LyingTakenRemotely++; PendingTaken.RemoveAt(i); }
-            else if (now > until) { LyingTakenMissed++; PendingTaken.RemoveAt(i); }
+            var p = PendingTaken[i];
+            if (now <= p.until) continue;
+            var m = ManagerByName(p.manager);
+            if (m != 0 && LooseMoving(m).Contains(p.pid)) { PendingTaken[i] = (p.manager, p.pid, now + 15f); continue; }
+            PendingTaken.RemoveAt(i);
+            LyingTakenMissed++;
         }
+    }
+
+    /// <summary>Takes all the wanted carrots that lie here in one walk over the chunks; returns the ones it took.</summary>
+    private static HashSet<int> RemoveFromChunks(nint manager, PidSet wanted)
+    {
+        var taken = new HashSet<int>();
+        foreach (var chunk in Il2Cpp.ListItems(*(nint*)(manager + _cmbChunkListOff)))
+        {
+            if (wanted.Count == 0) break;
+            var (ptr, len) = NativeIntList(chunk, _chunkPersistentIdOff);
+            int i = 0;
+            while ((i = wanted.IndexIn((int*)ptr, len, i)) >= 0)
+            {
+                int pid = ((int*)ptr)[i], index = i;
+                wanted.Remove(pid);
+                if (!IsCollected(manager, pid)) { i++; continue; } // still planted here: not a lying one
+                TakeLying(manager, chunk, index, pid);
+                taken.Add(pid);
+                (ptr, len) = NativeIntList(chunk, _chunkPersistentIdOff); // another carrot may sit at this index now
+            }
+        }
+        return taken;
     }
 
     /// <summary>Carrots in the air right now (launched or waiting to launch).</summary>

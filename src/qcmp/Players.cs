@@ -106,7 +106,8 @@ internal static unsafe partial class Sync
     }
 
     private static bool NotRelayed(byte[] payload) => payload.Length > 0 && (payload[0] == EvInvReport || payload[0] == (byte)EvElevatorCall
-        || payload[0] == (byte)EvPropTakeAsk || payload[0] == (byte)EvPropInstallAsk);
+        || payload[0] == (byte)EvPropTakeAsk || payload[0] == (byte)EvPropInstallAsk
+        || payload[0] == (byte)EvCarrotAsk || payload[0] == (byte)EvCarrotWant);
 
     // ---------------------------------------------------------------- game inventory <-> PlayerInv
 

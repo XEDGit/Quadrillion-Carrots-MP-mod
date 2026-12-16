@@ -49,12 +49,12 @@ internal static unsafe partial class Sync
         _worldSaveAsync = Il2Cpp.Method(world, "SaveAsync", 1);
         _worldIsLoaded = Il2Cpp.Method(world, "get_IsLoaded", 0);
         _worldIsLoading = Il2Cpp.Method(world, "get_IsLoading", 0);
-        _saveTryReadWorld = Il2Cpp.Method(save, "TryReadWorldAsync", 0);
+        _saveTryReadWorld = Il2Cpp.Method(save, "TryReadWorldAsync", 1);
         _saveSetHasSavedWorld = Il2Cpp.Method(save, "set_HasSavedWorld", 1);
         _menuScreenClass = Il2Cpp.Class(asm, "QuadrillionCarrots.UI", "MenuScreen");
         _menuContinue = Il2Cpp.Method(_menuScreenClass, "OnContinueButton", 0);
-        _captureWorldOrig = Hooks.Install(Il2Cpp.Method(world, "CaptureWorldSave", 1),
-            (nint)(delegate* unmanaged<nint, nint, nint, void>)&CaptureWorldSaveHook, "WorldService.CaptureWorldSave");
+        _captureWorldOrig = Hooks.Install(Il2Cpp.Method(world, "CaptureWorldSave", 2),
+            (nint)(delegate* unmanaged<nint, nint, nint, nint, void>)&CaptureWorldSaveHook, "WorldService.CaptureWorldSave");
     }
 
     private static long NowMs => Environment.TickCount64;
@@ -241,9 +241,9 @@ internal static unsafe partial class Sync
     }
 
     [UnmanagedCallersOnly]
-    private static void CaptureWorldSaveHook(nint self, nint save, nint method)
+    private static void CaptureWorldSaveHook(nint self, nint save, nint pose, nint method) // pose: Pose?, by reference
     {
-        ((delegate* unmanaged<nint, nint, nint, void>)_captureWorldOrig)(self, save, method);
+        ((delegate* unmanaged<nint, nint, nint, nint, void>)_captureWorldOrig)(self, save, pose, method);
         try
         {
             OnWorldCaptured(save);
@@ -401,8 +401,8 @@ internal static unsafe partial class Sync
         if (File.Exists(path)) File.Copy(path, path + ".before-join", overwrite: true);
         File.WriteAllBytes(path, data);
         var save = Il2Cpp.Invoke(_gameGetSave, 0);
-        Il2Cpp.Invoke(_saveTryReadWorld, save);
         byte yes = 1;
+        Il2Cpp.Invoke(_saveTryReadWorld, save, (nint)(&yes)); // requireExisting: the file was just written
         Il2Cpp.Invoke(_saveSetHasSavedWorld, save, (nint)(&yes));
         _join = JoinState.Loading;
         _continueAtFrame = Unity.FrameCount + 30; // let the async read finish

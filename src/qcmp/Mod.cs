@@ -50,7 +50,9 @@ public static unsafe class Mod
             Log.Info($"QCMP {Version} starting (protocol {Net.ProtocolVersion}), {_cfg}");
             if (_cfg.Warning.Length > 0) Log.Warn(_cfg.Warning);
             Net.TimeoutMs = _cfg.TimeoutSec * 1000;
+            if (api->Version < 2) throw new InvalidOperationException("version.dll is older than qcmp.dll: install the mod again");
             Hooks.Api = *api;
+            Saves.InitGuard(_cfg);
             var t = new Thread(Boot) { IsBackground = true, Name = "qcmp-boot" };
             t.Start();
             return 0;
@@ -105,8 +107,10 @@ public static unsafe class Mod
         {
             Log.Info("first il2cpp_runtime_invoke: initializing on main thread");
             Il2Cpp.LoadImages();
+            Names.Load();
             Log.Info($"{Il2Cpp.ImageNames.Count()} assemblies loaded");
 
+            Compat.Run();
             Unity.Init();
 
             var player = Il2Cpp.Class("Assembly-CSharp", "QuadrillionCarrots", "PlayerCharacter");
@@ -123,6 +127,8 @@ public static unsafe class Mod
 
             // Saves can be redirected at any time (a client plays in a copy of the host's world), so always hook.
             _persistentPath = Unity.PersistentDataPath;
+            if (_cfg.Role == "off") Session.InitSavesOnly(_cfg); else Session.SetSavesFrom(_cfg);
+            Saves.InitHooks();
             var storage = Il2Cpp.Class("TryMyGames.Platform", "TryMyGames.Platform", "DefaultStorageModule");
             _getSystemPathOrig = Hooks.Install(Il2Cpp.Method(storage, "GetSystemPath", 1),
                 (nint)(delegate* unmanaged<nint, nint, nint, nint>)&GetSystemPathHook, "DefaultStorageModule.GetSystemPath");
@@ -176,10 +182,8 @@ public static unsafe class Mod
         {
             var dir = Session.SaveRedirect;
             var path = dir.Length > 0 ? Il2Cpp.ReadString(result) : null;
-            if (path != null && path.StartsWith(_persistentPath, StringComparison.OrdinalIgnoreCase)
-                && (Session.RedirectAll || Path.GetFileName(path).StartsWith("World", StringComparison.OrdinalIgnoreCase)))
+            if (path != null && Saves.Map(path) is var redirected && redirected != path)
             {
-                var redirected = dir + path[_persistentPath.Length..];
                 Directory.CreateDirectory(Path.GetDirectoryName(redirected)!);
                 if (Logged.Add("save path " + path)) Log.Info($"save path {path} -> {redirected}");
                 return Il2Cpp.NewString(redirected);
@@ -369,6 +373,7 @@ public static unsafe class Mod
         var net = _net!;
         var local = LivePlayer();
         bool inGame = local != 0;
+        var camera = inGame ? Unity.Find(Unity.ComponentTransform(local), "Body/PlayerCamera") : 0;
         // Remove avatars of departed players.
         foreach (var id in Avatars.Keys.Where(id => !net.Peers.ContainsKey(id)).ToList())
         {
@@ -399,6 +404,7 @@ public static unsafe class Mod
                 Avatars[peer.Id] = av;
             }
             av.Update(peer.Last, dt, local);
+            av.UpdateTag(peer.Name, camera);
         }
     }
 
@@ -463,6 +469,7 @@ public static unsafe class Mod
                             w.WriteNumber("avatar_speed", Math.Round(av.Speed, 2));
                             w.WriteNumber("avatar_tool", av.Tool);
                             w.WriteNumber("tool_parts", av.ToolParts);
+                            w.WriteString("name_tag", av.TagText);
                         }
                         w.WriteEndObject();
                     }

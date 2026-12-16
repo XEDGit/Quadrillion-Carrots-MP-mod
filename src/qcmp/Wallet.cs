@@ -15,7 +15,7 @@ internal static unsafe partial class Sync
     public static long WalletFixes;
     public static double WalletLastFix;
 
-    private static float Coins(nint inv) => *(float*)(*(nint*)(inv + _invCoinsOff) + _statValueOff);
+    private static float Coins(nint inv) => StatFloat(*(nint*)(inv + _invCoinsOff));
 
     /// <summary>Host, once per gameplay frame.</summary>
     private static void WalletTick()

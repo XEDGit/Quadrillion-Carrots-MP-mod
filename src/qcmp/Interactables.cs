@@ -242,7 +242,7 @@ internal static unsafe partial class Sync
     private static int MandragoraCount()
     {
         var inv = Inventory();
-        return inv == 0 ? 0 : *(int*)(*(nint*)(inv + _invMandragorasOff) + _statValueOff);
+        return inv == 0 ? 0 : StatInt(*(nint*)(inv + _invMandragorasOff));
     }
 
     private static void SetMandragoras(int n)

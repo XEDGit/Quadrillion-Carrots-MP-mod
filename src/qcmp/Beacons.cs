@@ -24,15 +24,15 @@ internal static unsafe partial class Sync
     private static void InitBeacons()
     {
         _beaconClass = Il2Cpp.Class("Assembly-CSharp", "QuadrillionCarrots", "Beacon");
-        _beaconSpawn = Il2Cpp.Method(_beaconClass, "SpawnBeacon", 2);
+        _beaconSpawn = Il2Cpp.Method(_beaconClass, "SpawnBeacon", 3);
         _beaconTryPlace = Il2Cpp.Method(_beaconClass, "TryPlace", 1);
         _beaconFeedback = Il2Cpp.Method(_beaconClass, "PlayPlacementFeedback", 0);
         _beaconGetIsPlaced = Il2Cpp.Method(_beaconClass, "get_IsPlaced", 0);
         _beaconGetPosition = Il2Cpp.Method(_beaconClass, "get_Position", 0);
         _beaconRobotsOff = Il2Cpp.FieldOffset(_beaconClass, "_robots");
-        _placeMethod = Il2Cpp.Method(_beaconClass, "Place", 2);
+        _placeMethod = Il2Cpp.Method(_beaconClass, "Place", 3);
         _beaconPlaceOrig = Hooks.Install(_placeMethod,
-            (nint)(delegate* unmanaged<nint, Vec3*, nint, nint, void>)&BeaconPlaceHook, "Beacon.Place");
+            (nint)(delegate* unmanaged<nint, Vec3*, nint, byte, nint, void>)&BeaconPlaceHook, "Beacon.Place");
         _beaconInit = true;
     }
 
@@ -44,20 +44,20 @@ internal static unsafe partial class Sync
     }
 
     [UnmanagedCallersOnly]
-    private static void BeaconPlaceHook(nint self, Vec3* pos, nint zone, nint method)
+    private static void BeaconPlaceHook(nint self, Vec3* pos, nint zone, byte flight, nint method)
     {
         bool client = _net != null && _net.Connected && !_net.IsHost;
         if (!client)
         {
             // Single player or the host: the real thing (robots follow it).
-            ((delegate* unmanaged<nint, Vec3*, nint, nint, void>)_beaconPlaceOrig)(self, pos, zone, method);
+            ((delegate* unmanaged<nint, Vec3*, nint, byte, nint, void>)_beaconPlaceOrig)(self, pos, zone, flight, method);
         }
         else
         {
             // A client only shows the beacon: the host's robots follow the host's copy of it.
             try
             {
-                Il2Cpp.Invoke(_beaconSpawn, self, (nint)pos, zone);
+                Il2Cpp.Invoke(_beaconSpawn, self, (nint)pos, zone, (nint)(&flight));
                 if (!_applyingRemote) Il2Cpp.Invoke(_beaconFeedback, self);
             }
             catch (Exception e) { Log.Error("beacon: showing it", e); }
@@ -87,7 +87,8 @@ internal static unsafe partial class Sync
         if (!ok && !_net!.IsHost)
         {
             // Not a spot this game accepts (it should be the same world): show it there anyway.
-            Il2Cpp.Invoke(_beaconSpawn, beacon, (nint)(&pos), 0);
+            byte flight = 0;
+            Il2Cpp.Invoke(_beaconSpawn, beacon, (nint)(&pos), 0, (nint)(&flight));
         }
         if (ok) BeaconsApplied++; else BeaconsFailed++;
         Log.Info($"beacon: someone placed it at {pos.X:0.0},{pos.Y:0.0},{pos.Z:0.0}{(ok ? "" : " (spot refused here)")}");
