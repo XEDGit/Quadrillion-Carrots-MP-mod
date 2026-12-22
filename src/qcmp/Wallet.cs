@@ -15,7 +15,7 @@ internal static unsafe partial class Sync
     public static long WalletFixes;
     public static double WalletLastFix;
 
-    private static float Coins(nint inv) => StatFloat(*(nint*)(inv + _invCoinsOff));
+    private static double Coins(nint inv) => StatFloat(*(nint*)(inv + _invCoinsOff));
 
     /// <summary>Host, once per gameplay frame.</summary>
     private static void WalletTick()
@@ -24,11 +24,11 @@ internal static unsafe partial class Sync
         _nextWalletMs = NowMs + WalletEveryMs;
         var inv = Inventory();
         if (inv == 0) return;
-        float coins = Coins(inv);
+        double coins = Coins(inv);
         foreach (var p in _net.Peers.Values)
         {
             if (p.EndPoint == null) continue;
-            var ms = new MemoryStream(12);
+            var ms = new MemoryStream(16);
             using (var w = new BinaryWriter(ms)) { w.Write(StreamWallet); w.Write(p.Link.LastOut); w.Write(coins); }
             _net.SendStreamTo(p.Id, ms.ToArray());
         }
@@ -39,15 +39,15 @@ internal static unsafe partial class Sync
     {
         if (origin != 0 || _net is not { IsHost: false, Connected: true }) return;
         uint upTo = r.ReadUInt32();
-        float coins = r.ReadSingle();
+        double coins = r.ReadDouble();
         if (_join != JoinState.Idle || _resync || JoinStatus == "rejoining" || _loadingDepth > 0) return;
         if (_net.HostDelivered < upTo || _net.UnackedEvents > 0) return; // something is still on its way
         var inv = Inventory();
         if (inv == 0 || WorldBusy()) return;
-        float mine = Coins(inv);
+        double mine = Coins(inv);
         if (mine == coins) return;
         WalletFixes++;
-        WalletLastFix = (double)coins - mine;
+        WalletLastFix = coins - mine;
         if (WalletFixes <= 20 || WalletFixes % 100 == 0)
             Log.Info($"wallet: {mine} -> {coins} (host's total; fix #{WalletFixes})");
         var stat = *(nint*)(inv + _invCoinsOff);
