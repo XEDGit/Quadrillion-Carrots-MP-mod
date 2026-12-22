@@ -44,7 +44,7 @@ internal sealed class Peer
 /// </summary>
 internal sealed class Net : IDisposable
 {
-    public const byte ProtocolVersion = 8; // 8: game update of December 2026, explosion sound flag; 7: events packed several to a datagram; 6: robot beacon; 3: chat, inventory events moved to 30/31; 4: compressed world; 5: box table with places, how each dug carrot left the ground
+    public const byte ProtocolVersion = 9; // 9: wallet total sent as a double (game build 27552034); 8: game update of December 2026, explosion sound flag; 7: events packed several to a datagram; 6: robot beacon; 3: chat, inventory events moved to 30/31; 4: compressed world; 5: box table with places, how each dug carrot left the ground
     public const int MaxClients = 16;
     /// <summary>Silence after which a player (or, on a client, the host) counts as gone.</summary>
     public static int TimeoutMs = 15000;

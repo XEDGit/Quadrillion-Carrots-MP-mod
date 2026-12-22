@@ -35,12 +35,12 @@ internal static unsafe partial class Sync
         const string asm = "Assembly-CSharp";
         _inventoryClass = Il2Cpp.Class(asm, "QuadrillionCarrots", "Inventory");
         _fieldClass = Il2Cpp.Class(asm, "QuadrillionCarrots", "Field");
-        var statFloat = Il2Cpp.Class(asm, "QuadrillionCarrots", "StatFloat");
+        var statCoins = Il2Cpp.Class(asm, "QuadrillionCarrots", "StatDouble"); // Coins is a double since build 27552034
         _invCoinsOff = Il2Cpp.FieldOffset(_inventoryClass, "Coins");
         _invCarrotsOff = Il2Cpp.FieldOffset(_inventoryClass, "Carrots");
         _invKeysOff = Il2Cpp.FieldOffset(_inventoryClass, "Keys");
-        _statFloatGet = Il2Cpp.Method(statFloat, "get_Value", 0);
-        _statFloatSetExact = Il2Cpp.Method(statFloat, "SetExact", 1);
+        _statFloatGet = Il2Cpp.Method(statCoins, "get_Value", 0);
+        _statFloatSetExact = Il2Cpp.Method(statCoins, "set_Value", 1);
         _fieldIdOff = Il2Cpp.FieldOffset(_fieldClass, "Id");
         _fieldTargetOff = Il2Cpp.FieldOffset(_fieldClass, "_target"); // sold count; "Collected" animates toward it
         _fieldAddCollect = Il2Cpp.Method(_fieldClass, "AddCollect", 1);
@@ -76,7 +76,7 @@ internal static unsafe partial class Sync
     }
 
     // The game keeps these numbers guarded (ObscuredFloat/ObscuredInt): always go through its own properties.
-    private static float StatFloat(nint stat) => Il2Cpp.UnboxValue<float>(Il2Cpp.Invoke(_statFloatGet, stat));
+    private static double StatFloat(nint stat) => Il2Cpp.UnboxValue<double>(Il2Cpp.Invoke(_statFloatGet, stat));
 
     // StatInt and StatIntMax both have an int Value; the class comes from the object.
     private static int StatInt(nint stat) =>
@@ -182,7 +182,7 @@ internal static unsafe partial class Sync
                     var inv = Inventory();
                     if (inv == 0) { Log.Warn($"coins {delta:+0.##;-0.##} from {origin} dropped: no inventory"); return; }
                     var stat = *(nint*)(inv + _invCoinsOff);
-                    float v = MathF.Max(0, StatFloat(stat) + delta);
+                    double v = Math.Max(0, StatFloat(stat) + delta);
                     Il2Cpp.Invoke(_statFloatSetExact, stat, (nint)(&v));
                     break;
                 }
@@ -321,7 +321,7 @@ internal static unsafe partial class Sync
                 // Test helper: change this copy's wallet without telling anyone (as a rounding drift would).
                 var inv = Inventory();
                 if (inv == 0) { w.WriteString("error", "no inventory"); return false; }
-                float v = req.GetProperty("coins").GetSingle();
+                double v = req.GetProperty("coins").GetDouble();
                 _applyingRemote = true;
                 try { Il2Cpp.Invoke(_statFloatSetExact, *(nint*)(inv + _invCoinsOff), (nint)(&v)); }
                 finally { _applyingRemote = false; }

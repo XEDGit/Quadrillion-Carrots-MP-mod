@@ -1,1053 +1,1040 @@
-# Game build 27417433 (2026-12-15): the names the mod uses -> what this build calls them.
+# Game build 27552034 (2026-12-20): the names the mod uses -> what this build calls them.
 # c <class> <name now> | m <class> <method> <name now> <parameter types now>
 c QuadrillionCarrots.AmbientVfxRuntime QuadrillionCarrots.c
 c QuadrillionCarrots.WaterFloating QuadrillionCarrots.bc
 c QuadrillionCarrots.ICarrotManager QuadrillionCarrots.s
 c QuadrillionCarrots.CarrotLeafMotion QuadrillionCarrots.j
 c QuadrillionCarrots.CarrotPickupBatch QuadrillionCarrots.p
-c QuadrillionCarrots.AI.PluckerManager QuadrillionCarrots.AI.cu
+c QuadrillionCarrots.AI.PluckerManager QuadrillionCarrots.AI.cz
 c QuadrillionCarrots.CarrotVisionHighlight QuadrillionCarrots.r
-c QuadrillionCarrots.SaveService QuadrillionCarrots.bg
+c QuadrillionCarrots.SaveService QuadrillionCarrots.bh
 c QuadrillionCarrots.AudioService QuadrillionCarrots.e
-c QuadrillionCarrots.UI.UIService QuadrillionCarrots.UI.cl
-c QuadrillionCarrots.WorldService QuadrillionCarrots.bk
+c QuadrillionCarrots.UI.UIService QuadrillionCarrots.UI.cn
+c QuadrillionCarrots.WorldService QuadrillionCarrots.bl
 c QuadrillionCarrots.AchievementService QuadrillionCarrots.bd
-c QuadrillionCarrots.StateService QuadrillionCarrots.bi
-c QuadrillionCarrots.Haptics.IHapticService QuadrillionCarrots.Haptics.co
-c QuadrillionCarrots.CutscenePlayback QuadrillionCarrots.bu
-c QuadrillionCarrots.IInteractable QuadrillionCarrots.bn
-c QuadrillionCarrots.StatInt QuadrillionCarrots.ch
-c QuadrillionCarrots.StatIntMax QuadrillionCarrots.ci
-c QuadrillionCarrots.StatFloat QuadrillionCarrots.cg
-c QuadrillionCarrots.PickupAnimation QuadrillionCarrots.bp
-c QuadrillionCarrots.AirStrikeDroneArea QuadrillionCarrots.bq
-c QuadrillionCarrots.IDamageable QuadrillionCarrots.bs
-c QuadrillionCarrots.UniversalPool2 QuadrillionCarrots.cj
-c QuadrillionCarrots.ToolAdaptiveTrigger QuadrillionCarrots.bt
-c QuadrillionCarrots.BenchmarkResult QuadrillionCarrots.bx
+c QuadrillionCarrots.StateService QuadrillionCarrots.bj
+c QuadrillionCarrots.Haptics.IHapticService QuadrillionCarrots.Haptics.cr
+c QuadrillionCarrots.CutscenePlayback QuadrillionCarrots.bv
+c QuadrillionCarrots.IInteractable QuadrillionCarrots.bo
+c QuadrillionCarrots.StatInt QuadrillionCarrots.cj
+c QuadrillionCarrots.StatIntMax QuadrillionCarrots.ck
+c QuadrillionCarrots.StatFloat QuadrillionCarrots.ci
+c QuadrillionCarrots.PickupAnimation QuadrillionCarrots.bq
+c QuadrillionCarrots.AirStrikeDroneArea QuadrillionCarrots.br
+c QuadrillionCarrots.IDamageable QuadrillionCarrots.bt
+c QuadrillionCarrots.UniversalPool2 QuadrillionCarrots.cl
+c QuadrillionCarrots.ToolAdaptiveTrigger QuadrillionCarrots.bu
+c QuadrillionCarrots.BenchmarkResult QuadrillionCarrots.by
 c QuadrillionCarrots.BonusService QuadrillionCarrots.h
-c QuadrillionCarrots.IStat QuadrillionCarrots.cf
-c QuadrillionCarrots.AI.StateMachine QuadrillionCarrots.AI.cy
-c QuadrillionCarrots.AI.RobotManager QuadrillionCarrots.AI.cw
-c QuadrillionCarrots.AI.RobotStates.PluckCarrotsState QuadrillionCarrots.AI.RobotStates.di
+c QuadrillionCarrots.IStat QuadrillionCarrots.cg
+c QuadrillionCarrots.AI.StateMachine QuadrillionCarrots.AI.dd
+c QuadrillionCarrots.AI.RobotManager QuadrillionCarrots.AI.db
+c QuadrillionCarrots.AI.RobotStates.PluckCarrotsState QuadrillionCarrots.AI.RobotStates.dn
 c QuadrillionCarrots.AudioServiceBackend QuadrillionCarrots.f
 c QuadrillionCarrots.StatisticsService QuadrillionCarrots.bb
-c QuadrillionCarrots.TutorialService QuadrillionCarrots.bw
+c QuadrillionCarrots.TutorialService QuadrillionCarrots.bx
 c QuadrillionCarrots.SafeService QuadrillionCarrots.z
 c QuadrillionCarrots.CarrotManagerCollection QuadrillionCarrots.o
 c QuadrillionCarrots.PullablePropManager QuadrillionCarrots.y
-c QuadrillionCarrots.RollingRate QuadrillionCarrots.cc
-c QuadrillionCarrots.AI.HaulerManager QuadrillionCarrots.AI.cs
+c QuadrillionCarrots.RollingRate QuadrillionCarrots.cd
+c QuadrillionCarrots.AI.HaulerManager QuadrillionCarrots.AI.cx
 c QuadrillionCarrots.WorldCompletionProgress QuadrillionCarrots.ba
-c QuadrillionCarrots.AI.IState QuadrillionCarrots.AI.cx
+c QuadrillionCarrots.AI.IState QuadrillionCarrots.AI.dc
 c QuadrillionCarrots.SoundEffectPlayer QuadrillionCarrots.g
-c QuadrillionCarrots.TutorialRun QuadrillionCarrots.bv
-c QuadrillionCarrots.WorldSaveId QuadrillionCarrots.bf
-c QuadrillionCarrots.AI.RobotStates.BeaconArrivalState QuadrillionCarrots.AI.RobotStates.df
-c QuadrillionCarrots.AI.RobotStates.CollectCarrotsState QuadrillionCarrots.AI.RobotStates.dg
-c QuadrillionCarrots.AI.RobotStates.CollectorHelpState QuadrillionCarrots.AI.RobotStates.dh
-c QuadrillionCarrots.AI.RobotStates.RobotState QuadrillionCarrots.AI.RobotStates.dj
-c QuadrillionCarrots.AI.RobotStates.RobotNavigationState QuadrillionCarrots.AI.RobotStates.dk
-c QuadrillionCarrots.AI.RobotStates.PoweredOffState QuadrillionCarrots.AI.RobotStates.dl
-c QuadrillionCarrots.AI.RobotStates.IdleState QuadrillionCarrots.AI.RobotStates.dm
-c QuadrillionCarrots.AI.RobotStates.AngryState QuadrillionCarrots.AI.RobotStates.dn
-c QuadrillionCarrots.AI.RobotStates.SearchBoxes QuadrillionCarrots.AI.RobotStates.do
-c QuadrillionCarrots.AI.RobotStates.WaitAtSellPointState QuadrillionCarrots.AI.RobotStates.dp
-c QuadrillionCarrots.AI.RobotStates.WaitForWorkState QuadrillionCarrots.AI.RobotStates.dq
-c QuadrillionCarrots.AI.RobotStates.WaitForSellPointState QuadrillionCarrots.AI.RobotStates.dr
-c QuadrillionCarrots.AI.RobotStates.GoToBoxState QuadrillionCarrots.AI.RobotStates.ds
-c QuadrillionCarrots.AI.RobotStates.PickupBoxState QuadrillionCarrots.AI.RobotStates.dt
-c QuadrillionCarrots.AI.RobotStates.DeliverBoxState QuadrillionCarrots.AI.RobotStates.du
-c QuadrillionCarrots.AI.RobotStates.SellBoxState QuadrillionCarrots.AI.RobotStates.dv
-c QuadrillionCarrots.AI.MandragoraStates.MandragoraState QuadrillionCarrots.AI.MandragoraStates.cz
-c QuadrillionCarrots.AI.MandragoraStates.SleepState QuadrillionCarrots.AI.MandragoraStates.da
-c QuadrillionCarrots.AI.MandragoraStates.ScreamState QuadrillionCarrots.AI.MandragoraStates.db
-c QuadrillionCarrots.AI.MandragoraStates.EscapeState QuadrillionCarrots.AI.MandragoraStates.dc
-c QuadrillionCarrots.AI.MandragoraStates.RunState QuadrillionCarrots.AI.MandragoraStates.dd
-c QuadrillionCarrots.AI.MandragoraStates.DeathState QuadrillionCarrots.AI.MandragoraStates.de
-m QuadrillionCarrots.AI.Mandragora get_CanNavigate dqy
-m QuadrillionCarrots.AI.Mandragora Initialize dqz
-m QuadrillionCarrots.AI.Mandragora UpdateMovementAnimation dra System.Single
-m QuadrillionCarrots.AI.Mandragora AssignArea drb QuadrillionCarrots.FieldArea
-m QuadrillionCarrots.AI.Mandragora DiscoverOnMap drc
-m QuadrillionCarrots.AI.Mandragora TryDigUp drd UnityEngine.Vector3
-m QuadrillionCarrots.AI.Mandragora ReceiveDamage ve System.Single
-m QuadrillionCarrots.AI.Mandragora ReceiveDamage dre System.Single;System.Boolean
-m QuadrillionCarrots.AI.Mandragora OnDied drf
-m QuadrillionCarrots.AI.Mandragora GetName bbb
-m QuadrillionCarrots.AI.Mandragora CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.AI.Mandragora Capture drg
-m QuadrillionCarrots.AI.Mandragora Restore drh QuadrillionCarrots.MandragoraSave
-m QuadrillionCarrots.AI.Mandragora TryReturnToField dri
-m QuadrillionCarrots.AI.Mandragora TrySetDestination drj UnityEngine.Vector3;UnityEngine.Vector3;System.Single;System.Single;System.Single
-m QuadrillionCarrots.AI.Mandragora IsPathInsideField drk UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot ScheduleRobotAudio dss
-m QuadrillionCarrots.AI.Robot SetDigAudioActive dst System.Boolean;System.Nullable<System.Single>
-m QuadrillionCarrots.AI.Robot UpdateRobotAudio dsu System.Single
-m QuadrillionCarrots.AI.Robot UpdateAudioLoop dsv UnityEngine.AudioSource;System.Boolean
-m QuadrillionCarrots.AI.Robot TrySpendAudioLoopChange dsw
-m QuadrillionCarrots.AI.Robot PlayRobotAudio dsx UnityEngine.AudioSource;System.Boolean
-m QuadrillionCarrots.AI.Robot IsRobotAudioInRange dsy UnityEngine.AudioSource;System.Boolean
-m QuadrillionCarrots.AI.Robot StopRobotAudio dsz
-m QuadrillionCarrots.AI.Robot get_CollectorPickupRadius dta
-m QuadrillionCarrots.AI.Robot IsInCollectorPickupArea dtb UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot CacheCollectorVisualPose dtc
-m QuadrillionCarrots.AI.Robot UpdateCollectorPresentation dtd System.Single
-m QuadrillionCarrots.AI.Robot ResetCollectorVisualHeight dte
-m QuadrillionCarrots.AI.Robot RecoverCollectorWork dtf
-m QuadrillionCarrots.AI.Robot CarrotRoutePatch dtg UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot PreferCollectorTarget dth QuadrillionCarrots.Field;System.Single;QuadrillionCarrots.Field;System.Single;QuadrillionCarrots.Field
-m QuadrillionCarrots.AI.Robot CanReachCollectorTarget dti UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot TrySetGroundCollectorDestination dtj UnityEngine.Vector3;UnityEngine.Vector3&
-m QuadrillionCarrots.AI.Robot TryCalculateGroundCollectorPath dtk UnityEngine.Vector3;UnityEngine.AI.NavMeshPath;UnityEngine.Vector3&;System.Single&
-m QuadrillionCarrots.AI.Robot CancelCollectorSearch dtl
-m QuadrillionCarrots.AI.Robot ResetCollectorSearch dtm
-m QuadrillionCarrots.AI.Robot PollCollectorSearch dtn System.Collections.Generic.Dictionary<UnityEngine.Vector3Int,System.Single>;System.Boolean;QuadrillionCarrots.AI.Robot.CollectorSearchResult&
-m QuadrillionCarrots.AI.Robot StepCollectorSearch dto System.Collections.Generic.Dictionary<UnityEngine.Vector3Int,System.Single>;System.Boolean;System.Int32;QuadrillionCarrots.AI.Robot.CollectorSearchResult&
-m QuadrillionCarrots.AI.Robot CollectCarrot dtp System.Int32
-m QuadrillionCarrots.AI.Robot AnimateCollectedCarrot dtq QuadrillionCarrots.CarrotLodProfile;UnityEngine.Terrain;UnityEngine.Vector3;UnityEngine.Quaternion;UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot DisposeCollectorPickups dtr
-m QuadrillionCarrots.AI.Robot UpdateCollectorPickupAnimations dts System.Single
-m QuadrillionCarrots.AI.Robot RestoreCollectedCarrots dtt QuadrillionCarrots.RobotSave
-m QuadrillionCarrots.AI.Robot RemoveReplantedCarrots dtu System.Int32
-m QuadrillionCarrots.AI.Robot get_CollectorBoxProbeOrigin dtv
-m QuadrillionCarrots.AI.Robot TryFindCollectedBoxPose dtw UnityEngine.Vector3;QuadrillionCarrots.SellPoint;UnityEngine.Pose&
-m QuadrillionCarrots.AI.Robot IsBoxPlacementLineClear dty UnityEngine.PhysicsScene;UnityEngine.Vector3;UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot TryDropCollectedCarrotBox dtz UnityEngine.Pose
-m QuadrillionCarrots.AI.Robot TrySellCollectedCarrots dub QuadrillionCarrots.SellPoint;System.Boolean
-m QuadrillionCarrots.AI.Robot OnCollectorSaleCompleted duc
-m QuadrillionCarrots.AI.Robot get_HasPropeller dud
-m QuadrillionCarrots.AI.Robot get_IsFlying due
-m QuadrillionCarrots.AI.Robot get_SaveIsAirborne duf
-m QuadrillionCarrots.AI.Robot get_CanNavigate dug
-m QuadrillionCarrots.AI.Robot get_FlightHeight duh
-m QuadrillionCarrots.AI.Robot get_GroundFlightOffset dui
-m QuadrillionCarrots.AI.Robot get_FlightGroundReference duj
-m QuadrillionCarrots.AI.Robot get_FlightPickupCenter duk
-m QuadrillionCarrots.AI.Robot TryInstallPropeller duo
-m QuadrillionCarrots.AI.Robot InstallPropeller dup System.Boolean
-m QuadrillionCarrots.AI.Robot StartPropellerFlight dur System.Boolean
-m QuadrillionCarrots.AI.Robot TryBindFlightAgent dus UnityEngine.Vector3;System.Boolean;System.Boolean
-m QuadrillionCarrots.AI.Robot TrySampleFlightSurface dux UnityEngine.Vector3;System.Int32;System.Single;UnityEngine.Vector3&
-m QuadrillionCarrots.AI.Robot StopPropellerFlight duy
-m QuadrillionCarrots.AI.Robot SetFlightSpringWeights duz System.Boolean
-m QuadrillionCarrots.AI.Robot TrySetFlightDestination dva UnityEngine.Vector3;System.Single
-m QuadrillionCarrots.AI.Robot DistanceToNavigationTarget dvb UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot StopNavigation dvc
-m QuadrillionCarrots.AI.Robot get_TakeoffLiftProgress dvd
-m QuadrillionCarrots.AI.Robot UpdatePropellerTakeoff dve System.Single
-m QuadrillionCarrots.AI.Robot UpdateFlightVisualCeiling dvf System.Single
-m QuadrillionCarrots.AI.Robot FindFlightVisualCeiling dvh UnityEngine.PhysicsScene;UnityEngine.Vector3;System.Single
-m QuadrillionCarrots.AI.Robot AnimatePropellerFlight dvi System.Single;UnityEngine.Vector3;System.Single
-m QuadrillionCarrots.AI.Robot SetFlightPose dvj UnityEngine.Vector2;UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot get_EffectivePickupRadius dvk
-m QuadrillionCarrots.AI.Robot get_GroundWorkOffset dvl
-m QuadrillionCarrots.AI.Robot get_GroundWorkReach dvm
-m QuadrillionCarrots.AI.Robot get_GroundWorkCenter dvn
-m QuadrillionCarrots.AI.Robot GetGroundWorkApproach dvo UnityEngine.Vector3;System.Single&
-m QuadrillionCarrots.AI.Robot CanRouteDirectlyToGroundWorkTarget dvp UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot CanReachGroundWorkTargetByTurning dvq UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot CanReachGroundWorkTargetByTurning dvr UnityEngine.Vector3;UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot TrySampleGroundWorkApproach dvs UnityEngine.Vector3;UnityEngine.Vector3;UnityEngine.Vector3&
-m QuadrillionCarrots.AI.Robot get_BeaconWorkStats dvt
-m QuadrillionCarrots.AI.Robot get_EffectivePickupCount dvu
-m QuadrillionCarrots.AI.Robot CanWorkField dvv QuadrillionCarrots.Field
-m QuadrillionCarrots.AI.Robot get_SavePlatform dvy
-m QuadrillionCarrots.AI.Robot get_SavePlatformPose dvz
-m QuadrillionCarrots.AI.Robot get_IsPickupAnimating dwa
-m QuadrillionCarrots.AI.Robot FinishPickupMotion dwb
-m QuadrillionCarrots.AI.Robot get_IsPlacing dwc
-m QuadrillionCarrots.AI.Robot ApplyCarriedRendering dwd
-m QuadrillionCarrots.AI.Robot RestoreCarriedRendering dwe
-m QuadrillionCarrots.AI.Robot TryCarry dwf UnityEngine.Transform
-m QuadrillionCarrots.AI.Robot TryPlace dwg UnityEngine.Ray;System.Single;UnityEngine.LayerMask
-m QuadrillionCarrots.AI.Robot HasPlacementClearance dwh UnityEngine.AI.NavMeshAgent;UnityEngine.RaycastHit;UnityEngine.LayerMask
-m QuadrillionCarrots.AI.Robot CancelCarry dwi
-m QuadrillionCarrots.AI.Robot get_CanTeleportToBeacon dwj
-m QuadrillionCarrots.AI.Robot TryTeleportToBeacon dwp UnityEngine.Vector3;UnityEngine.Vector3&
-m QuadrillionCarrots.AI.Robot ReleaseCarry dwq UnityEngine.Vector3;UnityEngine.Quaternion;QuadrillionCarrots.RobotPlatform;System.Boolean
-m QuadrillionCarrots.AI.Robot get_CanAnimateCarrotWork dwr
-m QuadrillionCarrots.AI.Robot SetIdleAvoidance dws System.Boolean
-m QuadrillionCarrots.AI.Robot HasCarrotsFromField dwt System.Int32
-m QuadrillionCarrots.AI.Robot SetTravelSpeed dwu System.Single
-m QuadrillionCarrots.AI.Robot ApplyTravelSpeed dwv
-m QuadrillionCarrots.AI.Robot SetWorkMovement dww System.Boolean
-m QuadrillionCarrots.AI.Robot UpdateWorkMovement dwx System.Single
-m QuadrillionCarrots.AI.Robot RestoreTravelMovement dwy
-m QuadrillionCarrots.AI.Robot UpdateMovementDust dwz
-m QuadrillionCarrots.AI.Robot StopMovementDust dxa System.Boolean
-m QuadrillionCarrots.AI.Robot UpdateCaveLight dxb System.Single
-m QuadrillionCarrots.AI.Robot UpdateTemporaryExpression dxd System.Single
-m QuadrillionCarrots.AI.Robot InitializeRuntime dxe System.String
-m QuadrillionCarrots.AI.Robot RestorePose dxf QuadrillionCarrots.RobotSave;QuadrillionCarrots.RobotPlatform
-m QuadrillionCarrots.AI.Robot RestoreOwnership dxg System.Boolean
-m QuadrillionCarrots.AI.Robot RefreshMapMarkers dxm
-m QuadrillionCarrots.AI.Robot Distance dxn UnityEngine.Vector3;UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot DistanceToPoint dxo UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot FindClosestReachableSellPoint dxp System.Single
-m QuadrillionCarrots.AI.Robot FindClosestReachableSellPoint dxq System.Single;System.Single&;QuadrillionCarrots.SellPoint
-m QuadrillionCarrots.AI.Robot SetDeliverySellPoint dxr QuadrillionCarrots.SellPoint
-m QuadrillionCarrots.AI.Robot ClearDeliverySellPoint dxs
-m QuadrillionCarrots.AI.Robot ClearSellPointRejections dxt
-m QuadrillionCarrots.AI.Robot CanSellAtDeliveryPoint dxu System.Single
-m QuadrillionCarrots.AI.Robot IsSellPointInWorkZone dxv QuadrillionCarrots.SellPoint
-m QuadrillionCarrots.AI.Robot IsAvailableSellPoint dxw QuadrillionCarrots.SellPoint
-m QuadrillionCarrots.AI.Robot HasUnlockedSellPoint dxx
-m QuadrillionCarrots.AI.Robot NeedsSellPoint dxy
-m QuadrillionCarrots.AI.Robot WaitForDeliverySellPoint dxz
-m QuadrillionCarrots.AI.Robot HasWorkInZone dya
-m QuadrillionCarrots.AI.Robot get_WorkZoneSaveId dyb
-m QuadrillionCarrots.AI.Robot AssignWorkZone dyc QuadrillionCarrots.Zone;UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot PrepareBoxRoute dyd QuadrillionCarrots.CarrotBox;UnityEngine.Vector3
-m QuadrillionCarrots.AI.Robot BeginBoxSearch dye
-m QuadrillionCarrots.AI.Robot HasFreeBoxes dyf
-m QuadrillionCarrots.AI.Robot StepBoxSearch dyg System.Single;QuadrillionCarrots.CarrotBox&;System.Single&
-m QuadrillionCarrots.AI.Robot IsFreeBox dyh QuadrillionCarrots.CarrotBox
-m QuadrillionCarrots.AI.Robot TrySetReachableDestination dyi UnityEngine.Vector3;System.Single
-m QuadrillionCarrots.AI.Robot RejectTargetBox dyj
-m QuadrillionCarrots.AI.Robot RejectSellPoint dyk QuadrillionCarrots.SellPoint
-m QuadrillionCarrots.AI.Robot TemporarilyReject dyl QuadrillionCarrots.CarrotBox
-m QuadrillionCarrots.AI.Robot TemporarilyReject dym QuadrillionCarrots.SellPoint
-m QuadrillionCarrots.AI.Robot TryCalculateCompletePath dyn UnityEngine.Vector3;System.Single;UnityEngine.AI.NavMeshPath
-m QuadrillionCarrots.AI.Robot TrySampleNavigationDestination dyo UnityEngine.Vector3;System.Single;UnityEngine.AI.NavMeshHit&
-m QuadrillionCarrots.AI.Robot TrySampleNavMesh dyp UnityEngine.Vector3;System.Single;UnityEngine.AI.NavMeshHit&
-m QuadrillionCarrots.AI.Robot GetPathDistance dyq UnityEngine.AI.NavMeshPath
-m QuadrillionCarrots.AI.Robot IsTemporarilyRejected dyr QuadrillionCarrots.CarrotBox
-m QuadrillionCarrots.AI.Robot IsTemporarilyRejected dys QuadrillionCarrots.SellPoint
-m QuadrillionCarrots.AI.Robot IsValidBox dyt QuadrillionCarrots.CarrotBox
-m QuadrillionCarrots.AI.Robot GetBoxHandoffMarkers dyu
-m QuadrillionCarrots.AI.Robot PickupBox dyv
-m QuadrillionCarrots.AI.Robot RestoreCarriedBox dyw QuadrillionCarrots.CarrotBox
-m QuadrillionCarrots.AI.Robot SellBox dyx
-m QuadrillionCarrots.AI.Robot RemoveEmptyBoxesAfterReplant dyy
-m QuadrillionCarrots.AI.Robot ResetBoxWork dyz
-m QuadrillionCarrots.AI.Robot UpdateFakeBoxes dza
-m QuadrillionCarrots.AI.Robot SetTargetBox dzb QuadrillionCarrots.CarrotBox
-m QuadrillionCarrots.AI.Robot ClearTargetBox dzc
-m QuadrillionCarrots.AI.Robot PlayHappyAnimation dzd
-m QuadrillionCarrots.AI.Robot PlayExitedAnimation dze
-m QuadrillionCarrots.AI.Robot PlayPetAnimation dzf
-m QuadrillionCarrots.AI.Robot PlayFriendlyReaction dzg QuadrillionCarrots.AI.RobotFaceExpression
-m QuadrillionCarrots.AI.Robot PlaySadAnimation dzh
-m QuadrillionCarrots.AI.Robot GetDisplayName dzi QuadrillionCarrots.AI.RobotType
-m QuadrillionCarrots.AI.Robot GetName bbb
-m QuadrillionCarrots.AI.Robot GetPurchaseLabel big
-m QuadrillionCarrots.AI.Robot CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.AI.Robot SetExpression dzl QuadrillionCarrots.AI.RobotFaceExpression
-m QuadrillionCarrots.AI.Robot SetExpression dzm QuadrillionCarrots.AI.RobotFaceExpression;System.Single
-m QuadrillionCarrots.AI.Robot CalmDown dzn
-m QuadrillionCarrots.AI.Robot RotateTowardsRoutine dzo UnityEngine.Vector3
-m QuadrillionCarrots.AI.cy Add eal a
-m QuadrillionCarrots.AI.cy Update eam System.Single
-m QuadrillionCarrots.AI.cy Enter ean
-m QuadrillionCarrots.Beacon get_EquippedObject cbv
-m QuadrillionCarrots.Beacon UpdateTool cbp
-m QuadrillionCarrots.Beacon TryPlace cbw UnityEngine.Vector3
-m QuadrillionCarrots.Beacon TryResolvePlacement cby UnityEngine.Vector3;UnityEngine.Vector3&;QuadrillionCarrots.Zone&;System.Boolean&
-m QuadrillionCarrots.Beacon Restore cca QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.Beacon SpawnBeacon ccb UnityEngine.Vector3;QuadrillionCarrots.Zone;System.Boolean
-m QuadrillionCarrots.Beacon RetireBeacon ccc UnityEngine.GameObject
-m QuadrillionCarrots.Beacon AnimateRetraction ccd UnityEngine.GameObject;UnityEngine.Transform
-m QuadrillionCarrots.Beacon UpdateEffect cce
-m QuadrillionCarrots.Beacon PlayPlacementFeedback ccf
-m QuadrillionCarrots.Beacon AnimatePlacementLight ccg UnityEngine.Light
-m QuadrillionCarrots.Beacon RecallNextRobot cch
-m QuadrillionCarrots.Beacon GroundDistanceSquared cck UnityEngine.Vector3;UnityEngine.Vector3
-m QuadrillionCarrots.Beacon CanRedirect ccl QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.Beacon Release ccm QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.Beacon ReleaseForPickup ccn QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.Beacon ReleaseUnreachableCollector cco QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.Beacon AssignRobot ccp QuadrillionCarrots.AI.Robot;System.Boolean
-m QuadrillionCarrots.Beacon SynchronizeTeam ccq
-m QuadrillionCarrots.Beacon RecruitRobots ccr System.Int32
-m QuadrillionCarrots.CarrotBitSet Contains bms System.Int32
-m QuadrillionCarrots.CarrotBitSet HasAny bmt System.Int32;System.Int32
-m QuadrillionCarrots.CarrotBitSet Add bmu System.Int32
-m QuadrillionCarrots.CarrotBitSet Remove bmv System.Int32
-m QuadrillionCarrots.CarrotBitSet get_Sync bmw
-m QuadrillionCarrots.CarrotBitSet AddInternal bmx System.Int32
-m QuadrillionCarrots.CarrotBox AssignZone ban QuadrillionCarrots.Zone
-m QuadrillionCarrots.CarrotBox get_IsPickupAnimating bap
-m QuadrillionCarrots.CarrotBox FinishPickupMotion baq
-m QuadrillionCarrots.CarrotBox get_SavePosition bar
-m QuadrillionCarrots.CarrotBox get_SaveRotation bas
-m QuadrillionCarrots.CarrotBox RecordPlayerThrow bat UnityEngine.Vector3
-m QuadrillionCarrots.CarrotBox ApplyCarriedRendering bav
-m QuadrillionCarrots.CarrotBox RestoreCarriedRendering baw
-m QuadrillionCarrots.CarrotBox HasCarrotsFromField bax System.Int32
-m QuadrillionCarrots.CarrotBox TryWaterJump bay
-m QuadrillionCarrots.CarrotBox EndWaterJump baz
-m QuadrillionCarrots.CarrotBox RefreshHaulerZone bba
-m QuadrillionCarrots.CarrotBox GetName bbb
-m QuadrillionCarrots.CarrotBox CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.CarrotBox TrySellFromCollision bbd UnityEngine.Collision
-m QuadrillionCarrots.CarrotBox CanBeTargetedBy bbe QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.CarrotBox TrySetRobotTarget bbf QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.CarrotBox IsValidRobotTarget bbg QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.CarrotBox TryBeginRobotPickup bbh QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.CarrotBox TryPickupByRobot bbi QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.CarrotBox CarryByRobot bbj
-m QuadrillionCarrots.CarrotBox ReleaseRobotTarget bbk QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.CarrotBox PrepareForSpawn bbl UnityEngine.Vector3;UnityEngine.Quaternion
-m QuadrillionCarrots.CarrotBox SetCarrots bbs System.Int32;System.Int32[]
-m QuadrillionCarrots.CarrotBox Carry bbt UnityEngine.Transform;System.Boolean
-m QuadrillionCarrots.CarrotBox StopCarrying bbu
-m QuadrillionCarrots.CarrotBox PrepareForDespawn bbv
-m QuadrillionCarrots.CarrotBox AssignClosestField bbw
-m QuadrillionCarrots.CarrotBox ClearField bbx
-m QuadrillionCarrots.CarrotBox OverlapsEnvironment bby UnityEngine.Vector3;UnityEngine.Quaternion;UnityEngine.LayerMask;System.Single
-m QuadrillionCarrots.CarrotBox RemoveCarrots bca System.Int32[]&
-m QuadrillionCarrots.CarrotBox SetPhysicsEnabled bcd System.Boolean
-m QuadrillionCarrots.CarrotBox SetWorldPose bce UnityEngine.Vector3;UnityEngine.Quaternion
-m QuadrillionCarrots.CarrotBox ResetRobotInteraction bcf
-m QuadrillionCarrots.CarrotBox Abs bcg UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst get_SelectedLodProfile la
-m QuadrillionCarrots.CarrotManagerBurst BindCarrotLodSetting lb
-m QuadrillionCarrots.CarrotManagerBurst get_IsRendering lc
-m QuadrillionCarrots.CarrotManagerBurst UpdateDynamicCarrots ld System.Single
-m QuadrillionCarrots.CarrotManagerBurst TrySellDynamicCarrot le UnityEngine.RaycastHit;QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
-m QuadrillionCarrots.CarrotManagerBurst NormalizeDynamicRotation lf UnityEngine.Quaternion
-m QuadrillionCarrots.CarrotManagerBurst PlanDynamicFlights lg UnityEngine.Bounds;System.Single;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst OnDynamicTerrainHeightChanged lh UnityEngine.Terrain;UnityEngine.RectInt;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst RefreshDynamicTerrainData li
-m QuadrillionCarrots.CarrotManagerBurst DisposeDynamicSimulation lj
-m QuadrillionCarrots.CarrotManagerBurst GetDynamicCarrotBodyBounds lk
-m QuadrillionCarrots.CarrotManagerBurst SetCarrotVisionField ll QuadrillionCarrots.Field
-m QuadrillionCarrots.CarrotManagerBurst CancelAnimations lm
-m QuadrillionCarrots.CarrotManagerBurst RefreshActiveConfig ln
-m QuadrillionCarrots.CarrotManagerBurst Cleanup lo
-m QuadrillionCarrots.CarrotManagerBurst CollectLooseCarrots lp System.Collections.Generic.Dictionary<System.Int32,System.Int32>;System.Collections.Generic.Dictionary<System.Int32,System.Int32>;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst GetReplantCoordinates lq System.Collections.Generic.Dictionary<System.Int32,System.Int32>;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst CollectCarrotsForCheat lr System.Func<System.Int32,System.Boolean>;System.Int32[]
-m QuadrillionCarrots.CarrotManagerBurst AddOutstandingFieldCounts ls System.Int32[]
-m QuadrillionCarrots.CarrotManagerBurst ReplantLooseCarrots lt
-m QuadrillionCarrots.CarrotManagerBurst RemovePendingDrops lw System.Func<System.Int32,System.Boolean>;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst ReplantDroppedCarrots lx System.Collections.Generic.Dictionary<System.Int32,System.Int32>;System.Collections.Generic.Dictionary<System.Int32,System.Int32>
-m QuadrillionCarrots.CarrotManagerBurst ReleaseCarrot ly QuadrillionCarrots.Carrot
-m QuadrillionCarrots.CarrotManagerBurst CaptureSave lz QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.CarrotManagerBurst RefreshDirtyChunkSaveState ma QuadrillionCarrots.CarrotManagerBurst.Chunk
-m QuadrillionCarrots.CarrotManagerBurst CaptureAdditionalCarrotState mb QuadrillionCarrots.CarrotManagerSave
-m QuadrillionCarrots.CarrotManagerBurst RestoreAdditionalCarrotState mc QuadrillionCarrots.CarrotManagerSave
-m QuadrillionCarrots.CarrotManagerBurst RestoreLooseCarrot md QuadrillionCarrots.DugUpCarrotSave;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst CreateDynamicCarrot me
-m QuadrillionCarrots.CarrotManagerBurst IsCollectionBlocked mf UnityEngine.Vector3;UnityEngine.Vector3;System.Int32;System.Boolean;System.Collections.Generic.List<QuadrillionCarrots.Field>;System.Nullable<UnityEngine.Vector3>
-m QuadrillionCarrots.CarrotManagerBurst SpawnPhysicalCarrots mg UnityEngine.Transform;UnityEngine.Vector3;System.Int32;System.Single;System.Single;System.Single;System.Single;System.Single;System.Int32[]
-m QuadrillionCarrots.CarrotManagerBurst ProcessPendingExplosionCarrots mj System.Int32&
-m QuadrillionCarrots.CarrotManagerBurst ProcessPhysicalCarrotBursts mk System.Int32
-m QuadrillionCarrots.CarrotManagerBurst SpawnPhysicalCarrotBatch ml UnityEngine.Vector3;System.Int32;System.Single;System.Single;System.Single;System.Single;System.Int32[];System.Int32;UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst FindFieldId mm UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst VacuumIntoSellPoint mn UnityEngine.Vector3;System.Single;System.Single;System.Single;QuadrillionCarrots.SellPoint;System.Int32&
-m QuadrillionCarrots.CarrotManagerBurst RemoveQueuedCarrots mo QuadrillionCarrots.Tool
-m QuadrillionCarrots.CarrotManagerBurst SortByMaxIndex mp QuadrillionCarrots.CarrotManagerBurst.CarrotId;QuadrillionCarrots.CarrotManagerBurst.CarrotId
-m QuadrillionCarrots.CarrotManagerBurst Regenerate mq
-m QuadrillionCarrots.CarrotManagerBurst RegenerateWorld mr System.Collections.Generic.IReadOnlyList<QuadrillionCarrots.CarrotManagerBurst>;System.Collections.Generic.List<QuadrillionCarrots.Field>;QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.CarrotManagerBurst PrepareGeneration ms System.Collections.Generic.List<QuadrillionCarrots.Field>;QuadrillionCarrots.CarrotManagerSave;System.Collections.Generic.IReadOnlyList<QuadrillionCarrots.CarrotManagerBurst>
-m QuadrillionCarrots.CarrotManagerBurst GeneratePreparedWorld mt QuadrillionCarrots.CarrotManagerSave
-m QuadrillionCarrots.CarrotManagerBurst RefreshRenderParams mu
-m QuadrillionCarrots.CarrotManagerBurst CollectAllChunkCoordinates mv System.Collections.Generic.ICollection<UnityEngine.Vector2Int>
-m QuadrillionCarrots.CarrotManagerBurst BuildCandidateOffsets mw
-m QuadrillionCarrots.CarrotManagerBurst TrimCandidate mx UnityEngine.Vector2Int;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst SaveTrimmedCandidates my QuadrillionCarrots.CarrotManagerSave
-m QuadrillionCarrots.CarrotManagerBurst CountWorldFields mz System.Int32[];System.Int32[];QuadrillionCarrots.CarrotManagerBurst.FieldTrimCandidates[];System.Int32;System.Int32[]
-m QuadrillionCarrots.CarrotManagerBurst CountFieldCarrots na QuadrillionCarrots.CarrotPlacement;System.Collections.Generic.IReadOnlyList<UnityEngine.Vector2Int>;System.Int32[];System.Int32[];QuadrillionCarrots.CarrotManagerBurst.FieldTrimCandidates[];System.Int32;System.Int32[]
-m QuadrillionCarrots.CarrotManagerBurst GeneratePlantedChunks nb
-m QuadrillionCarrots.CarrotManagerBurst GenerateChunksParallel nc System.Collections.Generic.List<QuadrillionCarrots.CarrotManagerBurst.Chunk>;QuadrillionCarrots.CarrotPlacement;System.Action<System.Int32,UnityEngine.Vector3,UnityEngine.Quaternion,System.Single,System.Int32>
-m QuadrillionCarrots.CarrotManagerBurst BuildChunkAreaIndex nd Unity.Collections.NativeArray<Unity.Mathematics.float3>;QuadrillionCarrots.CarrotPlacement;Unity.Collections.NativeArray<Unity.Mathematics.int2>;Unity.Collections.NativeList<System.Int32>
-m QuadrillionCarrots.CarrotManagerBurst BuildChunkCutoutIndex ne Unity.Collections.NativeArray<Unity.Mathematics.float3>;QuadrillionCarrots.CarrotPlacement;Unity.Collections.NativeArray<Unity.Mathematics.int2>;Unity.Collections.NativeList<System.Int32>
-m QuadrillionCarrots.CarrotManagerBurst BuildGenerationSamplingData nf System.Collections.Generic.IReadOnlyList<QuadrillionCarrots.CarrotManagerBurst>
-m QuadrillionCarrots.CarrotManagerBurst BuildCutoutSamplingData ng System.Collections.Generic.IReadOnlyList<QuadrillionCarrots.CarrotManagerBurst>
-m QuadrillionCarrots.CarrotManagerBurst IsCutoutOnTerrain nh q;System.Single;System.Collections.Generic.IReadOnlyList<QuadrillionCarrots.CarrotManagerBurst>
-m QuadrillionCarrots.CarrotManagerBurst BuildFieldSamplingData ni
-m QuadrillionCarrots.CarrotManagerBurst DisposeFieldSamplingData nj
-m QuadrillionCarrots.CarrotManagerBurst DisposeGenerationSamplingData nk
-m QuadrillionCarrots.CarrotManagerBurst RefreshRenderChunkBounds nl
-m QuadrillionCarrots.CarrotManagerBurst CreateChunk nm UnityEngine.Vector2Int;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst GetOrCreateLooseCarrotChunk nn UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst RemoveEmptyLooseChunks no
-m QuadrillionCarrots.CarrotManagerBurst PopulateChunk np QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;System.Int32;Unity.Collections.NativeArray<Unity.Mathematics.float3>;Unity.Collections.NativeArray<Unity.Mathematics.quaternion>;Unity.Collections.NativeArray<System.Single>;Unity.Collections.NativeArray<System.Int32>
-m QuadrillionCarrots.CarrotManagerBurst CanPopulateCandidate nq System.Int32
-m QuadrillionCarrots.CarrotManagerBurst Rake nr UnityEngine.Vector3;System.Single;QuadrillionCarrots.Tool
-m QuadrillionCarrots.CarrotManagerBurst StartDueRakeUltimateDrags ns QuadrillionCarrots.RakeUltimatePull&;System.Double;System.Double&
-m QuadrillionCarrots.CarrotManagerBurst FilterRakeUltimateTargets nt QuadrillionCarrots.RakeUltimatePull&;System.Int32&
-m QuadrillionCarrots.CarrotManagerBurst PickRakeUltimateTarget nu System.Int32;System.Int32;System.Single
-m QuadrillionCarrots.CarrotManagerBurst BeginRakeUltimateDrag nv QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.RakeUltimatePull&
-m QuadrillionCarrots.CarrotManagerBurst UpdateRakeUltimateDrag nw QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.RakeUltimatePull&
-m QuadrillionCarrots.CarrotManagerBurst ReleaseRakeUltimateDrag nx QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
-m QuadrillionCarrots.CarrotManagerBurst MakeLooseCarrotDynamic ny QuadrillionCarrots.CarrotManagerBurst.CarrotId
-m QuadrillionCarrots.CarrotManagerBurst BeginRake nz QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.Tool;UnityEngine.Vector3;System.Single
-m QuadrillionCarrots.CarrotManagerBurst PrepareRakeSlide oa QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.Tool;UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst CollectRakedCarrots ob
-m QuadrillionCarrots.CarrotManagerBurst RakeTouchesPlayer oc UnityEngine.Collider;UnityEngine.Bounds;QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;UnityEngine.Bounds
-m QuadrillionCarrots.CarrotManagerBurst RemoveCarrotAt od QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;System.Boolean;QuadrillionCarrots.Tool;QuadrillionCarrots.CarrotCollectionAnimationSettings
-m QuadrillionCarrots.CarrotManagerBurst SaveDugUpCarrot oe System.Int32;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst ForgetDugUpCarrot of System.Int32
-m QuadrillionCarrots.CarrotManagerBurst HarvestCarrot og QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;System.Boolean;QuadrillionCarrots.Tool;QuadrillionCarrots.CarrotCollectionAnimationSettings
-m QuadrillionCarrots.CarrotManagerBurst LaunchCarrot oh QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;System.Boolean;QuadrillionCarrots.Tool
-m QuadrillionCarrots.CarrotManagerBurst ApplyCarrotPullForce oi QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.ToolStats;UnityEngine.Transform
-m QuadrillionCarrots.CarrotManagerBurst SampleCarrotPullForce oj QuadrillionCarrots.ToolStats;UnityEngine.Transform;UnityEngine.Vector3&;UnityEngine.Vector3&
-m QuadrillionCarrots.CarrotManagerBurst DisposeChunks ok
-m QuadrillionCarrots.CarrotManagerBurst GetLodIndex ol System.Single
-m QuadrillionCarrots.CarrotManagerBurst ShouldAnimateLeaves om UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst GetChunkRenderLod on UnityEngine.Vector3;QuadrillionCarrots.CarrotManagerBurst.Chunk
-m QuadrillionCarrots.CarrotManagerBurst GetLodForChunkBounds oo UnityEngine.Bounds
-m QuadrillionCarrots.CarrotManagerBurst OnCarrotQualityChanged op
-m QuadrillionCarrots.CarrotManagerBurst RefreshCamera oq
-m QuadrillionCarrots.CarrotManagerBurst CullInteractiveCarrots or
-m QuadrillionCarrots.CarrotManagerBurst RespawnFallenCarrotBoxes os
-m QuadrillionCarrots.CarrotManagerBurst IsValidChunk ot UnityEngine.Vector2Int
-m QuadrillionCarrots.CarrotManagerBurst GetChunkArea ou UnityEngine.Bounds
-m QuadrillionCarrots.CarrotManagerBurst GetSpawnField ov QuadrillionCarrots.FieldArea
-m QuadrillionCarrots.CarrotManagerBurst GetCarrotCountPerChunk ow QuadrillionCarrots.CarrotPlacement
-m QuadrillionCarrots.CarrotManagerBurst WorldToChunk ox UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst GetChunkBounds oy UnityEngine.Vector2Int;UnityEngine.Terrain&
-m QuadrillionCarrots.CarrotManagerBurst FindTerrain oz UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst Contains pa UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst TryGetSurfaceDistance pb UnityEngine.Vector3;System.Single&
-m QuadrillionCarrots.CarrotManagerBurst UpdateRenderLayer pc UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst IsAreaOnTerrain pd QuadrillionCarrots.FieldArea
-m QuadrillionCarrots.CarrotManagerBurst GetTerrainBounds pe
-m QuadrillionCarrots.CarrotManagerBurst SampleTerrainHeight pf UnityEngine.Terrain;UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst GetCarrotDistanceSquared pg QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;UnityEngine.Vector3;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst RefreshSpatialPadding ph
-m QuadrillionCarrots.CarrotManagerBurst IncludePlacementPadding pi QuadrillionCarrots.CarrotPlacement
-m QuadrillionCarrots.CarrotManagerBurst CollectRenderChunks pj System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst Render pk
-m QuadrillionCarrots.CarrotManagerBurst AppendRenderBatch pl QuadrillionCarrots.CarrotManagerBurst.Chunk
-m QuadrillionCarrots.CarrotManagerBurst RenderBatches pm
-m QuadrillionCarrots.CarrotManagerBurst AppendVisionRenderBatch pn QuadrillionCarrots.CarrotManagerBurst.Chunk
-m QuadrillionCarrots.CarrotManagerBurst RenderVisionBatches po
-m QuadrillionCarrots.CarrotManagerBurst TryGetFrustumBounds pp UnityEngine.Plane[];QuadrillionCarrots.BurstChunkBounds&
-m QuadrillionCarrots.CarrotManagerBurst RebuildVisibleRenderCachesParallel pq System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst TrimRenderCaches pr
-m QuadrillionCarrots.CarrotManagerBurst ReleaseRenderCaches ps
-m QuadrillionCarrots.CarrotManagerBurst DisposeRenderBatches pt System.Collections.Generic.List<QuadrillionCarrots.CarrotManagerBurst.RenderBatch>
-m QuadrillionCarrots.CarrotManagerBurst RenderChunk pu QuadrillionCarrots.CarrotManagerBurst.Chunk
-m QuadrillionCarrots.CarrotManagerBurst RenderMatrixRange pv UnityEngine.RenderParams;QuadrillionCarrots.CarrotManagerConfig.LevelOfDetail;Unity.Collections.NativeArray<UnityEngine.Matrix4x4>;System.Int32;System.Int32;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst RebuildRenderCache pw QuadrillionCarrots.CarrotManagerBurst.Chunk
-m QuadrillionCarrots.CarrotManagerBurst CreateRenderCacheRebuildJob px QuadrillionCarrots.CarrotManagerBurst.Chunk
-m QuadrillionCarrots.CarrotManagerBurst UpdateCachedRenderMatrix py QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst DrawWireCapsule pz QuadrillionCarrots.CarrotManagerBurst.RaycastCapsuleGizmo
-m QuadrillionCarrots.CarrotManagerBurst IsFieldUnlocked qb QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst InteractTimed qc UnityEngine.Vector3;System.Single;System.Single;System.Single;QuadrillionCarrots.Tool;System.Single;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst MarkChunkForTimedDamage qd QuadrillionCarrots.CarrotManagerBurst.Chunk
-m QuadrillionCarrots.CarrotManagerBurst ProcessTimedDamage qe
-m QuadrillionCarrots.CarrotManagerBurst DamageAllInRadius qf UnityEngine.Vector3;System.Single;System.Single;QuadrillionCarrots.Tool;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst UprootAllInBox qg UnityEngine.Vector3;UnityEngine.Vector3;UnityEngine.Quaternion;QuadrillionCarrots.Tool
-m QuadrillionCarrots.CarrotManagerBurst RankVacuumPickups qh System.Single;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst DigUpInRadius qi UnityEngine.Vector3;System.Single;System.Single;System.Single;System.Single;QuadrillionCarrots.Tool;System.Single
-m QuadrillionCarrots.CarrotManagerBurst DigUpCarrotsForCheat qj System.Func<System.Int32,System.Boolean>
-m QuadrillionCarrots.CarrotManagerBurst GetExplosionLaunchStride qk UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst ShouldLaunchExplosionCarrot ql System.Int32;Unity.Mathematics.float3;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst SettleLooseExplosionCarrot qm QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;System.Single
-m QuadrillionCarrots.CarrotManagerBurst SettlePlantedCarrot qn QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst GetCarrotRestingPose qo QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;UnityEngine.Vector3;System.Single;UnityEngine.Vector3&;UnityEngine.Quaternion&
-m QuadrillionCarrots.CarrotManagerBurst TryPickupExplosionCarrot qp QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.Tool;System.Int32&
-m QuadrillionCarrots.CarrotManagerBurst TryFindDroneTarget qq UnityEngine.Vector3;System.Single;QuadrillionCarrots.CollectorDrone;System.Single;UnityEngine.Vector3&
-m QuadrillionCarrots.CarrotManagerBurst CollectForDrone qr UnityEngine.Vector3;System.Single;System.Int32;System.Int32[]&;QuadrillionCarrots.CollectorDrone
-m QuadrillionCarrots.CarrotManagerBurst ApplyForceInRadius qs UnityEngine.Vector3;System.Single;UnityEngine.Vector3;System.Single
-m QuadrillionCarrots.CarrotManagerBurst CreateExplosionForce qt UnityEngine.Vector3;System.Single;System.Single;System.Single;System.Single
-m QuadrillionCarrots.CarrotManagerBurst ApplyExplosionImpulse qu QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.CarrotManagerBurst.ExplosionForce;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst ApplyCarrotImpulse qv QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.CarrotManagerBurst.ExplosionForce;UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst GetGroundNormal qw UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst GetCarrotGroundNormal qx QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
-m QuadrillionCarrots.CarrotManagerBurst TrySampleGroundNormal qy UnityEngine.Terrain;UnityEngine.Vector3;UnityEngine.Vector3&
-m QuadrillionCarrots.CarrotManagerBurst PullCellAt qz UnityEngine.Vector3
-m QuadrillionCarrots.CarrotManagerBurst IndexPlantedPull ra QuadrillionCarrots.CarrotManagerBurst.RobotFieldWork;QuadrillionCarrots.CarrotManagerBurst.Chunk;UnityEngine.Vector3;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst RemovePlantedPull rb QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst MovePlantedPull rc QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;System.Int32
-m QuadrillionCarrots.CarrotManagerBurst IsPlantedPullClaimed rd QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;UnityEngine.Vector3;QuadrillionCarrots.AI.cu
-m QuadrillionCarrots.CarrotManagerBurst ApplyPluckerImpact re QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;System.Single;QuadrillionCarrots.AI.Robot;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst BeginPluckerLift rf QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.CarrotManagerBurst IsPluckerAnimation rg QuadrillionCarrots.CarrotManagerBurst.PluckerLift
-m QuadrillionCarrots.CarrotManagerBurst UpdatePluckerLifts rh System.Single
-m QuadrillionCarrots.CarrotManagerBurst CapturePluckerLifts ri System.Collections.Generic.Dictionary<System.Int32,QuadrillionCarrots.DugUpCarrotSave>
-m QuadrillionCarrots.CarrotManagerBurst HasCarrotInRadius rj UnityEngine.Vector3;System.Single;QuadrillionCarrots.Tool
-m QuadrillionCarrots.CarrotManagerBurst TryRaycastCarrot rk UnityEngine.Ray;System.Single;UnityEngine.Vector3&;System.Single&
-m QuadrillionCarrots.CarrotManagerBurst RayIntersectsCapsule rl UnityEngine.Ray;System.Single;UnityEngine.Vector3;UnityEngine.Vector3;System.Single;System.Single&
-m QuadrillionCarrots.CarrotManagerBurst CollectInteractionTargets rm UnityEngine.Vector3;System.Single;System.Single;QuadrillionCarrots.Tool;System.Boolean;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst AppendInteractionTargets rn UnityEngine.Vector3;System.Single;System.Single;System.Collections.Generic.List<QuadrillionCarrots.CarrotManagerBurst.CarrotInteraction>;System.Boolean;System.Boolean;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst CollectDynamicCarrotsInRadius ro UnityEngine.Vector3;System.Single;System.Collections.Generic.List<QuadrillionCarrots.CarrotManagerBurst.CarrotInteraction>
-m QuadrillionCarrots.CarrotManagerBurst AppendDynamicCarrotsInRadius rp UnityEngine.Vector3;System.Single;System.Collections.Generic.List<QuadrillionCarrots.CarrotManagerBurst.CarrotInteraction>;System.Boolean;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst CollectCarrotsInRadius rq UnityEngine.Vector3;System.Single;System.Single;System.Collections.Generic.List<QuadrillionCarrots.CarrotManagerBurst.CarrotId>;System.Boolean;System.Boolean;System.Boolean
-m QuadrillionCarrots.CarrotManagerBurst PrepareBurstHitBuffer rr System.Int32
-m QuadrillionCarrots.CarrotManagerBurst HasLooseCarrots ru System.Int32
-m QuadrillionCarrots.CarrotManagerBurst GetWorkCell rv System.Int32;UnityEngine.Vector2Int
-m QuadrillionCarrots.CarrotManagerBurst UpdateMovingWork rw QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
-m QuadrillionCarrots.CarrotManagerBurst RemoveMovingWork rx QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
-m QuadrillionCarrots.CarrotManagerBurst RemoveDynamicCarrotAt ry System.Int32
-m QuadrillionCarrots.CarrotManagerBurst RemoveDynamicCarrot rz QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
-m QuadrillionCarrots.ChainStone GetName bbb
-m QuadrillionCarrots.ChainStone CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.ChainStone ActivateStoneRoutine bch
-m QuadrillionCarrots.ChainStone OnWorldLoaded bci QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.ChainStone OnBeforeWorldSave bcj QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.ChainStone ApplyState bck System.Boolean
-m QuadrillionCarrots.Chest RestoreOpen bcs
-m QuadrillionCarrots.Chest RestoreCoinPickup bct System.Boolean;System.Int32
-m QuadrillionCarrots.Chest GetName bbb
-m QuadrillionCarrots.Chest CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.Chest ShowRewardPopup bcu System.Single
-m QuadrillionCarrots.CoinPile GetName bbb
-m QuadrillionCarrots.CoinPile CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.CoinPile RestoreCoinPickup bcv System.Boolean;System.Int32
-m QuadrillionCarrots.CoinPile RestoreCollected bcw
-m QuadrillionCarrots.CoinPile HideReceivedCoins bcx
-m QuadrillionCarrots.CoinPile ShowRewardPopup bcy System.Single
-m QuadrillionCarrots.Door Capture bde
-m QuadrillionCarrots.Door Restore bdf QuadrillionCarrots.DoorSave
-m QuadrillionCarrots.Door GetName bbb
-m QuadrillionCarrots.Door CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.Door GetFrontAxis bdg
-m QuadrillionCarrots.DoorHinge Capture bdm
-m QuadrillionCarrots.DoorHinge Restore bdn QuadrillionCarrots.DoorSave
-m QuadrillionCarrots.DoorHinge GetName bbb
-m QuadrillionCarrots.DoorHinge CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.ElevatorButton GetName bbb
-m QuadrillionCarrots.ElevatorButton CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.ElevatorHatch RestoreOpen bdo
-m QuadrillionCarrots.ElevatorHatch PlayStuck bdp
-m QuadrillionCarrots.ElevatorHatch OpenRoutine bdq
-m QuadrillionCarrots.ElevatorLever GetName bbb
-m QuadrillionCarrots.ElevatorLever CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.ElevatorNextLever GetName bbb
-m QuadrillionCarrots.ElevatorNextLever CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.ElevatorPlatform get_Target bdr
-m QuadrillionCarrots.ElevatorPlatform Capture bds
-m QuadrillionCarrots.ElevatorPlatform Restore bdt QuadrillionCarrots.ElevatorSave
-m QuadrillionCarrots.ElevatorPlatform TryGetDescentClearance bdu UnityEngine.Vector3;System.Single&
-m QuadrillionCarrots.ElevatorPlatform GetDistanceToTarget bdv
-m QuadrillionCarrots.ElevatorPlatform SetTargetIndex bdw System.Int32
-m QuadrillionCarrots.ElevatorPlatform NextTarget bdx
-m QuadrillionCarrots.ElevatorPlatform ClampTargetIndex bdy System.Int32
-m QuadrillionCarrots.ElevatorPlatform SetTraveling bdz System.Boolean
-m QuadrillionCarrots.EnergyBall BeginArrivalFade cmn
-m QuadrillionCarrots.EnergyBall UpdateArrivalFade cmo
-m QuadrillionCarrots.EnergyBall CheckChains cmp
-m QuadrillionCarrots.EnergyBall BeginFlight cmq QuadrillionCarrots.GreatGate;UnityEngine.Transform
-m QuadrillionCarrots.EnergyBall CaptureDelivery cmr
-m QuadrillionCarrots.EnergyBall RestoreDelivery cms QuadrillionCarrots.GreatGate;System.Int32
-m QuadrillionCarrots.EnergyBall RestoreReleasedChains cmt
-m QuadrillionCarrots.EnergyBall CancelFlight cmu
-m QuadrillionCarrots.Field GetMapLabelPosition wf UnityEngine.Vector3
-m QuadrillionCarrots.Field get_RoundsCarrotCount wh
-m QuadrillionCarrots.Field get_SoldCount wi
-m QuadrillionCarrots.Field get_HasPlantedCarrots wj
-m QuadrillionCarrots.Field RecordDamage wk
-m QuadrillionCarrots.Field AddPulled wl System.Int32
-m QuadrillionCarrots.Field RemovePulled wm System.Int32
-m QuadrillionCarrots.Field TickCollectionTime wn System.Double
-m QuadrillionCarrots.Field NotifyKeyStatusChanged wq
-m QuadrillionCarrots.Field NotifyPropellerStatusChanged wr
-m QuadrillionCarrots.Field HideKeyUntilUnlock ws
-m QuadrillionCarrots.Field ReplaceKey wt QuadrillionCarrots.Bonus
-m QuadrillionCarrots.Field SetTotal wu System.Int32
-m QuadrillionCarrots.Field GetGeneratedTotal wv System.Int32
-m QuadrillionCarrots.Field SetGeneratedTotal ww System.Int32;System.Int32
-m QuadrillionCarrots.Field WarnIfCarrotCountMissesTarget wx System.Boolean
-m QuadrillionCarrots.Field AssignZone wy QuadrillionCarrots.Zone;System.Int32
-m QuadrillionCarrots.Field AddCollect wz System.Int32
-m QuadrillionCarrots.Field Restore xa QuadrillionCarrots.FieldSave
-m QuadrillionCarrots.Field Capture xb QuadrillionCarrots.FieldSave
-m QuadrillionCarrots.Field GetWorldCenter xc
-m QuadrillionCarrots.Field UsesForSpawning xd QuadrillionCarrots.FieldArea
-m QuadrillionCarrots.Field UsesForDetection xe QuadrillionCarrots.FieldArea
-m QuadrillionCarrots.Field ContainsPosition xf UnityEngine.Vector3
-m QuadrillionCarrots.Field AddSpawnArea xg QuadrillionCarrots.FieldArea
-m QuadrillionCarrots.Field AddDetectionArea xh QuadrillionCarrots.FieldArea
-m QuadrillionCarrots.Field RemoveSpawnArea xi QuadrillionCarrots.FieldArea
-m QuadrillionCarrots.Field RemoveDetectionArea xj QuadrillionCarrots.FieldArea
-m QuadrillionCarrots.Field OnEnterField xk
-m QuadrillionCarrots.Field OnExitField xl
-m QuadrillionCarrots.Field OnCollect xm
-m QuadrillionCarrots.Field UpdateRewards xn System.Boolean
-m QuadrillionCarrots.FieldKeyPillar AssignField bei QuadrillionCarrots.Field
-m QuadrillionCarrots.FieldKeyPillar Restore bej System.Boolean
-m QuadrillionCarrots.FieldKeyPillar OnComplete bek QuadrillionCarrots.Field
-m QuadrillionCarrots.FieldKeyPillar GetName bbb
-m QuadrillionCarrots.FieldKeyPillar CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.FieldKeyPillar Collect bel QuadrillionCarrots.Inventory
-m QuadrillionCarrots.FieldKeyPillar SetActiveVisuals bem System.Boolean;System.Boolean
-m QuadrillionCarrots.Game WarmupGraphicsStateAsync zl UnityEngine.Rendering.GraphicsStateCollection;System.Boolean
-m QuadrillionCarrots.Game SelectGraphicsState zm
-m QuadrillionCarrots.Game SetupCursor zn
-m QuadrillionCarrots.Game Quit zq
-m QuadrillionCarrots.Game RegisterCheats zr
-m QuadrillionCarrots.Game OpenWishlist zs
-m QuadrillionCarrots.Game CreateHapticsService zt
-m QuadrillionCarrots.Game __AutoStaticsCleanup_UnityEngine_PlayModeScope_Both zu
-m QuadrillionCarrots.GameConfig GetRobotPrefab zw QuadrillionCarrots.AI.RobotType
-m QuadrillionCarrots.GameConfig LoadResources zx
-m QuadrillionCarrots.GameConfig GetFootstepPreset zy QuadrillionCarrots.Surface
-m QuadrillionCarrots.GameConfig GetToolInfo bab QuadrillionCarrots.ToolType
-m QuadrillionCarrots.GameConfig HasFeature bac QuadrillionCarrots.FeatureFlag
-m QuadrillionCarrots.Gate RegisterZone ber QuadrillionCarrots.Zone
-m QuadrillionCarrots.Gate UnregisterZone bes QuadrillionCarrots.Zone
-m QuadrillionCarrots.Gate OnZoneUnlocked bet
-m QuadrillionCarrots.Gate SetReversed beu System.Boolean
-m QuadrillionCarrots.Gate TryUnlockZones bev
-m QuadrillionCarrots.Gate GetName bbb
-m QuadrillionCarrots.Gate CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.Gate UnlockInstantly bew
-m QuadrillionCarrots.Gate OnWorldLoaded bci QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.Gate RelockIsolatedSavedGate bex QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.Gate OnBeforeWorldSave bcj QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.GreatGate TryOpen cob
-m QuadrillionCarrots.GreatGate TryReserveSocket coc QuadrillionCarrots.EnergyBall;UnityEngine.Transform&
-m QuadrillionCarrots.GreatGate ReleaseSocket cod QuadrillionCarrots.EnergyBall;UnityEngine.Transform
-m QuadrillionCarrots.GreatGate GetSocketIndex coe UnityEngine.Transform
-m QuadrillionCarrots.GreatGate TryRestoreSocket cof QuadrillionCarrots.EnergyBall;System.Int32;UnityEngine.Transform&
-m QuadrillionCarrots.GreatGate RestoreOpen cog
-m QuadrillionCarrots.GreatGate ActivateSocket coh QuadrillionCarrots.EnergyBall;UnityEngine.Transform;System.Boolean
-m QuadrillionCarrots.Interactor TryDropCarriedItem bxi System.Nullable<UnityEngine.Ray>
-m QuadrillionCarrots.Interactor TryFindTarget bxj UnityEngine.Ray;UnityEngine.QueryTriggerInteraction;QuadrillionCarrots.bn&;UnityEngine.RaycastHit&
-m QuadrillionCarrots.Inventory get_PickupPoint bxk
-m QuadrillionCarrots.Inventory PlayPickup bxl UnityEngine.Transform;QuadrillionCarrots.PickupMode;System.Action
-m QuadrillionCarrots.Inventory TryPurchaseTool bxm QuadrillionCarrots.Tool;System.Single;UnityEngine.Transform;QuadrillionCarrots.PickupMode;System.Action
-m QuadrillionCarrots.Inventory PlayCoinPickup bxn UnityEngine.Transform;UnityEngine.Vector3;System.Boolean;System.Single;System.Int32;System.Action
-m QuadrillionCarrots.Inventory CancelPickups bxo
-m QuadrillionCarrots.Inventory get_CanUseCarriedPropeller bxp
-m QuadrillionCarrots.Inventory TryCarryPropeller bxq QuadrillionCarrots.Propeller;System.Boolean
-m QuadrillionCarrots.Inventory TryInstallPropeller bxr QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.Inventory TryPlacePropeller bxs UnityEngine.Ray;System.Single
-m QuadrillionCarrots.Inventory TryCarryRobot bxt QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.Inventory TryPlaceRobot bxu UnityEngine.Ray;System.Single
-m QuadrillionCarrots.Inventory FinishPickupAnimations bxv
-m QuadrillionCarrots.Inventory Capture bxw
-m QuadrillionCarrots.Inventory Restore bxx QuadrillionCarrots.InventorySave
-m QuadrillionCarrots.Inventory CollectCarrot bxy System.Int32
-m QuadrillionCarrots.Inventory TryCarryBox byc QuadrillionCarrots.CarrotBox;System.Boolean
-m QuadrillionCarrots.Inventory TryTakeCarriedBox byd QuadrillionCarrots.CarrotBox&
-m QuadrillionCarrots.Inventory TryDropCarriedBox bye
-m QuadrillionCarrots.Inventory AddThrowVelocity byf QuadrillionCarrots.CarrotBox
-m QuadrillionCarrots.Inventory RemoveAllCarrots byg System.Int32[]&
-m QuadrillionCarrots.Inventory RemoveCarrots byh System.Int32;System.Int32[]&
-m QuadrillionCarrots.Inventory GetCarrotCost byk System.Int32
-m QuadrillionCarrots.Inventory SellCarrot byl System.Int32;System.Int32
-m QuadrillionCarrots.Inventory SellCarrots bym System.Int32;System.Int32[]
-m QuadrillionCarrots.Inventory IsEnoughMoney byn System.Single
-m QuadrillionCarrots.Inventory EarnCoins byo System.Single
-m QuadrillionCarrots.Inventory RemoveMoney byp System.Single
-m QuadrillionCarrots.Inventory CanCollectCarrots byq System.Int32
-m QuadrillionCarrots.Inventory WarnFullInventory byr
-m QuadrillionCarrots.Inventory AddMandragora bys System.Int32
-m QuadrillionCarrots.Inventory RewardUltimatePoint byt
-m QuadrillionCarrots.Inventory RewardUltimatePointRoutine byu System.Int32
-m QuadrillionCarrots.Inventory AddKey byv System.Int32
-m QuadrillionCarrots.Inventory AddCarrotToField byw System.Int32
-m QuadrillionCarrots.Key UpdateDescending bez
-m QuadrillionCarrots.Key UpdateLevitation bfa
-m QuadrillionCarrots.Key TryGetGroundDistance bfb System.Single&
-m QuadrillionCarrots.Key SetVerticalVelocity bfc System.Single
-m QuadrillionCarrots.Key GetName bbb
-m QuadrillionCarrots.Key CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.PlayerCharacter TrackFallHeight bzu
-m QuadrillionCarrots.PlayerCharacter LaunchFromExplosion bzw UnityEngine.Vector3;System.Boolean
-m QuadrillionCarrots.PlayerCharacter get_BaseJumpHeight bzx
-m QuadrillionCarrots.PlayerCharacter SetJumpUpgrade bzy System.Single;System.Boolean;System.Single;System.Single;System.Action<UnityEngine.Vector3,System.Single>
-m QuadrillionCarrots.PlayerCharacter UpdateLook bzz System.Single
-m QuadrillionCarrots.PlayerCharacter SmoothLookInput caa UnityEngine.Vector2;UnityEngine.Vector2;System.Single
-m QuadrillionCarrots.PlayerCharacter HandleMoveInput cab
-m QuadrillionCarrots.PlayerCharacter HandleJumpInput cac
-m QuadrillionCarrots.PlayerCharacter HandleCrouchInput cad
-m QuadrillionCarrots.PlayerCharacter HandleSprintInput cae System.Single
-m QuadrillionCarrots.PlayerCharacter StartSprint caf
-m QuadrillionCarrots.PlayerCharacter StopSprint cag
-m QuadrillionCarrots.PlayerCharacter UpdateCarrotVisionDuration cah
-m QuadrillionCarrots.PlayerCharacter HandleCarrotVisionInput cai
-m QuadrillionCarrots.PlayerCharacter InitializeCarrotVisionEffects caj
-m QuadrillionCarrots.PlayerCharacter SetCarrotVisionEffects cak System.Boolean
-m QuadrillionCarrots.PlayerCharacter IsSprinting cal
-m QuadrillionCarrots.PlayerCharacter GetSpeedWithBonus cam System.Single
-m QuadrillionCarrots.PlayerCharacter TeleportFace can UnityEngine.Vector3;UnityEngine.Vector3
-m QuadrillionCarrots.PlayerCharacter GetRotation cao
-m QuadrillionCarrots.PlayerCharacter SetSprintUpgrade cap System.Single
-m QuadrillionCarrots.PlayerCharacter UnlockCarrotVision caq
-m QuadrillionCarrots.PlayerCharacter ResetCarrotVision car
-m QuadrillionCarrots.PlayerCharacter RestoreCrouch cas System.Boolean
-m QuadrillionCarrots.PlayerCharacter RestorePitch cat System.Single
-m QuadrillionCarrots.PlayerCharacter ResetLookRotation cau UnityEngine.Quaternion
-m QuadrillionCarrots.PlayerCharacter SetRotation cav UnityEngine.Quaternion
-m QuadrillionCarrots.PlayerCharacter TryProcLuck caw UnityEngine.Vector3
-m QuadrillionCarrots.PlayerCharacter EmitLuckParticles cax UnityEngine.Vector3
-m QuadrillionCarrots.Propeller get_BobAmplitude bfe
-m QuadrillionCarrots.Propeller get_IsPickupAnimating bff
-m QuadrillionCarrots.Propeller FinishPickupMotion bfg
-m QuadrillionCarrots.Propeller get_SaveParent bfh
-m QuadrillionCarrots.Propeller get_SaveLocalPosition bfi
-m QuadrillionCarrots.Propeller get_SavePosition bfj
-m QuadrillionCarrots.Propeller GetName bbb
-m QuadrillionCarrots.Propeller CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.Propeller SpawnPickup bfk System.Boolean
-m QuadrillionCarrots.Propeller Consume bfl
-m QuadrillionCarrots.Propeller TryCarry bfm UnityEngine.Transform;System.Boolean
-m QuadrillionCarrots.Propeller NotifyPickedUp bfn
-m QuadrillionCarrots.Propeller TryPlace bfo UnityEngine.Ray;System.Single;UnityEngine.Vector3;UnityEngine.LayerMask
-m QuadrillionCarrots.Propeller TryFindPickupGround bfp UnityEngine.Vector3;UnityEngine.Vector3;UnityEngine.LayerMask;UnityEngine.Vector3&
-m QuadrillionCarrots.Propeller SetAvailable bfq System.Boolean
-m QuadrillionCarrots.Propeller SetHeight bfr System.Single
-m QuadrillionCarrots.Propeller SetCarriedRendering bfs System.Boolean
-m QuadrillionCarrots.PropellerBox get_IsUnlocked bfv
-m QuadrillionCarrots.PropellerBox AssignField bfw QuadrillionCarrots.Field
-m QuadrillionCarrots.PropellerBox GetName bbb
-m QuadrillionCarrots.PropellerBox CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.PropellerBox Capture bfx
-m QuadrillionCarrots.PropellerBox Restore bfy QuadrillionCarrots.FieldPropellerSave;QuadrillionCarrots.Inventory;QuadrillionCarrots.ElevatorPlatform
-m QuadrillionCarrots.PropellerBox GetOpenLidRotation bfz
-m QuadrillionCarrots.PropellerBox RevealPropeller bga
-m QuadrillionCarrots.PropellerBox CreatePropeller bgb UnityEngine.Vector3;System.Boolean
-m QuadrillionCarrots.PropellerBox OnPropellerPickedUp bgc
-m QuadrillionCarrots.PropellerBox MarkCollected bgd
-m QuadrillionCarrots.Safe GetName bbb
-m QuadrillionCarrots.Safe CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.Safe get_OpenDoorRotation bhj
-m QuadrillionCarrots.Safe Navigate bhk UnityEngine.Vector2Int
-m QuadrillionCarrots.Safe MatchesCode bhl
-m QuadrillionCarrots.Safe Exit bhm
-m QuadrillionCarrots.Safe ExitFromScreen bhn
-m QuadrillionCarrots.Safe Exit bho System.Boolean
-m QuadrillionCarrots.Safe UpdateHighlights bhp
-m QuadrillionCarrots.Safe OnWorldLoaded bci QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.Safe OnBeforeUnload bhq
-m QuadrillionCarrots.bg SelectWorld bnz System.String
-m QuadrillionCarrots.bg LoadStartupSavesAsync bob System.String
-m QuadrillionCarrots.bg TryReadWorldAsync bod System.Boolean
-m QuadrillionCarrots.bg TryWriteWorldAsync boe TryMyGames.Platform.GenericFile<QuadrillionCarrots.WorldSave>;System.Boolean
-m QuadrillionCarrots.bg RefreshNewGamePlusAsync bof System.String
-m QuadrillionCarrots.bg AcknowledgeNewGamePlusUnlock bog
-m QuadrillionCarrots.bg ReadNewGamePlusAsync boh System.String
-m QuadrillionCarrots.bg GetWorldSavePath bom System.String;System.String
-m QuadrillionCarrots.bg LoadDefaultAsync bon
-m QuadrillionCarrots.SellPoint NotifyUnlocked bht
-m QuadrillionCarrots.SellPoint get_IsZoneLocked bhv
-m QuadrillionCarrots.SellPoint get_IsPurchased bhw
-m QuadrillionCarrots.SellPoint get_CanShowSafeCode bhx
-m QuadrillionCarrots.SellPoint AssignZone bhy QuadrillionCarrots.Zone
-m QuadrillionCarrots.SellPoint GetRespawnPose bhz
-m QuadrillionCarrots.SellPoint UnlockInstantly bia
-m QuadrillionCarrots.SellPoint ApplyInitialUnlockState bib
-m QuadrillionCarrots.SellPoint CompleteAnimations bic
-m QuadrillionCarrots.SellPoint GetSafeCodeField bid QuadrillionCarrots.Zone
-m QuadrillionCarrots.SellPoint SetSafeCodeMaterial bie UnityEngine.Material
-m QuadrillionCarrots.SellPoint BeginAnimatedSale bif System.Int32;System.Int32;System.Int32[];System.Int32;QuadrillionCarrots.SellPoint.SellAnimationMode;System.Boolean;System.Action
-m QuadrillionCarrots.SellPoint GetName bbb
-m QuadrillionCarrots.SellPoint GetPurchaseLabel big
-m QuadrillionCarrots.SellPoint CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.SellPoint PlayUnlockVacuum bih
-m QuadrillionCarrots.SellPoint UpdateColliders bii
-m QuadrillionCarrots.SellPoint CollectNearbyBoxes bij
-m QuadrillionCarrots.SellPoint VacuumCarrot bik UnityEngine.Vector3;UnityEngine.Quaternion;UnityEngine.Vector3;System.Int32;UnityEngine.Terrain
-m QuadrillionCarrots.SellPoint CompleteAnimatedCarrot bil System.Int32
-m QuadrillionCarrots.SellPoint PlaySaleEffects bim
-m QuadrillionCarrots.SellPoint OnBeforeWorldSave bcj QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.SellPoint TrySellBox bin QuadrillionCarrots.CarrotBox
-m QuadrillionCarrots.SellPoint SellCarrot bio QuadrillionCarrots.Carrot
-m QuadrillionCarrots.SellPoint TrySellDynamicCarrot bip System.Int32
-m QuadrillionCarrots.SellPoint PlayCoinSound biq
-m QuadrillionCarrots.SellPoint PlaySellCompleteSound bir System.Boolean
-m QuadrillionCarrots.SellPoint PlaySellAnimationInstant bis System.Int32;System.Int32[];System.Boolean
-m QuadrillionCarrots.SellPoint PlaySellSequence bit
-m QuadrillionCarrots.SellPoint SellCarrotsFrom biu UnityEngine.Vector3;System.Int32;System.Int32[];System.Boolean;System.Action
-m QuadrillionCarrots.SellPoint PlaySellAnimation biv UnityEngine.Vector3;System.Int32;QuadrillionCarrots.SellPoint.SellAnimationMode;System.Int32;System.Int32[];System.Boolean;System.Action
-m QuadrillionCarrots.SellPoint SpawnRemainingSaleCarrots biw QuadrillionCarrots.CarrotLodProfile;UnityEngine.Vector3;System.Int32;System.Int32
-m QuadrillionCarrots.SellPoint SpawnSaleCarrot bix QuadrillionCarrots.CarrotLodProfile;UnityEngine.Vector3;System.Int32
-m QuadrillionCarrots.cg SetExact cpc System.Single
-m QuadrillionCarrots.cg GetValueString cpb
-m QuadrillionCarrots.ch GetValueString cpb
-m QuadrillionCarrots.ci GetValueString cpb
-m QuadrillionCarrots.bi get_IsTransitioning bou
-m QuadrillionCarrots.bi LoadDefaultState bov
-m QuadrillionCarrots.bi RunCommandLineBenchmarksAsync bow System.Int32
-m QuadrillionCarrots.bi LoadMenu box System.Boolean
-m QuadrillionCarrots.bi LoadMenuAsync boy System.Boolean
-m QuadrillionCarrots.bi LoadMenuAsync boz System.Boolean;System.Boolean
-m QuadrillionCarrots.bi SwitchToMenuAsync bpa System.Threading.CancellationToken;System.Boolean
-m QuadrillionCarrots.bi ShowNewGamePlusUnlockPopup bpb
-m QuadrillionCarrots.bi LoadGameplay bpc System.Boolean;QuadrillionCarrots.WorldLoadMode
-m QuadrillionCarrots.bi LoadGameplayAsync bpd System.Boolean;QuadrillionCarrots.WorldLoadMode
-m QuadrillionCarrots.bi LoadFinalCutsceneAsync bpj
-m QuadrillionCarrots.bi RunTransitionAsync bpk System.Func<System.Threading.CancellationToken,Cysharp.Threading.Tasks.UniTask>;System.Boolean;System.Boolean;QuadrillionCarrots.UI.LoadingScreenStyle;System.Action;System.Boolean
-m QuadrillionCarrots.bi PromptSaveRetryAsync bpl System.Threading.CancellationToken
-m QuadrillionCarrots.bi UnloadSceneAsync bpm System.String;System.Threading.CancellationToken
-m QuadrillionCarrots.bi PlayIntroAsync bpn System.Threading.CancellationToken;System.Boolean
-m QuadrillionCarrots.bi StopIntroAsync bpo
-m QuadrillionCarrots.bi ValidateScene bpp System.String
-m QuadrillionCarrots.bi EnsureSceneLoadedAsync bpq System.String;System.Threading.CancellationToken;System.IProgress<System.Single>
-m QuadrillionCarrots.bi SetActiveScene bpr UnityEngine.SceneManagement.Scene
-m QuadrillionCarrots.TeleportPurchasable OnWorldLoaded bci QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.TeleportPurchasable OnBeforeWorldSave bcj QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.TeleportPurchasable GetName bbb
-m QuadrillionCarrots.TeleportPurchasable CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.TeleportPurchasable PurchaseRoutine bla
-m QuadrillionCarrots.TeleportStone GetName bbb
-m QuadrillionCarrots.TeleportStone CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.TeleportStone ActivateStoneRoutine blb
-m QuadrillionCarrots.TeleportStone DissolveRoutine blc
-m QuadrillionCarrots.TeleportStone OnWorldLoaded bci QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.TeleportStone OnBeforeWorldSave bcj QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.TeleportStone ApplyState bld System.Boolean
-m QuadrillionCarrots.TeleportStone SetDissolve ble System.Single
-m QuadrillionCarrots.Tool get_IsHarvesting cgj
-m QuadrillionCarrots.Tool get_RemainingCooldown cgk
-m QuadrillionCarrots.Tool get_IsEquipped cgl
-m QuadrillionCarrots.Tool get_EquippedObject cbv
-m QuadrillionCarrots.Tool get_ToolAnimator cgm
-m QuadrillionCarrots.Tool UpdateTool cbp
-m QuadrillionCarrots.Tool InitializeVibration cgn
-m QuadrillionCarrots.Tool UpdateVibration cgo
-m QuadrillionCarrots.Tool SetInfo cgp QuadrillionCarrots.ToolDefinition
-m QuadrillionCarrots.Tool GetDamage cgq
-m QuadrillionCarrots.Tool GetHarvestRate cgr
-m QuadrillionCarrots.Tool SetIsSelected cgs System.Boolean;System.Boolean
-m QuadrillionCarrots.Tool PlayEquipAudio cgt
-m QuadrillionCarrots.Tool OnSelect ccw
-m QuadrillionCarrots.Tool OnDeselect ccx
-m QuadrillionCarrots.Tool TryStop cgu
-m QuadrillionCarrots.Tool GetActiveToolInput cgv
-m QuadrillionCarrots.Tool FindDamageTarget cgy QuadrillionCarrots.s;System.Boolean;UnityEngine.RaycastHit;UnityEngine.Vector3&;QuadrillionCarrots.ShatterableTarget&
-m QuadrillionCarrots.Tool TryHitShatterableTarget cgz QuadrillionCarrots.ShatterableTarget;UnityEngine.Vector3
-m QuadrillionCarrots.Tool get_DamageLayerMask cha
-m QuadrillionCarrots.Tool GetDamageAreaCenter chb UnityEngine.Vector3
-m QuadrillionCarrots.Tool CarrotDamageAreaDistanceSquared chc UnityEngine.Vector3
-m QuadrillionCarrots.Tool DamageAreaDistanceSquared chd UnityEngine.Vector3
-m QuadrillionCarrots.Tool IsInCarrotDamageArea che UnityEngine.Vector3
-m QuadrillionCarrots.Tool OnHit chg System.Boolean;UnityEngine.Vector3;UnityEngine.Vector3
-m QuadrillionCarrots.Tool PlayCarrotDamageVfx chh UnityEngine.Vector3
-m QuadrillionCarrots.Tool PlayCarrotPullVfx chi UnityEngine.Vector3
-m QuadrillionCarrots.Tool PlayUseAnimation chj
-m QuadrillionCarrots.Tool GoToCooldown chk
-m QuadrillionCarrots.Tool ResetCooldown chl
-m QuadrillionCarrots.Tool OnStart chm
-m QuadrillionCarrots.Tool OnStop chn
-m QuadrillionCarrots.ToolPurchaseSlot OnWorldLoaded bci QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.ToolPurchaseSlot OnBeforeWorldSave bcj QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.ToolPurchaseSlot GetName bbb
-m QuadrillionCarrots.ToolPurchaseSlot GetPurchaseLabel big
-m QuadrillionCarrots.ToolPurchaseSlot CanInteract bbc UnityEngine.GameObject
-m QuadrillionCarrots.ToolPurchaseSlot CompletePurchase cbl
-m QuadrillionCarrots.ToolPurchaseSlot SetPurchased cbm
-m QuadrillionCarrots.ToolPurchaseSlot UpdatePriceTagState cbn
-m QuadrillionCarrots.ToolSelector Suspend chs
-m QuadrillionCarrots.ToolSelector Resume cht
-m QuadrillionCarrots.ToolSelector GetScrollSelection chu
-m QuadrillionCarrots.ToolSelector UpdateButtonSelection chv
-m QuadrillionCarrots.ToolSelector TryEquip chw QuadrillionCarrots.Tool
-m QuadrillionCarrots.ToolSelector TrySelectFromInput chx System.Int32
-m QuadrillionCarrots.ToolSelector GetTool chy QuadrillionCarrots.ToolType
-m QuadrillionCarrots.ToolSelector RestoreSelection cia QuadrillionCarrots.ToolType
-m QuadrillionCarrots.UI.MenuScreen TryMyGames.UI.IScreenComponent.OnRegister ddm
-m QuadrillionCarrots.UI.MenuScreen TryMyGames.UI.IScreenComponent.OnAddToStack ddu
-m QuadrillionCarrots.UI.MenuScreen OnNewGameButton ddw
-m QuadrillionCarrots.UI.MenuScreen OnContinueButton ddx
-m QuadrillionCarrots.UI.MenuScreen OnNewGamePlusButton ddy
-m QuadrillionCarrots.UI.MenuScreen ConfirmStart ddz TryMyGames.Common.SmartString;TryMyGames.Common.SmartString;QuadrillionCarrots.WorldLoadMode
-m QuadrillionCarrots.UI.MenuScreen StartGameAsync dea QuadrillionCarrots.WorldLoadMode;TryMyGames.Common.SmartString
-m QuadrillionCarrots.UI.PauseScreen TryMyGames.UI.IScreenComponent.OnRegister ded
-m QuadrillionCarrots.UI.PauseScreen TryMyGames.UI.IScreenComponent.OnAddToStack dee
-m QuadrillionCarrots.UI.PauseScreen TryMyGames.UI.IScreenComponent.OnRemoveFromStack def
-m QuadrillionCarrots.UI.PauseScreen TryMyGames.UI.IScreenComponent.TryBackFromFirstScreen deg
-m QuadrillionCarrots.UI.PauseScreen OnMenuButton deh
-m QuadrillionCarrots.UI.PauseScreen OnUnstuckButton dei
-m QuadrillionCarrots.UI.PauseScreen OnContinueButton dej
-m QuadrillionCarrots.UI.PauseScreen LoadMenu dek
-m QuadrillionCarrots.UI.cl ShowMessage dfx TryMyGames.Common.SmartString;QuadrillionCarrots.UI.UIMessageType;QuadrillionCarrots.UI.MessageAudioType
-m QuadrillionCarrots.UI.UpgradeButton Initialize cws QuadrillionCarrots.Upgrades.Upgrade
-m QuadrillionCarrots.UI.UpgradeButton Cleanup cwr
-m QuadrillionCarrots.UI.UpgradeButton OnClick cwt
-m QuadrillionCarrots.UI.UpgradeButton Refresh cwp
-m QuadrillionCarrots.UI.UpgradeButton RefreshNotification cwu
-m QuadrillionCarrots.UI.UpgradeButton RefreshAvailability cwq
-m QuadrillionCarrots.UI.UpgradeButton SetAvailable cwv System.Boolean
-m QuadrillionCarrots.UI.UpgradeButton UnityEngine.EventSystems.ISelectHandler.OnSelect cww UnityEngine.EventSystems.BaseEventData
-m QuadrillionCarrots.Upgrades.Upgrade get_HasNewNotification csu
-m QuadrillionCarrots.Upgrades.Upgrade get_PurchasableLevels csv
-m QuadrillionCarrots.Upgrades.Upgrade GetNextLevelCost cry
-m QuadrillionCarrots.Upgrades.Upgrade GetUnlockedLevelsCost crz
-m QuadrillionCarrots.Upgrades.Upgrade Initialize csw System.String;QuadrillionCarrots.Upgrades.UpgradeGroup
-m QuadrillionCarrots.Upgrades.Upgrade Cleanup csx
-m QuadrillionCarrots.Upgrades.Upgrade ResetLevel csy
-m QuadrillionCarrots.Upgrades.Upgrade OnResetLevel crv
-m QuadrillionCarrots.Upgrades.Upgrade OnUnlock cru
-m QuadrillionCarrots.Upgrades.Upgrade OnInitialize crr
-m QuadrillionCarrots.Upgrades.Upgrade OnCleanup crs
-m QuadrillionCarrots.Upgrades.Upgrade IsAvailable cst
-m QuadrillionCarrots.Upgrades.Upgrade GetDescription csg
-m QuadrillionCarrots.Upgrades.Upgrade AddPreview csa QuadrillionCarrots.Upgrades.UpgradePreview
-m QuadrillionCarrots.Upgrades.Upgrade InvokeChanged csz
-m QuadrillionCarrots.Upgrades.UpgradeGroup get_MeetsUnlockRequirement cth
-m QuadrillionCarrots.Upgrades.UpgradeGroup Initialize cti
-m QuadrillionCarrots.Upgrades.UpgradeGroup Cleanup ctj
-m QuadrillionCarrots.Upgrades.UpgradeGroup IsAvailable ctk
-m QuadrillionCarrots.Upgrades.UpgradeGroup FindFirstAvailableUpgrade ctl
-m QuadrillionCarrots.Upgrades.UpgradeGroup FindNewUpgrade ctm
-m QuadrillionCarrots.Upgrades.UpgradeGroup MarkUpgradesNew ctn
-m QuadrillionCarrots.Upgrades.UpgradeGroup NotifyUnlockRequirementMet cto QuadrillionCarrots.Upgrades.UpgradeGroupUnlockRequirement
-m QuadrillionCarrots.Upgrades.UpgradeGroup OnUpgradeChanged ctp
-m QuadrillionCarrots.Upgrades.UpgradeGroup RecordUnlockTime ctq System.Int64
-m QuadrillionCarrots.WorldSave CopyForNewGamePlusSnapshot bnf
-m QuadrillionCarrots.WorldSave PrepareNewGamePlusSnapshot bng
-m QuadrillionCarrots.WorldSave CreateNewGamePlusRun bnh
-m QuadrillionCarrots.WorldSave CopyNewGamePlusPlayerProgress bni
-m QuadrillionCarrots.WorldSave Warmup bnk
-m QuadrillionCarrots.WorldSave MigrateInstalledPropellers bnl
-m QuadrillionCarrots.WorldSave GetOrCreateTeleport bnm System.String
-m QuadrillionCarrots.WorldSave GetOrCreateField bnn System.String
-m QuadrillionCarrots.WorldSave GetOrCreateCarrotManager bno System.String
-m QuadrillionCarrots.bf For bnp UnityEngine.Component
-m QuadrillionCarrots.bk RegisterMandragoraSpawn bqd System.String;QuadrillionCarrots.FieldArea;QuadrillionCarrots.MandragoraSave
-m QuadrillionCarrots.bk RegisterExplosiveCarrotSpawn bqe System.String;QuadrillionCarrots.ExplosiveCarrotSave;QuadrillionCarrots.Field
-m QuadrillionCarrots.bk FindCreatureField bqh UnityEngine.Vector3
-m QuadrillionCarrots.bk UpdateCreaturePopulation bqi System.Boolean
-m QuadrillionCarrots.bk UpdateMandragoraPopulation bqj UnityEngine.Vector3;QuadrillionCarrots.Field;System.Int32&
-m QuadrillionCarrots.bk ActivateMandragora bqk QuadrillionCarrots.bk.CreatureSpawn<QuadrillionCarrots.AI.Mandragora,QuadrillionCarrots.MandragoraSave>
-m QuadrillionCarrots.bk TryGetMandragoraSpawnPosition bql QuadrillionCarrots.FieldArea;System.Int32;UnityEngine.Vector3&
-m QuadrillionCarrots.bk ReplantDeadMandragoras bqm
-m QuadrillionCarrots.bk TryReplantDeadMandragora bqn QuadrillionCarrots.AI.Mandragora
-m QuadrillionCarrots.bk CreateReplantedMandragora bqo QuadrillionCarrots.MandragoraSave;QuadrillionCarrots.FieldArea;QuadrillionCarrots.AI.Mandragora
-m QuadrillionCarrots.bk GetDiscoveredMandragoraPositions bqp System.String;System.Collections.Generic.List<UnityEngine.Vector3>
-m QuadrillionCarrots.bk AddDiscoveredMandragoraPosition bqq QuadrillionCarrots.AI.Mandragora;System.Collections.Generic.List<UnityEngine.Vector3>
-m QuadrillionCarrots.bk TryGetLiveMandragora bqr System.String;UnityEngine.Vector3&;System.Boolean&
-m QuadrillionCarrots.bk GetFieldMandragoras bqt QuadrillionCarrots.Field
-m QuadrillionCarrots.bk DigUpMandragora bqu System.String;QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.bk UpdateExplosiveCarrotPopulation bqx UnityEngine.Vector3;QuadrillionCarrots.Field;System.Int32&
-m QuadrillionCarrots.bk IsWithinCreatureActivationDistance bqy UnityEngine.Vector3;UnityEngine.Vector3
-m QuadrillionCarrots.bk IsBeyondCreatureReleaseDistance bqz UnityEngine.Vector3;UnityEngine.Vector3
-m QuadrillionCarrots.bk CaptureMandragoraSpawn brc QuadrillionCarrots.bk.CreatureSpawn<QuadrillionCarrots.AI.Mandragora,QuadrillionCarrots.MandragoraSave>
-m QuadrillionCarrots.bk CaptureExplosiveCarrotSpawn brd QuadrillionCarrots.bk.CreatureSpawn<QuadrillionCarrots.ExplosiveCarrot,QuadrillionCarrots.ExplosiveCarrotSave>
-m QuadrillionCarrots.bk CaptureCreaturePopulation bre QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk ClearCreaturePopulation brf
-m QuadrillionCarrots.bk OnZoneUnlocking brg QuadrillionCarrots.Zone
-m QuadrillionCarrots.bk RestoreKeyReplacement brh QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk HasFieldKey bri QuadrillionCarrots.Field
-m QuadrillionCarrots.bk HasLockedKeyZone brj
-m QuadrillionCarrots.bk ChooseKeyReplacement brk QuadrillionCarrots.Field
-m QuadrillionCarrots.bk ReplaceFieldKey brl QuadrillionCarrots.Field;QuadrillionCarrots.Bonus
-m QuadrillionCarrots.bk NewRuntimeSaveId brm
-m QuadrillionCarrots.bk get_AllTargetsShattered brn
-m QuadrillionCarrots.bk TryUnlockGoldenGrenadeLauncher bro
-m QuadrillionCarrots.bk QueueGoldenGrenadeLauncherReveal brp QuadrillionCarrots.GrenadeLauncher;QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk RestoreGoldenGrenadeLauncher brq QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk CaptureCarrotProgress brr System.ValueTuple<System.Int32,System.Int32>&
-m QuadrillionCarrots.bk CaptureCompletionProgress brs
-m QuadrillionCarrots.bk FindGameplaySaveObjects bru UnityEngine.SceneManagement.Scene
-m QuadrillionCarrots.bk TrackMandragoraZone brv System.String;QuadrillionCarrots.AI.Mandragora
-m QuadrillionCarrots.bk TrackMandragoraZone brw System.String;QuadrillionCarrots.FieldArea;QuadrillionCarrots.Zone
-m QuadrillionCarrots.bk GetMandragoraProgress brx QuadrillionCarrots.Zone;System.Int32&;System.Int32&
-m QuadrillionCarrots.bk RegisterSceneObjects bry UnityEngine.GameObject;System.Collections.Generic.Dictionary<System.String,d>
-m QuadrillionCarrots.bk ClearGameplaySaveObjects brz
-m QuadrillionCarrots.bk RestoreFinaleSave bsa QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk IsSleepingNewGamePlusRobot bsb QuadrillionCarrots.WorldSave;System.String;QuadrillionCarrots.RobotSave
-m QuadrillionCarrots.bk SpawnSavedRuntimeRobots bsc QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk SpawnSavedRuntimeCreatures bsd QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk SpawnNewGamePlusRobotsAsync bse QuadrillionCarrots.WorldSave;System.Boolean;System.Threading.CancellationToken
-m QuadrillionCarrots.bk FindNewGamePlusRobotPositions bsf UnityEngine.Pose;QuadrillionCarrots.Zone;System.Collections.Generic.List<System.ValueTuple<UnityEngine.Vector3,System.Single>>;UnityEngine.AI.NavMeshAgent;System.Single;System.Single
-m QuadrillionCarrots.bk RestoreGameplaySave bsg QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk RestoreRobotPose bsh QuadrillionCarrots.AI.Robot;QuadrillionCarrots.RobotSave
-m QuadrillionCarrots.bk CaptureGameplaySave bsi QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk CaptureCoinPickup bsj QuadrillionCarrots.WorldSave;System.String;System.Boolean;System.Int32;System.Collections.Generic.HashSet<System.String>
-m QuadrillionCarrots.bk BeginSale bsk System.Int32;System.Int32;System.Int32[]
-m QuadrillionCarrots.bk CompleteSale bsl System.String
-m QuadrillionCarrots.bk RecoverPendingSales bsm QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk CapturePendingSales bsn QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk get_IsRespawning bso
-m QuadrillionCarrots.bk NotifyCollectableCollected bsp
-m QuadrillionCarrots.bk GetGameplaySceneName bsq
-m QuadrillionCarrots.bk LoadAsync bsr QuadrillionCarrots.WorldLoadMode;System.Threading.CancellationToken;System.Action<System.Single>
-m QuadrillionCarrots.bk LoadWorldAsync bss QuadrillionCarrots.WorldLoadMode;System.Threading.CancellationToken;System.Action<System.Single>
-m QuadrillionCarrots.bk UnloadAsync bst System.Threading.CancellationToken;System.Action;System.Func<Cysharp.Threading.Tasks.UniTask>;System.Boolean
-m QuadrillionCarrots.bk UnloadWorldAsync bsu System.Threading.CancellationToken;System.Action;System.Func<Cysharp.Threading.Tasks.UniTask>;System.Boolean
-m QuadrillionCarrots.bk ReleaseFailedLoadAsync bsv
-m QuadrillionCarrots.bk NotifyBeforeUnload bsw
-m QuadrillionCarrots.bk Tick bsx
-m QuadrillionCarrots.bk UpdateCarrotRenderLayers bsy
-m QuadrillionCarrots.bk Cleanup bsz
-m QuadrillionCarrots.bk Resume bta
-m QuadrillionCarrots.bk ResumeWorld btb
-m QuadrillionCarrots.bk SaveAsync btc System.Threading.CancellationToken
-m QuadrillionCarrots.bk AutosaveAsync btg
-m QuadrillionCarrots.bk ReleaseWorldAsync bth
-m QuadrillionCarrots.bk OnFocusChanged bti System.Boolean
-m QuadrillionCarrots.bk PauseIfUnfocusedAfterLoad btj
-m QuadrillionCarrots.bk PauseIfUnfocused btk System.Boolean
-m QuadrillionCarrots.bk GetRobotPurchasePrice btl QuadrillionCarrots.AI.RobotType;System.Single
-m QuadrillionCarrots.bk GetSellPointPurchasePrice btm System.Single
-m QuadrillionCarrots.bk RecordSellPointPurchase btn
-m QuadrillionCarrots.bk RecordFountainDrink bto
-m QuadrillionCarrots.bk NotifyUpgradeUnlockRequirementMet btp QuadrillionCarrots.Upgrades.UpgradeGroupUnlockRequirement
-m QuadrillionCarrots.bk RecordPull btq System.Nullable<QuadrillionCarrots.AI.RobotType>
-m QuadrillionCarrots.bk RecordPlayerPull btr UnityEngine.Vector3;QuadrillionCarrots.Tool
-m QuadrillionCarrots.bk RecordDamage bts System.Int32;System.Single
-m QuadrillionCarrots.bk RecordInteractions btt System.Int32
-m QuadrillionCarrots.bk RecordPickup btu QuadrillionCarrots.ToolType
-m QuadrillionCarrots.bk RecordPickup btv QuadrillionCarrots.AI.RobotType
-m QuadrillionCarrots.bk AddSoldToField btw System.Int32;System.Int32
-m QuadrillionCarrots.bk RespawnPlayer btz System.Boolean
-m QuadrillionCarrots.bk RespawnPlayerAsync bua QuadrillionCarrots.PlayerCharacter;System.Boolean;System.Threading.CancellationToken
-m QuadrillionCarrots.bk GetWaterRespawnPoint buc UnityEngine.Vector3
-m QuadrillionCarrots.bk StopRespawnAsync bud
-m QuadrillionCarrots.bk SetActiveField bue QuadrillionCarrots.Field
-m QuadrillionCarrots.bk FindZoneContaining buf UnityEngine.Vector3
-m QuadrillionCarrots.bk SetActiveZone bug QuadrillionCarrots.Zone
-m QuadrillionCarrots.bk NotifyRobotPurchased buh
-m QuadrillionCarrots.bk NotifyCarrotDugUp bui
-m QuadrillionCarrots.bk RegisterRobot buj QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.bk UnregisterRobot buk QuadrillionCarrots.AI.Robot
-m QuadrillionCarrots.bk RegisterZone bul QuadrillionCarrots.Zone
-m QuadrillionCarrots.bk UnregisterZone bum QuadrillionCarrots.Zone
-m QuadrillionCarrots.bk GetResource bun QuadrillionCarrots.ResourceType
-m QuadrillionCarrots.bk IsUpgradeAvailable buo QuadrillionCarrots.Upgrades.Upgrade
-m QuadrillionCarrots.bk FindNewUpgrade bup System.Nullable<QuadrillionCarrots.Upgrades.UpgradeGroupCategory>
-m QuadrillionCarrots.bk IsAnyUpgradeAvailable buq System.Double
-m QuadrillionCarrots.bk FindAvailableUpgrade bur System.Double
-m QuadrillionCarrots.bk GetClosestField bus UnityEngine.Vector3;QuadrillionCarrots.Zone
-m QuadrillionCarrots.bk GetClosestSpawnArea but UnityEngine.Vector3
-m QuadrillionCarrots.bk GetSpawnPoint buu
-m QuadrillionCarrots.bk TrySampleNavMeshVertically buv UnityEngine.Vector3;UnityEngine.AI.NavMeshHit&;System.Int32
-m QuadrillionCarrots.bk TryGetTerrainHeight buw UnityEngine.Vector3;System.Single&
-m QuadrillionCarrots.bk PlayExplosionVfx bux UnityEngine.Vector3;System.Single
-m QuadrillionCarrots.bk PlayExplosionVfx buy UnityEngine.Vector3;UnityEngine.Vector3;System.Single;System.Boolean
-m QuadrillionCarrots.bk PlayProjectileWaterSplash buz UnityEngine.Collider;UnityEngine.Vector3;System.Nullable<System.Single>
-m QuadrillionCarrots.bk PlayVfx bva UnityEngine.ParticleSystem;UnityEngine.Vector3;System.Single
-m QuadrillionCarrots.bk PlayVfx bvb UnityEngine.ParticleSystem;QuadrillionCarrots.VfxParams
-m QuadrillionCarrots.bk CompleteSavedPlayerSpawn bvd QuadrillionCarrots.PlayerSave
-m QuadrillionCarrots.bk PrepareSceneBenchmark bvg UnityEngine.SceneManagement.Scene;QuadrillionCarrots.WorldLoadMode
-m QuadrillionCarrots.bk PrepareRobotBenchmark bvh UnityEngine.SceneManagement.Scene
-m QuadrillionCarrots.bk SeedRobotBenchmarkCarrots bvi
-m QuadrillionCarrots.bk SpawnRobotBenchmarkBoxes bvj QuadrillionCarrots.Zone;System.Int32[]
-m QuadrillionCarrots.bk GetRobotBenchmarkBoxPosition bvk QuadrillionCarrots.Field;QuadrillionCarrots.AI.Robot;System.Int32;System.Collections.Generic.List<UnityEngine.Vector3>
-m QuadrillionCarrots.bk StartSceneBenchmark bvl
-m QuadrillionCarrots.bk WaitForBenchmarkCompletionAsync bvm System.Threading.CancellationToken
-m QuadrillionCarrots.bk CreateSceneBenchmark bvn
-m QuadrillionCarrots.bk OnSceneBenchmarkCompleted bvo QuadrillionCarrots.Benchmark
-m QuadrillionCarrots.bk DestroySceneBenchmark bvp
-m QuadrillionCarrots.bk SpawnMandragoras bvq
-m QuadrillionCarrots.bk SpawnExplosiveCarrots bvr
-m QuadrillionCarrots.bk SpawnRobot bvs UnityEngine.Vector3;UnityEngine.Quaternion;System.String;QuadrillionCarrots.AI.RobotType
-m QuadrillionCarrots.bk SpawnCarrotBox bvt UnityEngine.Vector3;UnityEngine.Quaternion;System.Int32;System.Int32[]
-m QuadrillionCarrots.bk SpawnCarrotBoxAt bvv UnityEngine.Vector3;UnityEngine.Quaternion;System.Int32;System.Int32[];System.Nullable<QuadrillionCarrots.CarrotBox.DropMotion>
-m QuadrillionCarrots.bk DespawnCarrotBox bvw QuadrillionCarrots.CarrotBox
-m QuadrillionCarrots.bk SpawnKey bvx UnityEngine.Vector3
-m QuadrillionCarrots.bk CreateKey bvy UnityEngine.Vector3
-m QuadrillionCarrots.bk DespawnKey bvz QuadrillionCarrots.Key
-m QuadrillionCarrots.bk SpawnMandragora bwa UnityEngine.Vector3;QuadrillionCarrots.FieldArea;System.String
-m QuadrillionCarrots.bk SpawnExplosiveCarrot bwb UnityEngine.Vector3;System.String
-m QuadrillionCarrots.bk ApplyWorldSaveAsync bwc QuadrillionCarrots.WorldSave;System.Collections.Generic.Dictionary<System.String,System.Int32>;System.Threading.CancellationToken
-m QuadrillionCarrots.bk GetCarrotCargoByField bwd
-m QuadrillionCarrots.bk ReplantLostCarrots bwe
-m QuadrillionCarrots.bk ReplantCarrotCargo bwf
-m QuadrillionCarrots.bk TakeReplantedCargo bwg System.Collections.Generic.Dictionary<System.Int32,System.Int32>;System.Int32[];System.Int32
-m QuadrillionCarrots.bk ReplantMissingCarrots bwh
-m QuadrillionCarrots.bk ReplantCarrotsByField bwj System.Collections.Generic.Dictionary<System.Int32,System.Int32>
-m QuadrillionCarrots.bk RepairEmptyFields bwk QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk CaptureWorldSave bwm QuadrillionCarrots.WorldSave;System.Nullable<UnityEngine.Pose>
-m QuadrillionCarrots.bk CaptureCarrotBoxes bwn QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.bk RestoreCarrotBoxes bwo QuadrillionCarrots.WorldSave
-m QuadrillionCarrots.Zone GetMapLabelPosition yi UnityEngine.Vector3
-m QuadrillionCarrots.Zone TryUnlock yj
-m QuadrillionCarrots.Zone RefreshBarriers yk
-m QuadrillionCarrots.Zone IsTemporaryBarrier yl QuadrillionCarrots.WorldBuilding.SplineSpawner
-m QuadrillionCarrots.Zone ShowUnlockFeedback ym System.Single
-m QuadrillionCarrots.Zone AddArea yn QuadrillionCarrots.ZoneArea
-m QuadrillionCarrots.Zone InitializeField yo QuadrillionCarrots.Field;System.Int32
-m QuadrillionCarrots.Zone OnFieldComplete yp QuadrillionCarrots.Field
-m QuadrillionCarrots.Zone RefreshZoneComplete yr
-m QuadrillionCarrots.Zone IsAllFieldsComplete ys
+c QuadrillionCarrots.TutorialRun QuadrillionCarrots.bw
+c QuadrillionCarrots.WorldSaveId QuadrillionCarrots.bg
+c QuadrillionCarrots.AI.RobotStates.BeaconArrivalState QuadrillionCarrots.AI.RobotStates.dk
+c QuadrillionCarrots.AI.RobotStates.CollectCarrotsState QuadrillionCarrots.AI.RobotStates.dl
+c QuadrillionCarrots.AI.RobotStates.CollectorHelpState QuadrillionCarrots.AI.RobotStates.dm
+c QuadrillionCarrots.AI.RobotStates.RobotState QuadrillionCarrots.AI.RobotStates.do
+c QuadrillionCarrots.AI.RobotStates.RobotNavigationState QuadrillionCarrots.AI.RobotStates.dp
+c QuadrillionCarrots.AI.RobotStates.PoweredOffState QuadrillionCarrots.AI.RobotStates.dq
+c QuadrillionCarrots.AI.RobotStates.IdleState QuadrillionCarrots.AI.RobotStates.dr
+c QuadrillionCarrots.AI.RobotStates.AngryState QuadrillionCarrots.AI.RobotStates.ds
+c QuadrillionCarrots.AI.RobotStates.SearchBoxes QuadrillionCarrots.AI.RobotStates.dt
+c QuadrillionCarrots.AI.RobotStates.WaitAtSellPointState QuadrillionCarrots.AI.RobotStates.du
+c QuadrillionCarrots.AI.RobotStates.WaitForWorkState QuadrillionCarrots.AI.RobotStates.dv
+c QuadrillionCarrots.AI.RobotStates.WaitForSellPointState QuadrillionCarrots.AI.RobotStates.dw
+c QuadrillionCarrots.AI.RobotStates.GoToBoxState QuadrillionCarrots.AI.RobotStates.dx
+c QuadrillionCarrots.AI.RobotStates.PickupBoxState QuadrillionCarrots.AI.RobotStates.dy
+c QuadrillionCarrots.AI.RobotStates.DeliverBoxState QuadrillionCarrots.AI.RobotStates.dz
+c QuadrillionCarrots.AI.RobotStates.SellBoxState QuadrillionCarrots.AI.RobotStates.ea
+c QuadrillionCarrots.AI.MandragoraStates.MandragoraState QuadrillionCarrots.AI.MandragoraStates.de
+c QuadrillionCarrots.AI.MandragoraStates.SleepState QuadrillionCarrots.AI.MandragoraStates.df
+c QuadrillionCarrots.AI.MandragoraStates.ScreamState QuadrillionCarrots.AI.MandragoraStates.dg
+c QuadrillionCarrots.AI.MandragoraStates.EscapeState QuadrillionCarrots.AI.MandragoraStates.dh
+c QuadrillionCarrots.AI.MandragoraStates.RunState QuadrillionCarrots.AI.MandragoraStates.di
+c QuadrillionCarrots.AI.MandragoraStates.DeathState QuadrillionCarrots.AI.MandragoraStates.dj
+c QuadrillionCarrots.StatDouble QuadrillionCarrots.ch
+m QuadrillionCarrots.AI.Mandragora get_CanNavigate dux
+m QuadrillionCarrots.AI.Mandragora Initialize duy
+m QuadrillionCarrots.AI.Mandragora UpdateMovementAnimation duz System.Single
+m QuadrillionCarrots.AI.Mandragora AssignArea dva QuadrillionCarrots.FieldArea
+m QuadrillionCarrots.AI.Mandragora DiscoverOnMap dvb
+m QuadrillionCarrots.AI.Mandragora TryDigUp dvc UnityEngine.Vector3
+m QuadrillionCarrots.AI.Mandragora ReceiveDamage wa System.Single
+m QuadrillionCarrots.AI.Mandragora ReceiveDamage dvd System.Single;System.Boolean
+m QuadrillionCarrots.AI.Mandragora OnDied dve
+m QuadrillionCarrots.AI.Mandragora GetName bca
+m QuadrillionCarrots.AI.Mandragora CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.AI.Mandragora Capture dvf
+m QuadrillionCarrots.AI.Mandragora Restore dvg QuadrillionCarrots.MandragoraSave
+m QuadrillionCarrots.AI.Mandragora TryReturnToField dvh
+m QuadrillionCarrots.AI.Mandragora TrySetDestination dvi UnityEngine.Vector3;UnityEngine.Vector3;System.Single;System.Single;System.Single
+m QuadrillionCarrots.AI.Mandragora IsPathInsideField dvj UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot ScheduleRobotAudio dwr
+m QuadrillionCarrots.AI.Robot SetDigAudioActive dws System.Boolean;System.Nullable<System.Single>
+m QuadrillionCarrots.AI.Robot UpdateRobotAudio dwt System.Single
+m QuadrillionCarrots.AI.Robot UpdateAudioLoop dwu UnityEngine.AudioSource;System.Boolean
+m QuadrillionCarrots.AI.Robot TrySpendAudioLoopChange dwv
+m QuadrillionCarrots.AI.Robot PlayRobotAudio dww UnityEngine.AudioSource;System.Boolean
+m QuadrillionCarrots.AI.Robot IsRobotAudioInRange dwx UnityEngine.AudioSource;System.Boolean
+m QuadrillionCarrots.AI.Robot StopRobotAudio dwy
+m QuadrillionCarrots.AI.Robot get_CollectorPickupRadius dwz
+m QuadrillionCarrots.AI.Robot IsInCollectorPickupArea dxa UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot CacheCollectorVisualPose dxb
+m QuadrillionCarrots.AI.Robot UpdateCollectorPresentation dxc System.Single
+m QuadrillionCarrots.AI.Robot ResetCollectorVisualHeight dxd
+m QuadrillionCarrots.AI.Robot RecoverCollectorWork dxe
+m QuadrillionCarrots.AI.Robot CarrotRoutePatch dxf UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot PreferCollectorTarget dxg QuadrillionCarrots.Field;System.Single;QuadrillionCarrots.Field;System.Single;QuadrillionCarrots.Field
+m QuadrillionCarrots.AI.Robot CanReachCollectorTarget dxh UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot TrySetGroundCollectorDestination dxi UnityEngine.Vector3;UnityEngine.Vector3&
+m QuadrillionCarrots.AI.Robot TryCalculateGroundCollectorPath dxj UnityEngine.Vector3;UnityEngine.AI.NavMeshPath;UnityEngine.Vector3&;System.Single&
+m QuadrillionCarrots.AI.Robot CancelCollectorSearch dxk
+m QuadrillionCarrots.AI.Robot ResetCollectorSearch dxl
+m QuadrillionCarrots.AI.Robot PollCollectorSearch dxm System.Collections.Generic.Dictionary<UnityEngine.Vector3Int,System.Single>;System.Boolean;QuadrillionCarrots.AI.Robot.CollectorSearchResult&
+m QuadrillionCarrots.AI.Robot StepCollectorSearch dxn System.Collections.Generic.Dictionary<UnityEngine.Vector3Int,System.Single>;System.Boolean;System.Int32;QuadrillionCarrots.AI.Robot.CollectorSearchResult&
+m QuadrillionCarrots.AI.Robot CollectCarrot dxo System.Int32
+m QuadrillionCarrots.AI.Robot AnimateCollectedCarrot dxp QuadrillionCarrots.CarrotLodProfile;UnityEngine.Terrain;UnityEngine.Vector3;UnityEngine.Quaternion;UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot DisposeCollectorPickups dxq
+m QuadrillionCarrots.AI.Robot UpdateCollectorPickupAnimations dxr System.Single
+m QuadrillionCarrots.AI.Robot RestoreCollectedCarrots dxs QuadrillionCarrots.RobotSave
+m QuadrillionCarrots.AI.Robot RemoveReplantedCarrots dxt System.Int32
+m QuadrillionCarrots.AI.Robot get_CollectorBoxProbeOrigin dxu
+m QuadrillionCarrots.AI.Robot TryFindCollectedBoxPose dxv UnityEngine.Vector3;QuadrillionCarrots.SellPoint;UnityEngine.Pose&
+m QuadrillionCarrots.AI.Robot IsBoxPlacementLineClear dxx UnityEngine.PhysicsScene;UnityEngine.Vector3;UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot TryDropCollectedCarrotBox dxy UnityEngine.Pose
+m QuadrillionCarrots.AI.Robot TrySellCollectedCarrots dya QuadrillionCarrots.SellPoint;System.Boolean
+m QuadrillionCarrots.AI.Robot OnCollectorSaleCompleted dyb
+m QuadrillionCarrots.AI.Robot get_HasPropeller dyc
+m QuadrillionCarrots.AI.Robot get_IsFlying dyd
+m QuadrillionCarrots.AI.Robot get_SaveIsAirborne dye
+m QuadrillionCarrots.AI.Robot get_CanNavigate dyf
+m QuadrillionCarrots.AI.Robot get_FlightHeight dyg
+m QuadrillionCarrots.AI.Robot get_GroundFlightOffset dyh
+m QuadrillionCarrots.AI.Robot get_FlightGroundReference dyi
+m QuadrillionCarrots.AI.Robot get_FlightPickupCenter dyj
+m QuadrillionCarrots.AI.Robot TryInstallPropeller dyn
+m QuadrillionCarrots.AI.Robot InstallPropeller dyo System.Boolean
+m QuadrillionCarrots.AI.Robot StartPropellerFlight dyq System.Boolean
+m QuadrillionCarrots.AI.Robot TryBindFlightAgent dyr UnityEngine.Vector3;System.Boolean;System.Boolean
+m QuadrillionCarrots.AI.Robot TrySampleFlightSurface dyw UnityEngine.Vector3;System.Int32;System.Single;UnityEngine.Vector3&
+m QuadrillionCarrots.AI.Robot StopPropellerFlight dyx
+m QuadrillionCarrots.AI.Robot SetFlightSpringWeights dyy System.Boolean
+m QuadrillionCarrots.AI.Robot TrySetFlightDestination dyz UnityEngine.Vector3;System.Single
+m QuadrillionCarrots.AI.Robot DistanceToNavigationTarget dza UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot StopNavigation dzb
+m QuadrillionCarrots.AI.Robot get_TakeoffLiftProgress dzc
+m QuadrillionCarrots.AI.Robot UpdatePropellerTakeoff dzd System.Single
+m QuadrillionCarrots.AI.Robot UpdateFlightVisualCeiling dze System.Single
+m QuadrillionCarrots.AI.Robot FindFlightVisualCeiling dzg UnityEngine.PhysicsScene;UnityEngine.Vector3;System.Single
+m QuadrillionCarrots.AI.Robot AnimatePropellerFlight dzh System.Single;UnityEngine.Vector3;System.Single
+m QuadrillionCarrots.AI.Robot SetFlightPose dzi UnityEngine.Vector2;UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot get_EffectivePickupRadius dzj
+m QuadrillionCarrots.AI.Robot get_GroundWorkOffset dzk
+m QuadrillionCarrots.AI.Robot get_GroundWorkReach dzl
+m QuadrillionCarrots.AI.Robot get_GroundWorkCenter dzm
+m QuadrillionCarrots.AI.Robot GetGroundWorkApproach dzn UnityEngine.Vector3;System.Single&
+m QuadrillionCarrots.AI.Robot CanRouteDirectlyToGroundWorkTarget dzo UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot CanReachGroundWorkTargetByTurning dzp UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot CanReachGroundWorkTargetByTurning dzq UnityEngine.Vector3;UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot TrySampleGroundWorkApproach dzr UnityEngine.Vector3;UnityEngine.Vector3;UnityEngine.Vector3&
+m QuadrillionCarrots.AI.Robot get_BeaconWorkStats dzs
+m QuadrillionCarrots.AI.Robot get_EffectivePickupCount dzt
+m QuadrillionCarrots.AI.Robot CanWorkField dzu QuadrillionCarrots.Field
+m QuadrillionCarrots.AI.Robot get_SavePlatform dzx
+m QuadrillionCarrots.AI.Robot get_SavePlatformPose dzy
+m QuadrillionCarrots.AI.Robot get_IsPickupAnimating dzz
+m QuadrillionCarrots.AI.Robot FinishPickupMotion eaa
+m QuadrillionCarrots.AI.Robot get_IsPlacing eab
+m QuadrillionCarrots.AI.Robot ApplyCarriedRendering eac
+m QuadrillionCarrots.AI.Robot RestoreCarriedRendering ead
+m QuadrillionCarrots.AI.Robot TryCarry eae UnityEngine.Transform
+m QuadrillionCarrots.AI.Robot TryPlace eaf UnityEngine.Ray;System.Single;UnityEngine.LayerMask
+m QuadrillionCarrots.AI.Robot HasPlacementClearance eag UnityEngine.AI.NavMeshAgent;UnityEngine.RaycastHit;UnityEngine.LayerMask
+m QuadrillionCarrots.AI.Robot CancelCarry eah
+m QuadrillionCarrots.AI.Robot get_CanTeleportToBeacon eai
+m QuadrillionCarrots.AI.Robot TryTeleportToBeacon eao UnityEngine.Vector3;UnityEngine.Vector3&
+m QuadrillionCarrots.AI.Robot ReleaseCarry eap UnityEngine.Vector3;UnityEngine.Quaternion;QuadrillionCarrots.RobotPlatform;System.Boolean
+m QuadrillionCarrots.AI.Robot get_CanAnimateCarrotWork eaq
+m QuadrillionCarrots.AI.Robot SetIdleAvoidance ear System.Boolean
+m QuadrillionCarrots.AI.Robot HasCarrotsFromField eas System.Int32
+m QuadrillionCarrots.AI.Robot SetTravelSpeed eat System.Single
+m QuadrillionCarrots.AI.Robot ApplyTravelSpeed eau
+m QuadrillionCarrots.AI.Robot SetWorkMovement eav System.Boolean
+m QuadrillionCarrots.AI.Robot UpdateWorkMovement eaw System.Single
+m QuadrillionCarrots.AI.Robot RestoreTravelMovement eax
+m QuadrillionCarrots.AI.Robot UpdateMovementDust eay
+m QuadrillionCarrots.AI.Robot StopMovementDust eaz System.Boolean
+m QuadrillionCarrots.AI.Robot UpdateCaveLight eba System.Single
+m QuadrillionCarrots.AI.Robot UpdateTemporaryExpression ebc System.Single
+m QuadrillionCarrots.AI.Robot InitializeRuntime ebd System.String
+m QuadrillionCarrots.AI.Robot RestorePose ebe QuadrillionCarrots.RobotSave;QuadrillionCarrots.RobotPlatform
+m QuadrillionCarrots.AI.Robot RestoreOwnership ebf System.Boolean
+m QuadrillionCarrots.AI.Robot RefreshMapMarkers ebl
+m QuadrillionCarrots.AI.Robot Distance ebm UnityEngine.Vector3;UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot DistanceToPoint ebn UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot FindClosestReachableSellPoint ebo System.Single
+m QuadrillionCarrots.AI.Robot FindClosestReachableSellPoint ebp System.Single;System.Single&;QuadrillionCarrots.SellPoint
+m QuadrillionCarrots.AI.Robot SetDeliverySellPoint ebq QuadrillionCarrots.SellPoint
+m QuadrillionCarrots.AI.Robot ClearDeliverySellPoint ebr
+m QuadrillionCarrots.AI.Robot ClearSellPointRejections ebs
+m QuadrillionCarrots.AI.Robot CanSellAtDeliveryPoint ebt System.Single
+m QuadrillionCarrots.AI.Robot IsSellPointInWorkZone ebu QuadrillionCarrots.SellPoint
+m QuadrillionCarrots.AI.Robot IsAvailableSellPoint ebv QuadrillionCarrots.SellPoint
+m QuadrillionCarrots.AI.Robot HasUnlockedSellPoint ebw
+m QuadrillionCarrots.AI.Robot NeedsSellPoint ebx
+m QuadrillionCarrots.AI.Robot WaitForDeliverySellPoint eby
+m QuadrillionCarrots.AI.Robot HasWorkInZone ebz
+m QuadrillionCarrots.AI.Robot get_WorkZoneSaveId eca
+m QuadrillionCarrots.AI.Robot AssignWorkZone ecb QuadrillionCarrots.Zone;UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot PrepareBoxRoute ecc QuadrillionCarrots.CarrotBox;UnityEngine.Vector3
+m QuadrillionCarrots.AI.Robot BeginBoxSearch ecd
+m QuadrillionCarrots.AI.Robot HasFreeBoxes ece
+m QuadrillionCarrots.AI.Robot StepBoxSearch ecf System.Single;QuadrillionCarrots.CarrotBox&;System.Single&
+m QuadrillionCarrots.AI.Robot IsFreeBox ecg QuadrillionCarrots.CarrotBox
+m QuadrillionCarrots.AI.Robot TrySetReachableDestination ech UnityEngine.Vector3;System.Single
+m QuadrillionCarrots.AI.Robot RejectTargetBox eci
+m QuadrillionCarrots.AI.Robot RejectSellPoint ecj QuadrillionCarrots.SellPoint
+m QuadrillionCarrots.AI.Robot TemporarilyReject eck QuadrillionCarrots.CarrotBox
+m QuadrillionCarrots.AI.Robot TemporarilyReject ecl QuadrillionCarrots.SellPoint
+m QuadrillionCarrots.AI.Robot TryCalculateCompletePath ecm UnityEngine.Vector3;System.Single;UnityEngine.AI.NavMeshPath
+m QuadrillionCarrots.AI.Robot TrySampleNavigationDestination ecn UnityEngine.Vector3;System.Single;UnityEngine.AI.NavMeshHit&
+m QuadrillionCarrots.AI.Robot TrySampleNavMesh eco UnityEngine.Vector3;System.Single;UnityEngine.AI.NavMeshHit&
+m QuadrillionCarrots.AI.Robot GetPathDistance ecp UnityEngine.AI.NavMeshPath
+m QuadrillionCarrots.AI.Robot IsTemporarilyRejected ecq QuadrillionCarrots.CarrotBox
+m QuadrillionCarrots.AI.Robot IsTemporarilyRejected ecr QuadrillionCarrots.SellPoint
+m QuadrillionCarrots.AI.Robot IsValidBox ecs QuadrillionCarrots.CarrotBox
+m QuadrillionCarrots.AI.Robot GetBoxHandoffMarkers ect
+m QuadrillionCarrots.AI.Robot PickupBox ecu
+m QuadrillionCarrots.AI.Robot RestoreCarriedBox ecv QuadrillionCarrots.CarrotBox
+m QuadrillionCarrots.AI.Robot SellBox ecw
+m QuadrillionCarrots.AI.Robot RemoveEmptyBoxesAfterReplant ecx
+m QuadrillionCarrots.AI.Robot ResetBoxWork ecy
+m QuadrillionCarrots.AI.Robot UpdateFakeBoxes ecz
+m QuadrillionCarrots.AI.Robot SetTargetBox eda QuadrillionCarrots.CarrotBox
+m QuadrillionCarrots.AI.Robot ClearTargetBox edb
+m QuadrillionCarrots.AI.Robot PlayHappyAnimation edc
+m QuadrillionCarrots.AI.Robot PlayExitedAnimation edd
+m QuadrillionCarrots.AI.Robot PlayPetAnimation ede
+m QuadrillionCarrots.AI.Robot PlayFriendlyReaction edf QuadrillionCarrots.AI.RobotFaceExpression
+m QuadrillionCarrots.AI.Robot PlaySadAnimation edg
+m QuadrillionCarrots.AI.Robot GetDisplayName edh QuadrillionCarrots.AI.RobotType
+m QuadrillionCarrots.AI.Robot GetName bca
+m QuadrillionCarrots.AI.Robot GetPurchaseLabel bjf
+m QuadrillionCarrots.AI.Robot CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.AI.Robot SetExpression edk QuadrillionCarrots.AI.RobotFaceExpression
+m QuadrillionCarrots.AI.Robot SetExpression edl QuadrillionCarrots.AI.RobotFaceExpression;System.Single
+m QuadrillionCarrots.AI.Robot CalmDown edm
+m QuadrillionCarrots.AI.Robot RotateTowardsRoutine edn UnityEngine.Vector3
+m QuadrillionCarrots.AI.dd Add eek a
+m QuadrillionCarrots.AI.dd Update eel System.Single
+m QuadrillionCarrots.AI.dd Enter eem
+m QuadrillionCarrots.Beacon get_EquippedObject cdd
+m QuadrillionCarrots.Beacon UpdateTool ccx
+m QuadrillionCarrots.Beacon TryPlace cde UnityEngine.Vector3
+m QuadrillionCarrots.Beacon TryResolvePlacement cdg UnityEngine.Vector3;UnityEngine.Vector3&;QuadrillionCarrots.Zone&;System.Boolean&
+m QuadrillionCarrots.Beacon Restore cdi QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.Beacon SpawnBeacon cdj UnityEngine.Vector3;QuadrillionCarrots.Zone;System.Boolean
+m QuadrillionCarrots.Beacon RetireBeacon cdk UnityEngine.GameObject
+m QuadrillionCarrots.Beacon AnimateRetraction cdl UnityEngine.GameObject;UnityEngine.Transform
+m QuadrillionCarrots.Beacon UpdateEffect cdm
+m QuadrillionCarrots.Beacon PlayPlacementFeedback cdn
+m QuadrillionCarrots.Beacon AnimatePlacementLight cdo UnityEngine.Light
+m QuadrillionCarrots.Beacon RecallNextRobot cdp
+m QuadrillionCarrots.Beacon GroundDistanceSquared cds UnityEngine.Vector3;UnityEngine.Vector3
+m QuadrillionCarrots.Beacon CanRedirect cdt QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.Beacon Release cdu QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.Beacon ReleaseForPickup cdv QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.Beacon ReleaseUnreachableCollector cdw QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.Beacon AssignRobot cdx QuadrillionCarrots.AI.Robot;System.Boolean
+m QuadrillionCarrots.Beacon SynchronizeTeam cdy
+m QuadrillionCarrots.Beacon RecruitRobots cdz System.Int32
+m QuadrillionCarrots.CarrotBitSet Contains bnt System.Int32
+m QuadrillionCarrots.CarrotBitSet HasAny bnu System.Int32;System.Int32
+m QuadrillionCarrots.CarrotBitSet Add bnv System.Int32
+m QuadrillionCarrots.CarrotBitSet Remove bnw System.Int32
+m QuadrillionCarrots.CarrotBitSet get_Sync bnx
+m QuadrillionCarrots.CarrotBitSet AddInternal bny System.Int32
+m QuadrillionCarrots.CarrotBox AssignZone bbm QuadrillionCarrots.Zone
+m QuadrillionCarrots.CarrotBox get_IsPickupAnimating bbo
+m QuadrillionCarrots.CarrotBox FinishPickupMotion bbp
+m QuadrillionCarrots.CarrotBox get_SavePosition bbq
+m QuadrillionCarrots.CarrotBox get_SaveRotation bbr
+m QuadrillionCarrots.CarrotBox RecordPlayerThrow bbs UnityEngine.Vector3
+m QuadrillionCarrots.CarrotBox ApplyCarriedRendering bbu
+m QuadrillionCarrots.CarrotBox RestoreCarriedRendering bbv
+m QuadrillionCarrots.CarrotBox HasCarrotsFromField bbw System.Int32
+m QuadrillionCarrots.CarrotBox TryWaterJump bbx
+m QuadrillionCarrots.CarrotBox EndWaterJump bby
+m QuadrillionCarrots.CarrotBox RefreshHaulerZone bbz
+m QuadrillionCarrots.CarrotBox GetName bca
+m QuadrillionCarrots.CarrotBox CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.CarrotBox TrySellFromCollision bcc UnityEngine.Collision
+m QuadrillionCarrots.CarrotBox CanBeTargetedBy bcd QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.CarrotBox TrySetRobotTarget bce QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.CarrotBox IsValidRobotTarget bcf QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.CarrotBox TryBeginRobotPickup bcg QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.CarrotBox TryPickupByRobot bch QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.CarrotBox CarryByRobot bci
+m QuadrillionCarrots.CarrotBox ReleaseRobotTarget bcj QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.CarrotBox PrepareForSpawn bck UnityEngine.Vector3;UnityEngine.Quaternion
+m QuadrillionCarrots.CarrotBox SetCarrots bcr System.Int32;System.Int32[]
+m QuadrillionCarrots.CarrotBox Carry bcs UnityEngine.Transform;System.Boolean
+m QuadrillionCarrots.CarrotBox StopCarrying bct
+m QuadrillionCarrots.CarrotBox PrepareForDespawn bcu
+m QuadrillionCarrots.CarrotBox AssignClosestField bcv
+m QuadrillionCarrots.CarrotBox ClearField bcw
+m QuadrillionCarrots.CarrotBox OverlapsEnvironment bcx UnityEngine.Vector3;UnityEngine.Quaternion;UnityEngine.LayerMask;System.Single
+m QuadrillionCarrots.CarrotBox RemoveCarrots bcz System.Int32[]&
+m QuadrillionCarrots.CarrotBox SetPhysicsEnabled bdc System.Boolean
+m QuadrillionCarrots.CarrotBox SetWorldPose bdd UnityEngine.Vector3;UnityEngine.Quaternion
+m QuadrillionCarrots.CarrotBox ResetRobotInteraction bde
+m QuadrillionCarrots.CarrotBox Abs bdf UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst get_SelectedLodProfile lf
+m QuadrillionCarrots.CarrotManagerBurst BindCarrotLodSetting lg
+m QuadrillionCarrots.CarrotManagerBurst get_IsRendering lh
+m QuadrillionCarrots.CarrotManagerBurst UpdateDynamicCarrots li System.Single
+m QuadrillionCarrots.CarrotManagerBurst TrySellDynamicCarrot lk UnityEngine.EntityId;QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
+m QuadrillionCarrots.CarrotManagerBurst NormalizeDynamicRotation ll UnityEngine.Quaternion
+m QuadrillionCarrots.CarrotManagerBurst RefreshDynamicTerrainData lo
+m QuadrillionCarrots.CarrotManagerBurst DisposeDynamicSimulation lp
+m QuadrillionCarrots.CarrotManagerBurst GetDynamicCarrotBodyBounds lq
+m QuadrillionCarrots.CarrotManagerBurst SetCarrotVisionField lr QuadrillionCarrots.Field
+m QuadrillionCarrots.CarrotManagerBurst CancelAnimations ls
+m QuadrillionCarrots.CarrotManagerBurst RefreshActiveConfig lt
+m QuadrillionCarrots.CarrotManagerBurst Cleanup lu
+m QuadrillionCarrots.CarrotManagerBurst CollectLooseCarrots lv System.Collections.Generic.Dictionary<System.Int32,System.Int32>;System.Collections.Generic.Dictionary<System.Int32,System.Int32>;System.Boolean
+m QuadrillionCarrots.CarrotManagerBurst GetReplantCoordinates lw System.Collections.Generic.Dictionary<System.Int32,System.Int32>;System.Boolean
+m QuadrillionCarrots.CarrotManagerBurst CollectCarrotsForCheat lx System.Func<System.Int32,System.Boolean>;System.Int32[]
+m QuadrillionCarrots.CarrotManagerBurst AddOutstandingFieldCounts ly System.Int32[]
+m QuadrillionCarrots.CarrotManagerBurst ReplantLooseCarrots lz
+m QuadrillionCarrots.CarrotManagerBurst RemovePendingDrops mc System.Func<System.Int32,System.Boolean>;System.Boolean
+m QuadrillionCarrots.CarrotManagerBurst ReplantDroppedCarrots md System.Collections.Generic.Dictionary<System.Int32,System.Int32>;System.Collections.Generic.Dictionary<System.Int32,System.Int32>
+m QuadrillionCarrots.CarrotManagerBurst ReleaseCarrot me QuadrillionCarrots.Carrot
+m QuadrillionCarrots.CarrotManagerBurst CaptureSave mf QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.CarrotManagerBurst RefreshDirtyChunkSaveState mh QuadrillionCarrots.CarrotManagerBurst.Chunk
+m QuadrillionCarrots.CarrotManagerBurst CaptureAdditionalCarrotState mi QuadrillionCarrots.CarrotManagerSave
+m QuadrillionCarrots.CarrotManagerBurst RestoreAdditionalCarrotState mj QuadrillionCarrots.CarrotManagerSave
+m QuadrillionCarrots.CarrotManagerBurst RestoreLooseCarrot mk QuadrillionCarrots.DugUpCarrotSave;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst CreateDynamicCarrot mp
+m QuadrillionCarrots.CarrotManagerBurst IsCollectionBlocked mq UnityEngine.Vector3;UnityEngine.Vector3;System.Int32;System.Boolean;System.Collections.Generic.List<QuadrillionCarrots.Field>;System.Nullable<UnityEngine.Vector3>
+m QuadrillionCarrots.CarrotManagerBurst SpawnPhysicalCarrots mr UnityEngine.Transform;UnityEngine.Vector3;System.Int32;System.Single;System.Single;System.Single;System.Single;System.Single;System.Int32[]
+m QuadrillionCarrots.CarrotManagerBurst ProcessPendingExplosionCarrots mu System.Int32&
+m QuadrillionCarrots.CarrotManagerBurst ProcessPhysicalCarrotBursts mv System.Int32
+m QuadrillionCarrots.CarrotManagerBurst SpawnPhysicalCarrotBatch mw UnityEngine.Vector3;System.Int32;System.Single;System.Single;System.Single;System.Single;System.Int32[];System.Int32;UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst FindFieldId mx UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst VacuumIntoSellPoint my UnityEngine.Vector3;System.Single;System.Single;System.Single;QuadrillionCarrots.SellPoint;System.Int32&
+m QuadrillionCarrots.CarrotManagerBurst RemoveQueuedCarrots mz QuadrillionCarrots.Tool
+m QuadrillionCarrots.CarrotManagerBurst SortByMaxIndex nb QuadrillionCarrots.CarrotManagerBurst.CarrotId;QuadrillionCarrots.CarrotManagerBurst.CarrotId
+m QuadrillionCarrots.CarrotManagerBurst Regenerate nc
+m QuadrillionCarrots.CarrotManagerBurst RegenerateWorld nd QuadrillionCarrots.o;System.Collections.Generic.List<QuadrillionCarrots.Field>;QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.CarrotManagerBurst PrepareGeneration ne System.Collections.Generic.List<QuadrillionCarrots.Field>;QuadrillionCarrots.CarrotManagerSave;System.Collections.Generic.IReadOnlyList<QuadrillionCarrots.CarrotManagerBurst>
+m QuadrillionCarrots.CarrotManagerBurst GeneratePreparedWorld nf QuadrillionCarrots.CarrotManagerSave
+m QuadrillionCarrots.CarrotManagerBurst RefreshRenderParams ng
+m QuadrillionCarrots.CarrotManagerBurst CollectAllChunkCoordinates nh System.Collections.Generic.ICollection<UnityEngine.Vector2Int>
+m QuadrillionCarrots.CarrotManagerBurst BuildCandidateOffsets ni
+m QuadrillionCarrots.CarrotManagerBurst TrimCandidate nj UnityEngine.Vector2Int;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst SaveTrimmedCandidates nk QuadrillionCarrots.CarrotManagerSave
+m QuadrillionCarrots.CarrotManagerBurst CountWorldFields nl System.Int32[];System.Int32[];QuadrillionCarrots.CarrotManagerBurst.FieldTrimCandidates[];System.Int32;System.Int32[]
+m QuadrillionCarrots.CarrotManagerBurst CountFieldCarrots nm QuadrillionCarrots.CarrotPlacement;System.Collections.Generic.IReadOnlyList<UnityEngine.Vector2Int>;System.Int32[];System.Int32[];QuadrillionCarrots.CarrotManagerBurst.FieldTrimCandidates[];System.Int32;System.Int32[]
+m QuadrillionCarrots.CarrotManagerBurst GeneratePlantedChunks nn
+m QuadrillionCarrots.CarrotManagerBurst GenerateChunksParallel no System.Collections.Generic.List<QuadrillionCarrots.CarrotManagerBurst.Chunk>;QuadrillionCarrots.CarrotPlacement;System.Action<System.Int32,UnityEngine.Vector3,UnityEngine.Quaternion,System.Single,System.Int32>
+m QuadrillionCarrots.CarrotManagerBurst BuildChunkAreaIndex np Unity.Collections.NativeArray<Unity.Mathematics.float3>;QuadrillionCarrots.CarrotPlacement;Unity.Collections.NativeArray<Unity.Mathematics.int2>;Unity.Collections.NativeList<System.Int32>
+m QuadrillionCarrots.CarrotManagerBurst BuildChunkCutoutIndex nq Unity.Collections.NativeArray<Unity.Mathematics.float3>;QuadrillionCarrots.CarrotPlacement;Unity.Collections.NativeArray<Unity.Mathematics.int2>;Unity.Collections.NativeList<System.Int32>
+m QuadrillionCarrots.CarrotManagerBurst BuildGenerationSamplingData nr System.Collections.Generic.IReadOnlyList<QuadrillionCarrots.CarrotManagerBurst>
+m QuadrillionCarrots.CarrotManagerBurst BuildCutoutSamplingData ns System.Collections.Generic.IReadOnlyList<QuadrillionCarrots.CarrotManagerBurst>
+m QuadrillionCarrots.CarrotManagerBurst IsCutoutOnTerrain nt q;System.Single;System.Collections.Generic.IReadOnlyList<QuadrillionCarrots.CarrotManagerBurst>
+m QuadrillionCarrots.CarrotManagerBurst BuildFieldSamplingData nu
+m QuadrillionCarrots.CarrotManagerBurst DisposeFieldSamplingData nv
+m QuadrillionCarrots.CarrotManagerBurst DisposeGenerationSamplingData nw
+m QuadrillionCarrots.CarrotManagerBurst RefreshRenderChunkBounds nx
+m QuadrillionCarrots.CarrotManagerBurst CreateChunk ny UnityEngine.Vector2Int;System.Boolean
+m QuadrillionCarrots.CarrotManagerBurst GetOrCreateLooseCarrotChunk nz UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst RemoveEmptyLooseChunks oa
+m QuadrillionCarrots.CarrotManagerBurst PopulateChunk ob QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;System.Int32;Unity.Collections.NativeArray<Unity.Mathematics.float3>;Unity.Collections.NativeArray<Unity.Mathematics.quaternion>;Unity.Collections.NativeArray<System.Single>;Unity.Collections.NativeArray<System.Int32>
+m QuadrillionCarrots.CarrotManagerBurst CanPopulateCandidate oc System.Int32
+m QuadrillionCarrots.CarrotManagerBurst Rake od UnityEngine.Vector3;System.Single;QuadrillionCarrots.Tool
+m QuadrillionCarrots.CarrotManagerBurst StartDueRakeUltimateDrags oe QuadrillionCarrots.RakeUltimatePull&;System.Double;System.Double&
+m QuadrillionCarrots.CarrotManagerBurst FilterRakeUltimateTargets of QuadrillionCarrots.RakeUltimatePull&;System.Int32&
+m QuadrillionCarrots.CarrotManagerBurst PickRakeUltimateTarget og System.Int32;System.Int32;System.Single
+m QuadrillionCarrots.CarrotManagerBurst BeginRakeUltimateDrag oh QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.RakeUltimatePull&
+m QuadrillionCarrots.CarrotManagerBurst UpdateRakeUltimateDrag oi QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.RakeUltimatePull&
+m QuadrillionCarrots.CarrotManagerBurst ReleaseRakeUltimateDrag oj QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
+m QuadrillionCarrots.CarrotManagerBurst MakeLooseCarrotDynamic ok QuadrillionCarrots.CarrotManagerBurst.CarrotId
+m QuadrillionCarrots.CarrotManagerBurst BeginRake ol QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.Tool;UnityEngine.Vector3;System.Single
+m QuadrillionCarrots.CarrotManagerBurst PrepareRakeSlide om QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.Tool;UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst CollectRakedCarrots on
+m QuadrillionCarrots.CarrotManagerBurst RakeTouchesPlayer oo UnityEngine.Collider;UnityEngine.Bounds;QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;UnityEngine.Bounds
+m QuadrillionCarrots.CarrotManagerBurst RemoveCarrotAt op QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;System.Boolean;QuadrillionCarrots.Tool;QuadrillionCarrots.CarrotCollectionAnimationSettings
+m QuadrillionCarrots.CarrotManagerBurst SaveDugUpCarrot oq System.Int32;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst ForgetDugUpCarrot or System.Int32
+m QuadrillionCarrots.CarrotManagerBurst HarvestCarrot os QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;System.Boolean;QuadrillionCarrots.Tool;QuadrillionCarrots.CarrotCollectionAnimationSettings
+m QuadrillionCarrots.CarrotManagerBurst LaunchCarrot ot QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;System.Boolean;QuadrillionCarrots.Tool
+m QuadrillionCarrots.CarrotManagerBurst ApplyCarrotPullForce ou QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.ToolStats;UnityEngine.Transform
+m QuadrillionCarrots.CarrotManagerBurst SampleCarrotPullForce ov QuadrillionCarrots.ToolStats;UnityEngine.Transform;UnityEngine.Vector3&;UnityEngine.Vector3&
+m QuadrillionCarrots.CarrotManagerBurst DisposeChunks ow
+m QuadrillionCarrots.CarrotManagerBurst GetLodIndex ox System.Single
+m QuadrillionCarrots.CarrotManagerBurst GetChunkRenderLod oy UnityEngine.Vector3;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst GetLodForChunkBounds oz UnityEngine.Vector2Int
+m QuadrillionCarrots.CarrotManagerBurst OnCarrotQualityChanged pa
+m QuadrillionCarrots.CarrotManagerBurst RefreshCamera pb
+m QuadrillionCarrots.CarrotManagerBurst CullInteractiveCarrots pc
+m QuadrillionCarrots.CarrotManagerBurst RespawnFallenCarrotBoxes pd
+m QuadrillionCarrots.CarrotManagerBurst IsValidChunk pe UnityEngine.Vector2Int
+m QuadrillionCarrots.CarrotManagerBurst GetChunkArea pf UnityEngine.Bounds
+m QuadrillionCarrots.CarrotManagerBurst GetSpawnField pg QuadrillionCarrots.FieldArea
+m QuadrillionCarrots.CarrotManagerBurst GetCarrotCountPerChunk ph QuadrillionCarrots.CarrotPlacement
+m QuadrillionCarrots.CarrotManagerBurst WorldToChunk pi UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst GetChunkBounds pj UnityEngine.Vector2Int;UnityEngine.Terrain&
+m QuadrillionCarrots.CarrotManagerBurst FindTerrain pk UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst Contains pl UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst TryGetSurfaceDistance pm UnityEngine.Vector3;System.Single&
+m QuadrillionCarrots.CarrotManagerBurst UpdateRenderLayer pn UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst IsAreaOnTerrain po QuadrillionCarrots.FieldArea
+m QuadrillionCarrots.CarrotManagerBurst GetTerrainBounds pp
+m QuadrillionCarrots.CarrotManagerBurst SampleTerrainHeight pq UnityEngine.Terrain;UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst RefreshSpatialPadding ps
+m QuadrillionCarrots.CarrotManagerBurst IncludePlacementPadding pt QuadrillionCarrots.CarrotPlacement
+m QuadrillionCarrots.CarrotManagerBurst CollectRenderChunks pu System.Boolean
+m QuadrillionCarrots.CarrotManagerBurst Render pv
+m QuadrillionCarrots.CarrotManagerBurst RenderBatches px
+m QuadrillionCarrots.CarrotManagerBurst AppendVisionRenderBatch py QuadrillionCarrots.CarrotManagerBurst.Chunk
+m QuadrillionCarrots.CarrotManagerBurst RenderVisionBatches pz
+m QuadrillionCarrots.CarrotManagerBurst TryGetFrustumBounds qa UnityEngine.Plane[];QuadrillionCarrots.BurstChunkBounds&
+m QuadrillionCarrots.CarrotManagerBurst TrimRenderCaches qc
+m QuadrillionCarrots.CarrotManagerBurst ReleaseRenderCaches qd
+m QuadrillionCarrots.CarrotManagerBurst DisposeRenderBatches qe System.Collections.Generic.List<QuadrillionCarrots.CarrotManagerBurst.RenderBatch>
+m QuadrillionCarrots.CarrotManagerBurst CreateRenderCacheRebuildJob qh QuadrillionCarrots.CarrotManagerBurst.Chunk
+m QuadrillionCarrots.CarrotManagerBurst UpdateCachedRenderMatrix qi QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst DrawWireCapsule qj QuadrillionCarrots.CarrotManagerBurst.RaycastCapsuleGizmo
+m QuadrillionCarrots.CarrotManagerBurst IsFieldUnlocked qm QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst InteractTimed qn UnityEngine.Vector3;System.Single;System.Single;System.Single;QuadrillionCarrots.Tool;System.Single;System.Boolean
+m QuadrillionCarrots.CarrotManagerBurst MarkChunkForTimedDamage qo QuadrillionCarrots.CarrotManagerBurst.Chunk
+m QuadrillionCarrots.CarrotManagerBurst ProcessTimedDamage qp
+m QuadrillionCarrots.CarrotManagerBurst DamageAllInRadius qq UnityEngine.Vector3;System.Single;System.Single;QuadrillionCarrots.Tool;System.Boolean
+m QuadrillionCarrots.CarrotManagerBurst UprootAllInBox qr UnityEngine.Vector3;UnityEngine.Vector3;UnityEngine.Quaternion;QuadrillionCarrots.Tool
+m QuadrillionCarrots.CarrotManagerBurst RankVacuumPickups qs System.Single;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst DigUpInRadius qt UnityEngine.Vector3;System.Single;System.Single;System.Single;System.Single;QuadrillionCarrots.Tool;System.Single
+m QuadrillionCarrots.CarrotManagerBurst DigUpCarrotsForCheat qu System.Func<System.Int32,System.Boolean>
+m QuadrillionCarrots.CarrotManagerBurst GetExplosionLaunchStride qv UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst ShouldLaunchExplosionCarrot qw System.Int32;Unity.Mathematics.float3;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst SettleLooseExplosionCarrot qx QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;System.Single
+m QuadrillionCarrots.CarrotManagerBurst SettlePlantedCarrot qy QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst TryPickupExplosionCarrot rb QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.Tool;System.Int32&
+m QuadrillionCarrots.CarrotManagerBurst TryFindDroneTarget rc UnityEngine.Vector3;System.Single;QuadrillionCarrots.CollectorDrone;System.Single;UnityEngine.Vector3&
+m QuadrillionCarrots.CarrotManagerBurst CollectForDrone rd UnityEngine.Vector3;System.Single;System.Int32;System.Int32[]&;QuadrillionCarrots.CollectorDrone
+m QuadrillionCarrots.CarrotManagerBurst ApplyForceInRadius re UnityEngine.Vector3;System.Single;UnityEngine.Vector3;System.Single
+m QuadrillionCarrots.CarrotManagerBurst ApplyCarrotImpulse rg QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot;QuadrillionCarrots.CarrotManagerBurst.ExplosionForce;UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst GetGroundNormal rh UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst GetCarrotGroundNormal ri QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
+m QuadrillionCarrots.CarrotManagerBurst TrySampleGroundNormal rj UnityEngine.Terrain;UnityEngine.Vector3;UnityEngine.Vector3&
+m QuadrillionCarrots.CarrotManagerBurst PullCellAt rk UnityEngine.Vector3
+m QuadrillionCarrots.CarrotManagerBurst IndexPlantedPull rl QuadrillionCarrots.CarrotManagerBurst.RobotFieldWork;QuadrillionCarrots.CarrotManagerBurst.Chunk;UnityEngine.Vector3;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst RemovePlantedPull rm QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst MovePlantedPull rn QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;System.Int32
+m QuadrillionCarrots.CarrotManagerBurst IsPlantedPullClaimed ro QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;UnityEngine.Vector3;QuadrillionCarrots.AI.cz
+m QuadrillionCarrots.CarrotManagerBurst ApplyPluckerImpact rp QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;System.Single;QuadrillionCarrots.AI.Robot;System.Boolean
+m QuadrillionCarrots.CarrotManagerBurst BeginPluckerLift rq QuadrillionCarrots.CarrotManagerBurst.Chunk;System.Int32;QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.CarrotManagerBurst IsPluckerAnimation rr QuadrillionCarrots.CarrotManagerBurst.PluckerLift
+m QuadrillionCarrots.CarrotManagerBurst UpdatePluckerLifts rs System.Single
+m QuadrillionCarrots.CarrotManagerBurst CapturePluckerLifts rt System.Collections.Generic.Dictionary<System.Int32,QuadrillionCarrots.CarrotManagerBurst.CarrotSavePose>
+m QuadrillionCarrots.CarrotManagerBurst HasCarrotInRadius ru UnityEngine.Vector3;System.Single;QuadrillionCarrots.Tool
+m QuadrillionCarrots.CarrotManagerBurst TryRaycastCarrot ry UnityEngine.Ray;System.Single;UnityEngine.Vector3&;System.Single&
+m QuadrillionCarrots.CarrotManagerBurst RayIntersectsCapsule rz UnityEngine.Ray;System.Single;UnityEngine.Vector3;UnityEngine.Vector3;System.Single;System.Single&
+m QuadrillionCarrots.CarrotManagerBurst AppendInteractionTargets sa UnityEngine.Vector3;System.Single;System.Single;QuadrillionCarrots.Tool;System.Boolean;System.Boolean;System.Boolean
+m QuadrillionCarrots.CarrotManagerBurst CollectDynamicCarrotsInRadius sc UnityEngine.Vector3;System.Single;System.Collections.Generic.List<QuadrillionCarrots.CarrotManagerBurst.CarrotInteraction>
+m QuadrillionCarrots.CarrotManagerBurst AppendDynamicCarrotsInRadius sd UnityEngine.Vector3;System.Single;System.Collections.Generic.List<QuadrillionCarrots.CarrotManagerBurst.CarrotInteraction>;System.Boolean;System.Boolean
+m QuadrillionCarrots.CarrotManagerBurst PrepareBurstHitBuffer sg System.Int32
+m QuadrillionCarrots.CarrotManagerBurst HasLooseCarrots sk System.Int32
+m QuadrillionCarrots.CarrotManagerBurst GetWorkCell sl System.Int32;UnityEngine.Vector2Int
+m QuadrillionCarrots.CarrotManagerBurst UpdateMovingWork sm QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
+m QuadrillionCarrots.CarrotManagerBurst RemoveMovingWork sp QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
+m QuadrillionCarrots.CarrotManagerBurst RemoveDynamicCarrotAt sq System.Int32
+m QuadrillionCarrots.CarrotManagerBurst RemoveDynamicCarrot sr QuadrillionCarrots.CarrotManagerBurst.DynamicCarrot
+m QuadrillionCarrots.ChainStone GetName bca
+m QuadrillionCarrots.ChainStone CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.ChainStone ActivateStoneRoutine bdg
+m QuadrillionCarrots.ChainStone OnWorldLoaded bdh QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.ChainStone OnBeforeWorldSave bdi QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.ChainStone ApplyState bdj System.Boolean
+m QuadrillionCarrots.Chest RestoreOpen bdr
+m QuadrillionCarrots.Chest RestoreCoinPickup bds System.Boolean;System.Int32
+m QuadrillionCarrots.Chest GetName bca
+m QuadrillionCarrots.Chest CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.Chest ShowRewardPopup bdt System.Single
+m QuadrillionCarrots.CoinPile GetName bca
+m QuadrillionCarrots.CoinPile CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.CoinPile RestoreCoinPickup bdu System.Boolean;System.Int32
+m QuadrillionCarrots.CoinPile RestoreCollected bdv
+m QuadrillionCarrots.CoinPile HideReceivedCoins bdw
+m QuadrillionCarrots.CoinPile ShowRewardPopup bdx System.Single
+m QuadrillionCarrots.Door Capture bed
+m QuadrillionCarrots.Door Restore bee QuadrillionCarrots.DoorSave
+m QuadrillionCarrots.Door GetName bca
+m QuadrillionCarrots.Door CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.Door GetFrontAxis bef
+m QuadrillionCarrots.DoorHinge Capture bel
+m QuadrillionCarrots.DoorHinge Restore bem QuadrillionCarrots.DoorSave
+m QuadrillionCarrots.DoorHinge GetName bca
+m QuadrillionCarrots.DoorHinge CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.ElevatorButton GetName bca
+m QuadrillionCarrots.ElevatorButton CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.ElevatorHatch RestoreOpen ben
+m QuadrillionCarrots.ElevatorHatch PlayStuck beo
+m QuadrillionCarrots.ElevatorHatch OpenRoutine bep
+m QuadrillionCarrots.ElevatorLever GetName bca
+m QuadrillionCarrots.ElevatorLever CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.ElevatorNextLever GetName bca
+m QuadrillionCarrots.ElevatorNextLever CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.ElevatorPlatform get_Target beq
+m QuadrillionCarrots.ElevatorPlatform Capture ber
+m QuadrillionCarrots.ElevatorPlatform Restore bes QuadrillionCarrots.ElevatorSave
+m QuadrillionCarrots.ElevatorPlatform TryGetDescentClearance bet UnityEngine.Vector3;System.Single&
+m QuadrillionCarrots.ElevatorPlatform GetDistanceToTarget beu
+m QuadrillionCarrots.ElevatorPlatform SetTargetIndex bev System.Int32
+m QuadrillionCarrots.ElevatorPlatform NextTarget bew
+m QuadrillionCarrots.ElevatorPlatform ClampTargetIndex bex System.Int32
+m QuadrillionCarrots.ElevatorPlatform SetTraveling bey System.Boolean
+m QuadrillionCarrots.EnergyBall BeginArrivalFade cnz
+m QuadrillionCarrots.EnergyBall UpdateArrivalFade coa
+m QuadrillionCarrots.EnergyBall CheckChains cob
+m QuadrillionCarrots.EnergyBall BeginFlight coc QuadrillionCarrots.GreatGate;UnityEngine.Transform
+m QuadrillionCarrots.EnergyBall CaptureDelivery cod
+m QuadrillionCarrots.EnergyBall RestoreDelivery coe QuadrillionCarrots.GreatGate;System.Int32
+m QuadrillionCarrots.EnergyBall RestoreReleasedChains cof
+m QuadrillionCarrots.EnergyBall CancelFlight cog
+m QuadrillionCarrots.Field GetMapLabelPosition xb UnityEngine.Vector3
+m QuadrillionCarrots.Field get_RoundsCarrotCount xd
+m QuadrillionCarrots.Field get_SoldCount xe
+m QuadrillionCarrots.Field get_HasPlantedCarrots xf
+m QuadrillionCarrots.Field RecordDamage xg
+m QuadrillionCarrots.Field AddPulled xh System.Int32
+m QuadrillionCarrots.Field RemovePulled xi System.Int32
+m QuadrillionCarrots.Field TickCollectionTime xj System.Double
+m QuadrillionCarrots.Field NotifyKeyStatusChanged xm
+m QuadrillionCarrots.Field NotifyPropellerStatusChanged xn
+m QuadrillionCarrots.Field HideKeyUntilUnlock xo
+m QuadrillionCarrots.Field ReplaceKey xp QuadrillionCarrots.Bonus
+m QuadrillionCarrots.Field SetTotal xq System.Int32
+m QuadrillionCarrots.Field GetGeneratedTotal xr System.Int32
+m QuadrillionCarrots.Field SetGeneratedTotal xs System.Int32;System.Int32
+m QuadrillionCarrots.Field WarnIfCarrotCountMissesTarget xt System.Boolean
+m QuadrillionCarrots.Field AssignZone xu QuadrillionCarrots.Zone;System.Int32
+m QuadrillionCarrots.Field AddCollect xv System.Int32
+m QuadrillionCarrots.Field Restore xw QuadrillionCarrots.FieldSave
+m QuadrillionCarrots.Field Capture xx QuadrillionCarrots.FieldSave
+m QuadrillionCarrots.Field GetWorldCenter xy
+m QuadrillionCarrots.Field UsesForSpawning xz QuadrillionCarrots.FieldArea
+m QuadrillionCarrots.Field UsesForDetection ya QuadrillionCarrots.FieldArea
+m QuadrillionCarrots.Field ContainsPosition yb UnityEngine.Vector3
+m QuadrillionCarrots.Field AddSpawnArea yc QuadrillionCarrots.FieldArea
+m QuadrillionCarrots.Field AddDetectionArea yd QuadrillionCarrots.FieldArea
+m QuadrillionCarrots.Field RemoveSpawnArea ye QuadrillionCarrots.FieldArea
+m QuadrillionCarrots.Field RemoveDetectionArea yf QuadrillionCarrots.FieldArea
+m QuadrillionCarrots.Field OnEnterField yg
+m QuadrillionCarrots.Field OnExitField yh
+m QuadrillionCarrots.Field OnCollect yi
+m QuadrillionCarrots.Field UpdateRewards yj System.Boolean
+m QuadrillionCarrots.FieldKeyPillar AssignField bfh QuadrillionCarrots.Field
+m QuadrillionCarrots.FieldKeyPillar Restore bfi System.Boolean
+m QuadrillionCarrots.FieldKeyPillar OnComplete bfj QuadrillionCarrots.Field
+m QuadrillionCarrots.FieldKeyPillar GetName bca
+m QuadrillionCarrots.FieldKeyPillar CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.FieldKeyPillar Collect bfk QuadrillionCarrots.Inventory
+m QuadrillionCarrots.FieldKeyPillar SetActiveVisuals bfl System.Boolean;System.Boolean
+m QuadrillionCarrots.Game WarmupGraphicsStateAsync bam UnityEngine.Rendering.GraphicsStateCollection;System.Boolean
+m QuadrillionCarrots.Game SelectGraphicsState ban
+m QuadrillionCarrots.Game SetupCursor bao
+m QuadrillionCarrots.Game Quit bap
+m QuadrillionCarrots.Game RegisterCheats baq
+m QuadrillionCarrots.Game OpenWishlist bar
+m QuadrillionCarrots.Game CreateHapticsService bas
+m QuadrillionCarrots.Game __AutoStaticsCleanup_UnityEngine_PlayModeScope_Both bat
+m QuadrillionCarrots.GameConfig GetRobotPrefab bav QuadrillionCarrots.AI.RobotType
+m QuadrillionCarrots.GameConfig LoadResources baw
+m QuadrillionCarrots.GameConfig GetFootstepPreset bax QuadrillionCarrots.Surface
+m QuadrillionCarrots.GameConfig GetToolInfo bba QuadrillionCarrots.ToolType
+m QuadrillionCarrots.GameConfig HasFeature bbb QuadrillionCarrots.FeatureFlag
+m QuadrillionCarrots.Gate RegisterZone bfq QuadrillionCarrots.Zone
+m QuadrillionCarrots.Gate UnregisterZone bfr QuadrillionCarrots.Zone
+m QuadrillionCarrots.Gate OnZoneUnlocked bfs
+m QuadrillionCarrots.Gate SetReversed bft System.Boolean
+m QuadrillionCarrots.Gate TryUnlockZones bfu
+m QuadrillionCarrots.Gate GetName bca
+m QuadrillionCarrots.Gate CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.Gate UnlockInstantly bfv
+m QuadrillionCarrots.Gate OnWorldLoaded bdh QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.Gate RelockIsolatedSavedGate bfw QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.Gate OnBeforeWorldSave bdi QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.GreatGate TryOpen cpn
+m QuadrillionCarrots.GreatGate TryReserveSocket cpo QuadrillionCarrots.EnergyBall;UnityEngine.Transform&
+m QuadrillionCarrots.GreatGate ReleaseSocket cpp QuadrillionCarrots.EnergyBall;UnityEngine.Transform
+m QuadrillionCarrots.GreatGate GetSocketIndex cpq UnityEngine.Transform
+m QuadrillionCarrots.GreatGate TryRestoreSocket cpr QuadrillionCarrots.EnergyBall;System.Int32;UnityEngine.Transform&
+m QuadrillionCarrots.GreatGate RestoreOpen cps
+m QuadrillionCarrots.GreatGate ActivateSocket cpt QuadrillionCarrots.EnergyBall;UnityEngine.Transform;System.Boolean
+m QuadrillionCarrots.Interactor TryDropCarriedItem byq System.Nullable<UnityEngine.Ray>
+m QuadrillionCarrots.Interactor TryFindTarget byr UnityEngine.Ray;UnityEngine.QueryTriggerInteraction;QuadrillionCarrots.bo&;UnityEngine.RaycastHit&
+m QuadrillionCarrots.Inventory get_PickupPoint bys
+m QuadrillionCarrots.Inventory PlayPickup byt UnityEngine.Transform;QuadrillionCarrots.PickupMode;System.Action
+m QuadrillionCarrots.Inventory TryPurchaseTool byu QuadrillionCarrots.Tool;System.Single;UnityEngine.Transform;QuadrillionCarrots.PickupMode;System.Action
+m QuadrillionCarrots.Inventory PlayCoinPickup byv UnityEngine.Transform;UnityEngine.Vector3;System.Boolean;System.Single;System.Int32;System.Action
+m QuadrillionCarrots.Inventory CancelPickups byw
+m QuadrillionCarrots.Inventory get_CanUseCarriedPropeller byx
+m QuadrillionCarrots.Inventory TryCarryPropeller byy QuadrillionCarrots.Propeller;System.Boolean
+m QuadrillionCarrots.Inventory TryInstallPropeller byz QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.Inventory TryPlacePropeller bza UnityEngine.Ray;System.Single
+m QuadrillionCarrots.Inventory TryCarryRobot bzb QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.Inventory TryPlaceRobot bzc UnityEngine.Ray;System.Single
+m QuadrillionCarrots.Inventory FinishPickupAnimations bzd
+m QuadrillionCarrots.Inventory Capture bze
+m QuadrillionCarrots.Inventory Restore bzf QuadrillionCarrots.InventorySave
+m QuadrillionCarrots.Inventory CollectCarrot bzg System.Int32
+m QuadrillionCarrots.Inventory TryCarryBox bzk QuadrillionCarrots.CarrotBox;System.Boolean
+m QuadrillionCarrots.Inventory TryTakeCarriedBox bzl QuadrillionCarrots.CarrotBox&
+m QuadrillionCarrots.Inventory TryDropCarriedBox bzm
+m QuadrillionCarrots.Inventory AddThrowVelocity bzn QuadrillionCarrots.CarrotBox
+m QuadrillionCarrots.Inventory RemoveAllCarrots bzo System.Int32[]&
+m QuadrillionCarrots.Inventory RemoveCarrots bzp System.Int32;System.Int32[]&
+m QuadrillionCarrots.Inventory GetCarrotCost bzs System.Int32
+m QuadrillionCarrots.Inventory SellCarrot bzt System.Int32;System.Int32
+m QuadrillionCarrots.Inventory SellCarrots bzu System.Int32;System.Int32[]
+m QuadrillionCarrots.Inventory IsEnoughMoney bzv System.Single
+m QuadrillionCarrots.Inventory EarnCoins bzw System.Single
+m QuadrillionCarrots.Inventory RemoveMoney bzx System.Single
+m QuadrillionCarrots.Inventory CanCollectCarrots bzy System.Int32
+m QuadrillionCarrots.Inventory WarnFullInventory bzz
+m QuadrillionCarrots.Inventory AddMandragora caa System.Int32
+m QuadrillionCarrots.Inventory RewardUltimatePoint cab
+m QuadrillionCarrots.Inventory RewardUltimatePointRoutine cac System.Int32
+m QuadrillionCarrots.Inventory AddKey cad System.Int32
+m QuadrillionCarrots.Inventory AddCarrotToField cae System.Int32
+m QuadrillionCarrots.Key UpdateDescending bfy
+m QuadrillionCarrots.Key UpdateLevitation bfz
+m QuadrillionCarrots.Key TryGetGroundDistance bga System.Single&
+m QuadrillionCarrots.Key SetVerticalVelocity bgb System.Single
+m QuadrillionCarrots.Key GetName bca
+m QuadrillionCarrots.Key CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.PlayerCharacter TrackFallHeight cbb
+m QuadrillionCarrots.PlayerCharacter LaunchFromExplosion cbd UnityEngine.Vector3;System.Boolean
+m QuadrillionCarrots.PlayerCharacter get_BaseJumpHeight cbe
+m QuadrillionCarrots.PlayerCharacter SetJumpUpgrade cbf System.Single;System.Boolean;System.Single;System.Single;System.Action<UnityEngine.Vector3,System.Single>
+m QuadrillionCarrots.PlayerCharacter UpdateLook cbg System.Single
+m QuadrillionCarrots.PlayerCharacter SmoothLookInput cbh UnityEngine.Vector2;UnityEngine.Vector2&;System.Single
+m QuadrillionCarrots.PlayerCharacter HandleMoveInput cbj
+m QuadrillionCarrots.PlayerCharacter HandleJumpInput cbk
+m QuadrillionCarrots.PlayerCharacter HandleCrouchInput cbl
+m QuadrillionCarrots.PlayerCharacter HandleSprintInput cbm System.Single
+m QuadrillionCarrots.PlayerCharacter StartSprint cbn
+m QuadrillionCarrots.PlayerCharacter StopSprint cbo
+m QuadrillionCarrots.PlayerCharacter UpdateCarrotVisionDuration cbp
+m QuadrillionCarrots.PlayerCharacter HandleCarrotVisionInput cbq
+m QuadrillionCarrots.PlayerCharacter InitializeCarrotVisionEffects cbr
+m QuadrillionCarrots.PlayerCharacter SetCarrotVisionEffects cbs System.Boolean
+m QuadrillionCarrots.PlayerCharacter IsSprinting cbt
+m QuadrillionCarrots.PlayerCharacter GetSpeedWithBonus cbu System.Single
+m QuadrillionCarrots.PlayerCharacter TeleportFace cbv UnityEngine.Vector3;UnityEngine.Vector3
+m QuadrillionCarrots.PlayerCharacter GetRotation cbw
+m QuadrillionCarrots.PlayerCharacter SetSprintUpgrade cbx System.Single
+m QuadrillionCarrots.PlayerCharacter UnlockCarrotVision cby
+m QuadrillionCarrots.PlayerCharacter ResetCarrotVision cbz
+m QuadrillionCarrots.PlayerCharacter RestoreCrouch cca System.Boolean
+m QuadrillionCarrots.PlayerCharacter RestorePitch ccb System.Single
+m QuadrillionCarrots.PlayerCharacter ResetLookRotation ccc UnityEngine.Quaternion
+m QuadrillionCarrots.PlayerCharacter SetRotation ccd UnityEngine.Quaternion
+m QuadrillionCarrots.PlayerCharacter TryProcLuck cce UnityEngine.Vector3
+m QuadrillionCarrots.PlayerCharacter EmitLuckParticles ccf UnityEngine.Vector3
+m QuadrillionCarrots.Propeller get_BobAmplitude bgd
+m QuadrillionCarrots.Propeller get_IsPickupAnimating bge
+m QuadrillionCarrots.Propeller FinishPickupMotion bgf
+m QuadrillionCarrots.Propeller get_SaveParent bgg
+m QuadrillionCarrots.Propeller get_SaveLocalPosition bgh
+m QuadrillionCarrots.Propeller get_SavePosition bgi
+m QuadrillionCarrots.Propeller GetName bca
+m QuadrillionCarrots.Propeller CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.Propeller SpawnPickup bgj System.Boolean
+m QuadrillionCarrots.Propeller Consume bgk
+m QuadrillionCarrots.Propeller TryCarry bgl UnityEngine.Transform;System.Boolean
+m QuadrillionCarrots.Propeller NotifyPickedUp bgm
+m QuadrillionCarrots.Propeller TryPlace bgn UnityEngine.Ray;System.Single;UnityEngine.Vector3;UnityEngine.LayerMask
+m QuadrillionCarrots.Propeller TryFindPickupGround bgo UnityEngine.Vector3;UnityEngine.Vector3;UnityEngine.LayerMask;UnityEngine.Vector3&
+m QuadrillionCarrots.Propeller SetAvailable bgp System.Boolean
+m QuadrillionCarrots.Propeller SetHeight bgq System.Single
+m QuadrillionCarrots.Propeller SetCarriedRendering bgr System.Boolean
+m QuadrillionCarrots.PropellerBox get_IsUnlocked bgu
+m QuadrillionCarrots.PropellerBox AssignField bgv QuadrillionCarrots.Field
+m QuadrillionCarrots.PropellerBox GetName bca
+m QuadrillionCarrots.PropellerBox CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.PropellerBox Capture bgw
+m QuadrillionCarrots.PropellerBox Restore bgx QuadrillionCarrots.FieldPropellerSave;QuadrillionCarrots.Inventory;QuadrillionCarrots.ElevatorPlatform
+m QuadrillionCarrots.PropellerBox GetOpenLidRotation bgy
+m QuadrillionCarrots.PropellerBox RevealPropeller bgz
+m QuadrillionCarrots.PropellerBox CreatePropeller bha UnityEngine.Vector3;System.Boolean
+m QuadrillionCarrots.PropellerBox OnPropellerPickedUp bhb
+m QuadrillionCarrots.PropellerBox MarkCollected bhc
+m QuadrillionCarrots.Safe GetName bca
+m QuadrillionCarrots.Safe CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.Safe get_OpenDoorRotation bii
+m QuadrillionCarrots.Safe Navigate bij UnityEngine.Vector2Int
+m QuadrillionCarrots.Safe MatchesCode bik
+m QuadrillionCarrots.Safe Exit bil
+m QuadrillionCarrots.Safe ExitFromScreen bim
+m QuadrillionCarrots.Safe Exit bin System.Boolean
+m QuadrillionCarrots.Safe UpdateHighlights bio
+m QuadrillionCarrots.Safe OnWorldLoaded bdh QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.Safe OnBeforeUnload bip
+m QuadrillionCarrots.bh SelectWorld bph System.String
+m QuadrillionCarrots.bh LoadStartupSavesAsync bpi System.String
+m QuadrillionCarrots.bh TryReadWorldAsync bpj System.Boolean
+m QuadrillionCarrots.bh TryWriteWorldAsync bpk TryMyGames.Platform.GenericFile<QuadrillionCarrots.WorldSave>;System.Boolean
+m QuadrillionCarrots.bh RefreshNewGamePlusAsync bpl System.String
+m QuadrillionCarrots.bh AcknowledgeNewGamePlusUnlock bpm
+m QuadrillionCarrots.bh ReadNewGamePlusAsync bpn System.String
+m QuadrillionCarrots.bh GetWorldSavePath bps System.String;System.String
+m QuadrillionCarrots.bh LoadDefaultAsync bpt
+m QuadrillionCarrots.SellPoint NotifyUnlocked bit
+m QuadrillionCarrots.SellPoint get_IsZoneLocked biu
+m QuadrillionCarrots.SellPoint get_IsPurchased biv
+m QuadrillionCarrots.SellPoint get_CanShowSafeCode biw
+m QuadrillionCarrots.SellPoint AssignZone bix QuadrillionCarrots.Zone
+m QuadrillionCarrots.SellPoint GetRespawnPose biy
+m QuadrillionCarrots.SellPoint UnlockInstantly biz
+m QuadrillionCarrots.SellPoint ApplyInitialUnlockState bja
+m QuadrillionCarrots.SellPoint CompleteAnimations bjb
+m QuadrillionCarrots.SellPoint GetSafeCodeField bjc QuadrillionCarrots.Zone
+m QuadrillionCarrots.SellPoint SetSafeCodeMaterial bjd UnityEngine.Material
+m QuadrillionCarrots.SellPoint BeginAnimatedSale bje System.Int32;System.Int32;System.Int32[];System.Int32;QuadrillionCarrots.SellPoint.SellAnimationMode;System.Boolean;System.Action
+m QuadrillionCarrots.SellPoint GetName bca
+m QuadrillionCarrots.SellPoint GetPurchaseLabel bjf
+m QuadrillionCarrots.SellPoint CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.SellPoint PlayUnlockVacuum bjg
+m QuadrillionCarrots.SellPoint UpdateColliders bjh
+m QuadrillionCarrots.SellPoint CollectNearbyBoxes bji
+m QuadrillionCarrots.SellPoint VacuumCarrot bjj UnityEngine.Vector3;UnityEngine.Quaternion;UnityEngine.Vector3;System.Int32;UnityEngine.Terrain
+m QuadrillionCarrots.SellPoint CompleteAnimatedCarrot bjk System.Int32
+m QuadrillionCarrots.SellPoint PlaySaleEffects bjl
+m QuadrillionCarrots.SellPoint OnBeforeWorldSave bdi QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.SellPoint TrySellBox bjm QuadrillionCarrots.CarrotBox
+m QuadrillionCarrots.SellPoint SellCarrot bjn QuadrillionCarrots.Carrot
+m QuadrillionCarrots.SellPoint TrySellDynamicCarrot bjo System.Int32
+m QuadrillionCarrots.SellPoint PlayCoinSound bjp
+m QuadrillionCarrots.SellPoint PlaySellCompleteSound bjq System.Boolean
+m QuadrillionCarrots.SellPoint PlaySellAnimationInstant bjr System.Int32;System.Int32[];System.Boolean
+m QuadrillionCarrots.SellPoint PlaySellSequence bjs
+m QuadrillionCarrots.SellPoint SellCarrotsFrom bjt UnityEngine.Vector3;System.Int32;System.Int32[];System.Boolean;System.Action
+m QuadrillionCarrots.SellPoint PlaySellAnimation bju UnityEngine.Vector3;System.Int32;QuadrillionCarrots.SellPoint.SellAnimationMode;System.Int32;System.Int32[];System.Boolean;System.Action
+m QuadrillionCarrots.SellPoint SpawnRemainingSaleCarrots bjv QuadrillionCarrots.CarrotLodProfile;UnityEngine.Vector3;System.Int32;System.Int32
+m QuadrillionCarrots.SellPoint SpawnSaleCarrot bjw QuadrillionCarrots.CarrotLodProfile;UnityEngine.Vector3;System.Int32
+m QuadrillionCarrots.ci SetExact cqp System.Single
+m QuadrillionCarrots.ci GetValueString cqn
+m QuadrillionCarrots.cj GetValueString cqn
+m QuadrillionCarrots.ck GetValueString cqn
+m QuadrillionCarrots.bj get_IsTransitioning bqa
+m QuadrillionCarrots.bj LoadDefaultState bqb
+m QuadrillionCarrots.bj RunCommandLineBenchmarksAsync bqc System.Int32
+m QuadrillionCarrots.bj LoadMenu bqd System.Boolean
+m QuadrillionCarrots.bj LoadMenuAsync bqe System.Boolean
+m QuadrillionCarrots.bj LoadMenuAsync bqf System.Boolean;System.Boolean
+m QuadrillionCarrots.bj SwitchToMenuAsync bqg System.Threading.CancellationToken;System.Boolean
+m QuadrillionCarrots.bj ShowNewGamePlusUnlockPopup bqh
+m QuadrillionCarrots.bj LoadGameplay bqi System.Boolean;QuadrillionCarrots.WorldLoadMode
+m QuadrillionCarrots.bj LoadGameplayAsync bqj System.Boolean;QuadrillionCarrots.WorldLoadMode
+m QuadrillionCarrots.bj LoadFinalCutsceneAsync bqp
+m QuadrillionCarrots.bj RunTransitionAsync bqq System.Func<System.Threading.CancellationToken,Cysharp.Threading.Tasks.UniTask>;System.Boolean;System.Boolean;QuadrillionCarrots.UI.LoadingScreenStyle;System.Action;System.Boolean
+m QuadrillionCarrots.bj PromptSaveRetryAsync bqr System.Threading.CancellationToken
+m QuadrillionCarrots.bj UnloadSceneAsync bqs System.String;System.Threading.CancellationToken
+m QuadrillionCarrots.bj PlayIntroAsync bqt System.Threading.CancellationToken;System.Boolean
+m QuadrillionCarrots.bj StopIntroAsync bqu
+m QuadrillionCarrots.bj ValidateScene bqv System.String
+m QuadrillionCarrots.bj EnsureSceneLoadedAsync bqw System.String;System.Threading.CancellationToken;System.IProgress<System.Single>
+m QuadrillionCarrots.bj SetActiveScene bqx UnityEngine.SceneManagement.Scene
+m QuadrillionCarrots.TeleportPurchasable OnWorldLoaded bdh QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.TeleportPurchasable OnBeforeWorldSave bdi QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.TeleportPurchasable GetName bca
+m QuadrillionCarrots.TeleportPurchasable CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.TeleportPurchasable PurchaseRoutine blz
+m QuadrillionCarrots.TeleportStone GetName bca
+m QuadrillionCarrots.TeleportStone CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.TeleportStone ActivateStoneRoutine bma
+m QuadrillionCarrots.TeleportStone DissolveRoutine bmb
+m QuadrillionCarrots.TeleportStone OnWorldLoaded bdh QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.TeleportStone OnBeforeWorldSave bdi QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.TeleportStone ApplyState bmc System.Boolean
+m QuadrillionCarrots.TeleportStone SetDissolve bmd System.Single
+m QuadrillionCarrots.Tool get_IsHarvesting chu
+m QuadrillionCarrots.Tool get_RemainingCooldown chv
+m QuadrillionCarrots.Tool get_IsEquipped chw
+m QuadrillionCarrots.Tool get_EquippedObject cdd
+m QuadrillionCarrots.Tool get_ToolAnimator chx
+m QuadrillionCarrots.Tool UpdateTool ccx
+m QuadrillionCarrots.Tool InitializeVibration chy
+m QuadrillionCarrots.Tool UpdateVibration chz
+m QuadrillionCarrots.Tool SetInfo cia QuadrillionCarrots.ToolDefinition
+m QuadrillionCarrots.Tool GetDamage cib
+m QuadrillionCarrots.Tool GetHarvestRate cic
+m QuadrillionCarrots.Tool SetIsSelected cid System.Boolean;System.Boolean
+m QuadrillionCarrots.Tool PlayEquipAudio cie
+m QuadrillionCarrots.Tool OnSelect cee
+m QuadrillionCarrots.Tool OnDeselect cef
+m QuadrillionCarrots.Tool TryStop cif
+m QuadrillionCarrots.Tool GetActiveToolInput cig
+m QuadrillionCarrots.Tool FindDamageTarget cij QuadrillionCarrots.s;System.Boolean;UnityEngine.RaycastHit;UnityEngine.Vector3&;QuadrillionCarrots.ShatterableTarget&
+m QuadrillionCarrots.Tool TryHitShatterableTarget cik QuadrillionCarrots.ShatterableTarget;UnityEngine.Vector3
+m QuadrillionCarrots.Tool get_DamageLayerMask cil
+m QuadrillionCarrots.Tool GetDamageAreaCenter cim UnityEngine.Vector3
+m QuadrillionCarrots.Tool CarrotDamageAreaDistanceSquared cin UnityEngine.Vector3
+m QuadrillionCarrots.Tool DamageAreaDistanceSquared cio UnityEngine.Vector3
+m QuadrillionCarrots.Tool IsInCarrotDamageArea cip UnityEngine.Vector3
+m QuadrillionCarrots.Tool OnHit cis System.Boolean;UnityEngine.Vector3;UnityEngine.Vector3
+m QuadrillionCarrots.Tool PlayCarrotDamageVfx cit UnityEngine.Vector3
+m QuadrillionCarrots.Tool PlayCarrotPullVfx ciu UnityEngine.Vector3
+m QuadrillionCarrots.Tool PlayUseAnimation civ
+m QuadrillionCarrots.Tool GoToCooldown ciw
+m QuadrillionCarrots.Tool ResetCooldown cix
+m QuadrillionCarrots.Tool OnStart ciy
+m QuadrillionCarrots.Tool OnStop ciz
+m QuadrillionCarrots.ToolPurchaseSlot OnWorldLoaded bdh QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.ToolPurchaseSlot OnBeforeWorldSave bdi QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.ToolPurchaseSlot GetName bca
+m QuadrillionCarrots.ToolPurchaseSlot GetPurchaseLabel bjf
+m QuadrillionCarrots.ToolPurchaseSlot CanInteract bcb UnityEngine.GameObject
+m QuadrillionCarrots.ToolPurchaseSlot CompletePurchase cct
+m QuadrillionCarrots.ToolPurchaseSlot SetPurchased ccu
+m QuadrillionCarrots.ToolPurchaseSlot UpdatePriceTagState ccv
+m QuadrillionCarrots.ToolSelector Suspend cje
+m QuadrillionCarrots.ToolSelector Resume cjf
+m QuadrillionCarrots.ToolSelector GetScrollSelection cjg
+m QuadrillionCarrots.ToolSelector UpdateButtonSelection cjh
+m QuadrillionCarrots.ToolSelector TryEquip cji QuadrillionCarrots.Tool
+m QuadrillionCarrots.ToolSelector TrySelectFromInput cjj System.Int32
+m QuadrillionCarrots.ToolSelector GetTool cjl QuadrillionCarrots.ToolType
+m QuadrillionCarrots.ToolSelector RestoreSelection cjm QuadrillionCarrots.ToolType
+m QuadrillionCarrots.UI.MenuScreen TryMyGames.UI.IScreenComponent.OnRegister dgk
+m QuadrillionCarrots.UI.MenuScreen TryMyGames.UI.IScreenComponent.OnAddToStack dgm
+m QuadrillionCarrots.UI.MenuScreen OnNewGameButton dgo
+m QuadrillionCarrots.UI.MenuScreen OnContinueButton dgp
+m QuadrillionCarrots.UI.MenuScreen OnNewGamePlusButton dgq
+m QuadrillionCarrots.UI.MenuScreen ConfirmStart dgr TryMyGames.Common.SmartString;TryMyGames.Common.SmartString;QuadrillionCarrots.WorldLoadMode
+m QuadrillionCarrots.UI.MenuScreen StartGameAsync dgs QuadrillionCarrots.WorldLoadMode;TryMyGames.Common.SmartString
+m QuadrillionCarrots.UI.PauseScreen TryMyGames.UI.IScreenComponent.OnRegister dgv
+m QuadrillionCarrots.UI.PauseScreen TryMyGames.UI.IScreenComponent.OnAddToStack dgw
+m QuadrillionCarrots.UI.PauseScreen TryMyGames.UI.IScreenComponent.OnRemoveFromStack dgx
+m QuadrillionCarrots.UI.PauseScreen TryMyGames.UI.IScreenComponent.TryBackFromFirstScreen dgy
+m QuadrillionCarrots.UI.PauseScreen OnMenuButton dgz
+m QuadrillionCarrots.UI.PauseScreen OnUnstuckButton dha
+m QuadrillionCarrots.UI.PauseScreen OnContinueButton dhb
+m QuadrillionCarrots.UI.PauseScreen LoadMenu dhc
+m QuadrillionCarrots.UI.cn ShowMessage dip TryMyGames.Common.SmartString;QuadrillionCarrots.UI.UIMessageType;QuadrillionCarrots.UI.MessageAudioType
+m QuadrillionCarrots.UI.UpgradeButton Initialize cyx QuadrillionCarrots.Upgrades.Upgrade
+m QuadrillionCarrots.UI.UpgradeButton Cleanup cyw
+m QuadrillionCarrots.UI.UpgradeButton OnClick cyy
+m QuadrillionCarrots.UI.UpgradeButton Refresh cyu
+m QuadrillionCarrots.UI.UpgradeButton RefreshNotification cyz
+m QuadrillionCarrots.UI.UpgradeButton RefreshAvailability cyv
+m QuadrillionCarrots.UI.UpgradeButton SetAvailable cza System.Boolean
+m QuadrillionCarrots.UI.UpgradeButton UnityEngine.EventSystems.ISelectHandler.OnSelect czb UnityEngine.EventSystems.BaseEventData
+m QuadrillionCarrots.Upgrades.Upgrade get_HasNewNotification cuu
+m QuadrillionCarrots.Upgrades.Upgrade get_PurchasableLevels cuv
+m QuadrillionCarrots.Upgrades.Upgrade GetNextLevelCost ctn
+m QuadrillionCarrots.Upgrades.Upgrade GetUnlockedLevelsCost cto
+m QuadrillionCarrots.Upgrades.Upgrade Initialize cuw System.String;QuadrillionCarrots.Upgrades.UpgradeGroup
+m QuadrillionCarrots.Upgrades.Upgrade Cleanup cux
+m QuadrillionCarrots.Upgrades.Upgrade ResetLevel cuy
+m QuadrillionCarrots.Upgrades.Upgrade OnResetLevel ctk
+m QuadrillionCarrots.Upgrades.Upgrade OnUnlock ctj
+m QuadrillionCarrots.Upgrades.Upgrade OnInitialize ctd
+m QuadrillionCarrots.Upgrades.Upgrade OnCleanup cte
+m QuadrillionCarrots.Upgrades.Upgrade IsAvailable cut
+m QuadrillionCarrots.Upgrades.Upgrade GetDescription ctx
+m QuadrillionCarrots.Upgrades.Upgrade AddPreview ctf QuadrillionCarrots.Upgrades.UpgradePreview
+m QuadrillionCarrots.Upgrades.Upgrade InvokeChanged cuz
+m QuadrillionCarrots.Upgrades.UpgradeGroup get_MeetsUnlockRequirement cvj
+m QuadrillionCarrots.Upgrades.UpgradeGroup Initialize cvk
+m QuadrillionCarrots.Upgrades.UpgradeGroup Cleanup cvl
+m QuadrillionCarrots.Upgrades.UpgradeGroup IsAvailable cvm
+m QuadrillionCarrots.Upgrades.UpgradeGroup FindFirstAvailableUpgrade cvn
+m QuadrillionCarrots.Upgrades.UpgradeGroup FindNewUpgrade cvo
+m QuadrillionCarrots.Upgrades.UpgradeGroup MarkUpgradesNew cvp
+m QuadrillionCarrots.Upgrades.UpgradeGroup NotifyUnlockRequirementMet cvq QuadrillionCarrots.Upgrades.UpgradeGroupUnlockRequirement
+m QuadrillionCarrots.Upgrades.UpgradeGroup OnUpgradeChanged cvr
+m QuadrillionCarrots.Upgrades.UpgradeGroup RecordUnlockTime cvs System.Int64
+m QuadrillionCarrots.WorldSave CopyForNewGamePlusSnapshot bom
+m QuadrillionCarrots.WorldSave PrepareNewGamePlusSnapshot bon
+m QuadrillionCarrots.WorldSave CreateNewGamePlusRun boo
+m QuadrillionCarrots.WorldSave CopyNewGamePlusPlayerProgress bop
+m QuadrillionCarrots.WorldSave Warmup boq
+m QuadrillionCarrots.WorldSave MigrateInstalledPropellers bor
+m QuadrillionCarrots.WorldSave GetOrCreateTeleport bos System.String
+m QuadrillionCarrots.WorldSave GetOrCreateField bot System.String
+m QuadrillionCarrots.WorldSave GetOrCreateCarrotManager bou System.String
+m QuadrillionCarrots.bg For bov UnityEngine.Component
+m QuadrillionCarrots.bl RegisterMandragoraSpawn brj System.String;QuadrillionCarrots.FieldArea;QuadrillionCarrots.MandragoraSave
+m QuadrillionCarrots.bl RegisterExplosiveCarrotSpawn brk System.String;QuadrillionCarrots.ExplosiveCarrotSave;QuadrillionCarrots.Field
+m QuadrillionCarrots.bl FindCreatureField brn UnityEngine.Vector3
+m QuadrillionCarrots.bl UpdateCreaturePopulation bro System.Boolean
+m QuadrillionCarrots.bl UpdateMandragoraPopulation brp UnityEngine.Vector3;QuadrillionCarrots.Field;System.Int32&
+m QuadrillionCarrots.bl ActivateMandragora brq QuadrillionCarrots.bl.CreatureSpawn<QuadrillionCarrots.AI.Mandragora,QuadrillionCarrots.MandragoraSave>
+m QuadrillionCarrots.bl TryGetMandragoraSpawnPosition brr QuadrillionCarrots.FieldArea;System.Int32;UnityEngine.Vector3&
+m QuadrillionCarrots.bl ReplantDeadMandragoras brs
+m QuadrillionCarrots.bl TryReplantDeadMandragora brt QuadrillionCarrots.AI.Mandragora
+m QuadrillionCarrots.bl CreateReplantedMandragora bru QuadrillionCarrots.MandragoraSave;QuadrillionCarrots.FieldArea;QuadrillionCarrots.AI.Mandragora
+m QuadrillionCarrots.bl GetDiscoveredMandragoraPositions brv System.String;System.Collections.Generic.List<UnityEngine.Vector3>
+m QuadrillionCarrots.bl AddDiscoveredMandragoraPosition brw QuadrillionCarrots.AI.Mandragora;System.Collections.Generic.List<UnityEngine.Vector3>
+m QuadrillionCarrots.bl TryGetLiveMandragora brx System.String;UnityEngine.Vector3&;System.Boolean&
+m QuadrillionCarrots.bl GetFieldMandragoras brz QuadrillionCarrots.Field
+m QuadrillionCarrots.bl DigUpMandragora bsa System.String;QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.bl UpdateExplosiveCarrotPopulation bsd UnityEngine.Vector3;QuadrillionCarrots.Field;System.Int32&
+m QuadrillionCarrots.bl IsWithinCreatureActivationDistance bse UnityEngine.Vector3;UnityEngine.Vector3
+m QuadrillionCarrots.bl IsBeyondCreatureReleaseDistance bsf UnityEngine.Vector3;UnityEngine.Vector3
+m QuadrillionCarrots.bl CaptureMandragoraSpawn bsk QuadrillionCarrots.bl.CreatureSpawn<QuadrillionCarrots.AI.Mandragora,QuadrillionCarrots.MandragoraSave>
+m QuadrillionCarrots.bl CaptureExplosiveCarrotSpawn bsl QuadrillionCarrots.bl.CreatureSpawn<QuadrillionCarrots.ExplosiveCarrot,QuadrillionCarrots.ExplosiveCarrotSave>
+m QuadrillionCarrots.bl CaptureCreaturePopulation bsm QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl ClearCreaturePopulation bsn
+m QuadrillionCarrots.bl OnZoneUnlocking bso QuadrillionCarrots.Zone
+m QuadrillionCarrots.bl RestoreKeyReplacement bsp QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl HasFieldKey bsq QuadrillionCarrots.Field
+m QuadrillionCarrots.bl HasLockedKeyZone bsr
+m QuadrillionCarrots.bl ChooseKeyReplacement bss QuadrillionCarrots.Field
+m QuadrillionCarrots.bl ReplaceFieldKey bst QuadrillionCarrots.Field;QuadrillionCarrots.Bonus
+m QuadrillionCarrots.bl NewRuntimeSaveId bsu
+m QuadrillionCarrots.bl get_AllTargetsShattered bsv
+m QuadrillionCarrots.bl TryUnlockGoldenGrenadeLauncher bsw
+m QuadrillionCarrots.bl QueueGoldenGrenadeLauncherReveal bsx QuadrillionCarrots.GrenadeLauncher;QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl RestoreGoldenGrenadeLauncher bsy QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl CaptureCarrotProgress bsz System.ValueTuple<System.Int32,System.Int32>&
+m QuadrillionCarrots.bl CaptureCompletionProgress bta
+m QuadrillionCarrots.bl FindGameplaySaveObjects btc UnityEngine.SceneManagement.Scene
+m QuadrillionCarrots.bl TrackMandragoraZone btd System.String;QuadrillionCarrots.AI.Mandragora
+m QuadrillionCarrots.bl TrackMandragoraZone bte System.String;QuadrillionCarrots.FieldArea;QuadrillionCarrots.Zone
+m QuadrillionCarrots.bl GetMandragoraProgress btf QuadrillionCarrots.Zone;System.Int32&;System.Int32&
+m QuadrillionCarrots.bl RegisterSceneObjects btg UnityEngine.GameObject;System.Collections.Generic.Dictionary<System.String,e>
+m QuadrillionCarrots.bl ClearGameplaySaveObjects bth
+m QuadrillionCarrots.bl RestoreFinaleSave bti QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl IsSleepingNewGamePlusRobot btj QuadrillionCarrots.WorldSave;System.String;QuadrillionCarrots.RobotSave
+m QuadrillionCarrots.bl SpawnSavedRuntimeRobots btk QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl SpawnSavedRuntimeCreatures btl QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl SpawnNewGamePlusRobotsAsync btm QuadrillionCarrots.WorldSave;System.Boolean;System.Threading.CancellationToken
+m QuadrillionCarrots.bl FindNewGamePlusRobotPositions btn UnityEngine.Pose;QuadrillionCarrots.Zone;System.Collections.Generic.List<System.ValueTuple<UnityEngine.Vector3,System.Single>>;UnityEngine.AI.NavMeshAgent;System.Single;System.Single
+m QuadrillionCarrots.bl RestoreGameplaySave bto QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl RestoreRobotPose btp QuadrillionCarrots.AI.Robot;QuadrillionCarrots.RobotSave
+m QuadrillionCarrots.bl CaptureGameplaySave btq QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl CaptureCoinPickup btr QuadrillionCarrots.WorldSave;System.String;System.Boolean;System.Int32;System.Collections.Generic.HashSet<System.String>
+m QuadrillionCarrots.bl BeginSale bts System.Int32;System.Int32;System.Int32[]
+m QuadrillionCarrots.bl CompleteSale btt System.String
+m QuadrillionCarrots.bl RecoverPendingSales btu QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl CapturePendingSales btv QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl get_IsRespawning btw
+m QuadrillionCarrots.bl NotifyCollectableCollected btx
+m QuadrillionCarrots.bl GetGameplaySceneName bty
+m QuadrillionCarrots.bl LoadAsync btz QuadrillionCarrots.WorldLoadMode;System.Threading.CancellationToken;System.Action<System.Single>
+m QuadrillionCarrots.bl LoadWorldAsync bua QuadrillionCarrots.WorldLoadMode;System.Threading.CancellationToken;System.Action<System.Single>
+m QuadrillionCarrots.bl UnloadAsync bub System.Threading.CancellationToken;System.Action;System.Func<Cysharp.Threading.Tasks.UniTask>;System.Boolean
+m QuadrillionCarrots.bl UnloadWorldAsync buc System.Threading.CancellationToken;System.Action;System.Func<Cysharp.Threading.Tasks.UniTask>;System.Boolean
+m QuadrillionCarrots.bl ReleaseFailedLoadAsync bud
+m QuadrillionCarrots.bl NotifyBeforeUnload bue
+m QuadrillionCarrots.bl Tick buf
+m QuadrillionCarrots.bl UpdateCarrotRenderLayers bug
+m QuadrillionCarrots.bl Cleanup buh
+m QuadrillionCarrots.bl Resume bui
+m QuadrillionCarrots.bl ResumeWorld buj
+m QuadrillionCarrots.bl SaveAsync buk System.Threading.CancellationToken
+m QuadrillionCarrots.bl AutosaveAsync buo
+m QuadrillionCarrots.bl ReleaseWorldAsync bup
+m QuadrillionCarrots.bl OnFocusChanged buq System.Boolean
+m QuadrillionCarrots.bl PauseIfUnfocusedAfterLoad bur
+m QuadrillionCarrots.bl PauseIfUnfocused bus System.Boolean
+m QuadrillionCarrots.bl GetRobotPurchasePrice but QuadrillionCarrots.AI.RobotType;System.Single
+m QuadrillionCarrots.bl GetSellPointPurchasePrice buu System.Single
+m QuadrillionCarrots.bl RecordSellPointPurchase buv
+m QuadrillionCarrots.bl RecordFountainDrink buw
+m QuadrillionCarrots.bl NotifyUpgradeUnlockRequirementMet bux QuadrillionCarrots.Upgrades.UpgradeGroupUnlockRequirement
+m QuadrillionCarrots.bl RecordPull buy System.Nullable<QuadrillionCarrots.AI.RobotType>
+m QuadrillionCarrots.bl RecordPlayerPull buz UnityEngine.Vector3;QuadrillionCarrots.Tool
+m QuadrillionCarrots.bl RecordDamage bva System.Int32;System.Single
+m QuadrillionCarrots.bl RecordInteractions bvb System.Int32
+m QuadrillionCarrots.bl RecordPickup bvc QuadrillionCarrots.ToolType
+m QuadrillionCarrots.bl RecordPickup bvd QuadrillionCarrots.AI.RobotType
+m QuadrillionCarrots.bl AddSoldToField bve System.Int32;System.Int32
+m QuadrillionCarrots.bl RespawnPlayer bvh System.Boolean
+m QuadrillionCarrots.bl RespawnPlayerAsync bvi QuadrillionCarrots.PlayerCharacter;System.Boolean;System.Threading.CancellationToken
+m QuadrillionCarrots.bl GetWaterRespawnPoint bvk UnityEngine.Vector3
+m QuadrillionCarrots.bl StopRespawnAsync bvl
+m QuadrillionCarrots.bl SetActiveField bvm QuadrillionCarrots.Field
+m QuadrillionCarrots.bl FindZoneContaining bvn UnityEngine.Vector3
+m QuadrillionCarrots.bl SetActiveZone bvo QuadrillionCarrots.Zone
+m QuadrillionCarrots.bl NotifyRobotPurchased bvp
+m QuadrillionCarrots.bl NotifyCarrotDugUp bvq
+m QuadrillionCarrots.bl RegisterRobot bvr QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.bl UnregisterRobot bvs QuadrillionCarrots.AI.Robot
+m QuadrillionCarrots.bl RegisterZone bvt QuadrillionCarrots.Zone
+m QuadrillionCarrots.bl UnregisterZone bvu QuadrillionCarrots.Zone
+m QuadrillionCarrots.bl GetResource bvv QuadrillionCarrots.ResourceType
+m QuadrillionCarrots.bl IsUpgradeAvailable bvw QuadrillionCarrots.Upgrades.Upgrade
+m QuadrillionCarrots.bl FindNewUpgrade bvx System.Nullable<QuadrillionCarrots.Upgrades.UpgradeGroupCategory>
+m QuadrillionCarrots.bl IsAnyUpgradeAvailable bvy System.Double
+m QuadrillionCarrots.bl FindAvailableUpgrade bvz System.Double
+m QuadrillionCarrots.bl GetClosestField bwa UnityEngine.Vector3;QuadrillionCarrots.Zone
+m QuadrillionCarrots.bl GetClosestSpawnArea bwb UnityEngine.Vector3
+m QuadrillionCarrots.bl GetSpawnPoint bwc
+m QuadrillionCarrots.bl TrySampleNavMeshVertically bwd UnityEngine.Vector3;UnityEngine.AI.NavMeshHit&;System.Int32
+m QuadrillionCarrots.bl TryGetTerrainHeight bwe UnityEngine.Vector3;System.Single&
+m QuadrillionCarrots.bl PlayExplosionVfx bwf UnityEngine.Vector3;System.Single
+m QuadrillionCarrots.bl PlayExplosionVfx bwg UnityEngine.Vector3;UnityEngine.Vector3;System.Single;System.Boolean
+m QuadrillionCarrots.bl PlayProjectileWaterSplash bwh UnityEngine.Collider;UnityEngine.Vector3;System.Nullable<System.Single>
+m QuadrillionCarrots.bl PlayVfx bwi UnityEngine.ParticleSystem;UnityEngine.Vector3;System.Single
+m QuadrillionCarrots.bl PlayVfx bwj UnityEngine.ParticleSystem;QuadrillionCarrots.VfxParams
+m QuadrillionCarrots.bl CompleteSavedPlayerSpawn bwl QuadrillionCarrots.PlayerSave
+m QuadrillionCarrots.bl PrepareSceneBenchmark bwo UnityEngine.SceneManagement.Scene;QuadrillionCarrots.WorldLoadMode
+m QuadrillionCarrots.bl PrepareRobotBenchmark bwp UnityEngine.SceneManagement.Scene
+m QuadrillionCarrots.bl SeedRobotBenchmarkCarrots bwq
+m QuadrillionCarrots.bl SpawnRobotBenchmarkBoxes bwr QuadrillionCarrots.Zone;System.Int32[]
+m QuadrillionCarrots.bl GetRobotBenchmarkBoxPosition bws QuadrillionCarrots.Field;QuadrillionCarrots.AI.Robot;System.Int32;System.Collections.Generic.List<UnityEngine.Vector3>
+m QuadrillionCarrots.bl StartSceneBenchmark bwt
+m QuadrillionCarrots.bl WaitForBenchmarkCompletionAsync bwu System.Threading.CancellationToken
+m QuadrillionCarrots.bl CreateSceneBenchmark bwv
+m QuadrillionCarrots.bl OnSceneBenchmarkCompleted bww QuadrillionCarrots.Benchmark
+m QuadrillionCarrots.bl DestroySceneBenchmark bwx
+m QuadrillionCarrots.bl SpawnMandragoras bwy
+m QuadrillionCarrots.bl SpawnExplosiveCarrots bwz
+m QuadrillionCarrots.bl SpawnRobot bxa UnityEngine.Vector3;UnityEngine.Quaternion;System.String;QuadrillionCarrots.AI.RobotType
+m QuadrillionCarrots.bl SpawnCarrotBox bxb UnityEngine.Vector3;UnityEngine.Quaternion;System.Int32;System.Int32[]
+m QuadrillionCarrots.bl SpawnCarrotBoxAt bxd UnityEngine.Vector3;UnityEngine.Quaternion;System.Int32;System.Int32[];System.Nullable<QuadrillionCarrots.CarrotBox.DropMotion>
+m QuadrillionCarrots.bl DespawnCarrotBox bxe QuadrillionCarrots.CarrotBox
+m QuadrillionCarrots.bl SpawnKey bxf UnityEngine.Vector3
+m QuadrillionCarrots.bl CreateKey bxg UnityEngine.Vector3
+m QuadrillionCarrots.bl DespawnKey bxh QuadrillionCarrots.Key
+m QuadrillionCarrots.bl SpawnMandragora bxi UnityEngine.Vector3;QuadrillionCarrots.FieldArea;System.String
+m QuadrillionCarrots.bl SpawnExplosiveCarrot bxj UnityEngine.Vector3;System.String
+m QuadrillionCarrots.bl ApplyWorldSaveAsync bxk QuadrillionCarrots.WorldSave;System.Collections.Generic.Dictionary<System.String,System.Int32>;System.Threading.CancellationToken
+m QuadrillionCarrots.bl GetCarrotCargoByField bxl
+m QuadrillionCarrots.bl ReplantLostCarrots bxm
+m QuadrillionCarrots.bl ReplantCarrotCargo bxn
+m QuadrillionCarrots.bl TakeReplantedCargo bxo System.Collections.Generic.Dictionary<System.Int32,System.Int32>;System.Int32[];System.Int32
+m QuadrillionCarrots.bl ReplantMissingCarrots bxp
+m QuadrillionCarrots.bl ReplantCarrotsByField bxr System.Collections.Generic.Dictionary<System.Int32,System.Int32>
+m QuadrillionCarrots.bl RepairEmptyFields bxs QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl CaptureWorldSave bxu QuadrillionCarrots.WorldSave;System.Nullable<UnityEngine.Pose>
+m QuadrillionCarrots.bl CaptureCarrotBoxes bxv QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.bl RestoreCarrotBoxes bxw QuadrillionCarrots.WorldSave
+m QuadrillionCarrots.Zone GetMapLabelPosition zi UnityEngine.Vector3
+m QuadrillionCarrots.Zone TryUnlock zj
+m QuadrillionCarrots.Zone RefreshBarriers zk
+m QuadrillionCarrots.Zone IsTemporaryBarrier zl QuadrillionCarrots.WorldBuilding.SplineSpawner
+m QuadrillionCarrots.Zone ShowUnlockFeedback zm System.Single
+m QuadrillionCarrots.Zone AddArea zn QuadrillionCarrots.ZoneArea
+m QuadrillionCarrots.Zone InitializeField zo QuadrillionCarrots.Field;System.Int32
+m QuadrillionCarrots.Zone OnFieldComplete zp QuadrillionCarrots.Field
+m QuadrillionCarrots.Zone RefreshZoneComplete zr
+m QuadrillionCarrots.Zone IsAllFieldsComplete zs

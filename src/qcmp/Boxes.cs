@@ -187,7 +187,7 @@ internal static unsafe partial class Sync
 
     private static nint _completeSaleOrig;
 
-    private static float LocalCoins()
+    private static double LocalCoins()
     {
         var inv = Inventory();
         return inv == 0 ? 0 : StatFloat(*(nint*)(inv + _invCoinsOff));
@@ -200,12 +200,12 @@ internal static unsafe partial class Sync
     [UnmanagedCallersOnly]
     private static byte CompleteSaleHook(nint self, nint id, nint method)
     {
-        float before = 0;
+        double before = 0;
         try { before = LocalCoins(); } catch (Exception e) { Log.Error("CompleteSale pre", e); }
         var ok = ((delegate* unmanaged<nint, nint, nint, byte>)_completeSaleOrig)(self, id, method);
         try
         {
-            float delta = LocalCoins() - before;
+            float delta = (float)(LocalCoins() - before);
             if (delta != 0) Send(Ev.CoinsDelta, w => w.Write(delta));
         }
         catch (Exception e) { Log.Error("CompleteSale hook", e); }
