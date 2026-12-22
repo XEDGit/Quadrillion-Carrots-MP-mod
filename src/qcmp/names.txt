@@ -695,8 +695,8 @@ m QuadrillionCarrots.Safe Exit bin System.Boolean
 m QuadrillionCarrots.Safe UpdateHighlights bio
 m QuadrillionCarrots.Safe OnWorldLoaded bdh QuadrillionCarrots.WorldSave
 m QuadrillionCarrots.Safe OnBeforeUnload bip
-m QuadrillionCarrots.bh SelectWorld bph System.String
-m QuadrillionCarrots.bh LoadStartupSavesAsync bpi System.String
+m QuadrillionCarrots.bh SelectWorld bpf System.String
+m QuadrillionCarrots.bh LoadStartupSavesAsync bph System.String
 m QuadrillionCarrots.bh TryReadWorldAsync bpj System.Boolean
 m QuadrillionCarrots.bh TryWriteWorldAsync bpk TryMyGames.Platform.GenericFile<QuadrillionCarrots.WorldSave>;System.Boolean
 m QuadrillionCarrots.bh RefreshNewGamePlusAsync bpl System.String
@@ -704,7 +704,7 @@ m QuadrillionCarrots.bh AcknowledgeNewGamePlusUnlock bpm
 m QuadrillionCarrots.bh ReadNewGamePlusAsync bpn System.String
 m QuadrillionCarrots.bh GetWorldSavePath bps System.String;System.String
 m QuadrillionCarrots.bh LoadDefaultAsync bpt
-m QuadrillionCarrots.SellPoint NotifyUnlocked bit
+m QuadrillionCarrots.SellPoint NotifyUnlocked bis
 m QuadrillionCarrots.SellPoint get_IsZoneLocked biu
 m QuadrillionCarrots.SellPoint get_IsPurchased biv
 m QuadrillionCarrots.SellPoint get_CanShowSafeCode biw
@@ -819,9 +819,9 @@ m QuadrillionCarrots.ToolSelector GetScrollSelection cjg
 m QuadrillionCarrots.ToolSelector UpdateButtonSelection cjh
 m QuadrillionCarrots.ToolSelector TryEquip cji QuadrillionCarrots.Tool
 m QuadrillionCarrots.ToolSelector TrySelectFromInput cjj System.Int32
-m QuadrillionCarrots.ToolSelector GetTool cjl QuadrillionCarrots.ToolType
+m QuadrillionCarrots.ToolSelector GetTool cjk QuadrillionCarrots.ToolType
 m QuadrillionCarrots.ToolSelector RestoreSelection cjm QuadrillionCarrots.ToolType
-m QuadrillionCarrots.UI.MenuScreen TryMyGames.UI.IScreenComponent.OnRegister dgk
+m QuadrillionCarrots.UI.MenuScreen TryMyGames.UI.IScreenComponent.OnRegister dge
 m QuadrillionCarrots.UI.MenuScreen TryMyGames.UI.IScreenComponent.OnAddToStack dgm
 m QuadrillionCarrots.UI.MenuScreen OnNewGameButton dgo
 m QuadrillionCarrots.UI.MenuScreen OnContinueButton dgp
@@ -870,10 +870,10 @@ m QuadrillionCarrots.Upgrades.UpgradeGroup MarkUpgradesNew cvp
 m QuadrillionCarrots.Upgrades.UpgradeGroup NotifyUnlockRequirementMet cvq QuadrillionCarrots.Upgrades.UpgradeGroupUnlockRequirement
 m QuadrillionCarrots.Upgrades.UpgradeGroup OnUpgradeChanged cvr
 m QuadrillionCarrots.Upgrades.UpgradeGroup RecordUnlockTime cvs System.Int64
-m QuadrillionCarrots.WorldSave CopyForNewGamePlusSnapshot bom
-m QuadrillionCarrots.WorldSave PrepareNewGamePlusSnapshot bon
-m QuadrillionCarrots.WorldSave CreateNewGamePlusRun boo
-m QuadrillionCarrots.WorldSave CopyNewGamePlusPlayerProgress bop
+m QuadrillionCarrots.WorldSave CopyForNewGamePlusSnapshot bol
+m QuadrillionCarrots.WorldSave PrepareNewGamePlusSnapshot bom
+m QuadrillionCarrots.WorldSave CreateNewGamePlusRun bon
+m QuadrillionCarrots.WorldSave CopyNewGamePlusPlayerProgress boo
 m QuadrillionCarrots.WorldSave Warmup boq
 m QuadrillionCarrots.WorldSave MigrateInstalledPropellers bor
 m QuadrillionCarrots.WorldSave GetOrCreateTeleport bos System.String
